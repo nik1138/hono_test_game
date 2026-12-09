@@ -1,17 +1,22 @@
 [
-  {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
-  },
-  {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
-  },
-  {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
-  }
+  { "slug": "routing", "label": "Routing", "group": "Core", "docUrl": "https://hono.dev/docs/concepts/routers" },
+  { "slug": "context", "label": "Context", "group": "Core", "docUrl": "https://hono.dev/docs/api/context" },
+  { "slug": "middleware", "label": "Middleware", "group": "Core", "docUrl": "https://hono.dev/docs/concepts/middleware" },
+  { "slug": "handlers", "label": "Handlers", "group": "Core", "docUrl": "https://hono.dev/docs/api/hono" },
+  { "slug": "request-and-response", "label": "Request and Response", "group": "Core", "docUrl": "https://hono.dev/docs/api/request" },
+  { "slug": "validators", "label": "Validators", "group": "Validation and Types", "docUrl": "https://hono.dev/docs/guides/validation" },
+  { "slug": "rpc-client", "label": "RPC Client", "group": "Validation and Types", "docUrl": "https://hono.dev/docs/guides/rpc" },
+  { "slug": "typescript", "label": "TypeScript", "group": "Validation and Types", "docUrl": "https://hono.dev/docs/guides/rpc" },
+  { "slug": "authentication", "label": "Authentication", "group": "Security", "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth" },
+  { "slug": "jwt", "label": "JWT", "group": "Security", "docUrl": "https://hono.dev/docs/middleware/builtin/jwt" },
+  { "slug": "cors", "label": "CORS", "group": "Security", "docUrl": "https://hono.dev/docs/middleware/builtin/cors" },
+  { "slug": "cookies", "label": "Cookies", "group": "Security", "docUrl": "https://hono.dev/docs/helpers/cookie" },
+  { "slug": "streaming", "label": "Streaming and SSE", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/helpers/streaming" },
+  { "slug": "adapters-and-runtimes", "label": "Adapters and Runtimes", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/getting-started/nodejs" },
+  { "slug": "ecosystem", "label": "Ecosystem", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/concepts/stacks" },
+  { "slug": "sub-apps", "label": "Sub-apps and Modules", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/guides/best-practices" },
+  { "slug": "caching-and-compression", "label": "Caching and Compression", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/middleware/builtin/etag" },
+  { "slug": "jsx-and-html", "label": "JSX and HTML", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/guides/jsx" },
+  { "slug": "testing", "label": "Testing", "group": "Quality", "docUrl": "https://hono.dev/docs/guides/testing" },
+  { "slug": "error-handling", "label": "Error Handling", "group": "Quality", "docUrl": "https://hono.dev/docs/api/hono" }
 ]
