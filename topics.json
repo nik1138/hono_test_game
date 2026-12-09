@@ -1,22 +1,242 @@
 [
-  { "slug": "routing", "label": "Routing", "group": "Core", "docUrl": "https://hono.dev/docs/concepts/routers" },
-  { "slug": "context", "label": "Context", "group": "Core", "docUrl": "https://hono.dev/docs/api/context" },
-  { "slug": "middleware", "label": "Middleware", "group": "Core", "docUrl": "https://hono.dev/docs/concepts/middleware" },
-  { "slug": "handlers", "label": "Handlers", "group": "Core", "docUrl": "https://hono.dev/docs/api/hono" },
-  { "slug": "request-and-response", "label": "Request and Response", "group": "Core", "docUrl": "https://hono.dev/docs/api/request" },
-  { "slug": "validators", "label": "Validators", "group": "Validation and Types", "docUrl": "https://hono.dev/docs/guides/validation" },
-  { "slug": "rpc-client", "label": "RPC Client", "group": "Validation and Types", "docUrl": "https://hono.dev/docs/guides/rpc" },
-  { "slug": "typescript", "label": "TypeScript", "group": "Validation and Types", "docUrl": "https://hono.dev/docs/guides/rpc" },
-  { "slug": "authentication", "label": "Authentication", "group": "Security", "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth" },
-  { "slug": "jwt", "label": "JWT", "group": "Security", "docUrl": "https://hono.dev/docs/middleware/builtin/jwt" },
-  { "slug": "cors", "label": "CORS", "group": "Security", "docUrl": "https://hono.dev/docs/middleware/builtin/cors" },
-  { "slug": "cookies", "label": "Cookies", "group": "Security", "docUrl": "https://hono.dev/docs/helpers/cookie" },
-  { "slug": "streaming", "label": "Streaming and SSE", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/helpers/streaming" },
-  { "slug": "adapters-and-runtimes", "label": "Adapters and Runtimes", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/getting-started/nodejs" },
-  { "slug": "ecosystem", "label": "Ecosystem", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/concepts/stacks" },
-  { "slug": "sub-apps", "label": "Sub-apps and Modules", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/guides/best-practices" },
-  { "slug": "caching-and-compression", "label": "Caching and Compression", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/middleware/builtin/etag" },
-  { "slug": "jsx-and-html", "label": "JSX and HTML", "group": "Runtime and Ecosystem", "docUrl": "https://hono.dev/docs/guides/jsx" },
-  { "slug": "testing", "label": "Testing", "group": "Quality", "docUrl": "https://hono.dev/docs/guides/testing" },
-  { "slug": "error-handling", "label": "Error Handling", "group": "Quality", "docUrl": "https://hono.dev/docs/api/hono" }
+  {
+    "slug": "routing",
+    "label": "Routing",
+    "group": "Core",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "labels": {
+      "en": "Routing",
+      "fr": "Routage",
+      "ru": "Маршрутизация",
+      "zh": "路由"
+    }
+  },
+  {
+    "slug": "context",
+    "label": "Context",
+    "group": "Core",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "labels": {
+      "en": "Context",
+      "fr": "Contexte",
+      "ru": "Контекст",
+      "zh": "上下文"
+    }
+  },
+  {
+    "slug": "middleware",
+    "label": "Middleware",
+    "group": "Core",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "labels": {
+      "en": "Middleware",
+      "fr": "Middleware",
+      "ru": "Middleware",
+      "zh": "中间件"
+    }
+  },
+  {
+    "slug": "handlers",
+    "label": "Handlers",
+    "group": "Core",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "labels": {
+      "en": "Handlers",
+      "fr": "Gestionnaires",
+      "ru": "Обработчики",
+      "zh": "处理器"
+    }
+  },
+  {
+    "slug": "request-and-response",
+    "label": "Request and Response",
+    "group": "Core",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "labels": {
+      "en": "Request and Response",
+      "fr": "Requête et réponse",
+      "ru": "Запрос и ответ",
+      "zh": "请求与响应"
+    }
+  },
+  {
+    "slug": "validators",
+    "label": "Validators",
+    "group": "Validation and Types",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "labels": {
+      "en": "Validators",
+      "fr": "Validateurs",
+      "ru": "Валидаторы",
+      "zh": "验证器"
+    }
+  },
+  {
+    "slug": "rpc-client",
+    "label": "RPC Client",
+    "group": "Validation and Types",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "labels": {
+      "en": "RPC Client",
+      "fr": "Client RPC",
+      "ru": "RPC-клиент",
+      "zh": "RPC 客户端"
+    }
+  },
+  {
+    "slug": "typescript",
+    "label": "TypeScript",
+    "group": "Validation and Types",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "labels": {
+      "en": "TypeScript",
+      "fr": "TypeScript",
+      "ru": "TypeScript",
+      "zh": "TypeScript"
+    }
+  },
+  {
+    "slug": "authentication",
+    "label": "Authentication",
+    "group": "Security",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "labels": {
+      "en": "Authentication",
+      "fr": "Authentification",
+      "ru": "Аутентификация",
+      "zh": "身份验证"
+    }
+  },
+  {
+    "slug": "jwt",
+    "label": "JWT",
+    "group": "Security",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "labels": {
+      "en": "JWT",
+      "fr": "JWT",
+      "ru": "JWT",
+      "zh": "JWT"
+    }
+  },
+  {
+    "slug": "cors",
+    "label": "CORS",
+    "group": "Security",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "labels": {
+      "en": "CORS",
+      "fr": "CORS",
+      "ru": "CORS",
+      "zh": "CORS"
+    }
+  },
+  {
+    "slug": "cookies",
+    "label": "Cookies",
+    "group": "Security",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "labels": {
+      "en": "Cookies",
+      "fr": "Cookies",
+      "ru": "Файлы cookie",
+      "zh": "Cookie"
+    }
+  },
+  {
+    "slug": "streaming",
+    "label": "Streaming and SSE",
+    "group": "Runtime and Ecosystem",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "labels": {
+      "en": "Streaming and SSE",
+      "fr": "Streaming et SSE",
+      "ru": "Стриминг и SSE",
+      "zh": "流式传输与 SSE"
+    }
+  },
+  {
+    "slug": "adapters-and-runtimes",
+    "label": "Adapters and Runtimes",
+    "group": "Runtime and Ecosystem",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "labels": {
+      "en": "Adapters and Runtimes",
+      "fr": "Adaptateurs et environnements d'exécution",
+      "ru": "Адаптеры и рантаймы",
+      "zh": "适配器与运行时"
+    }
+  },
+  {
+    "slug": "ecosystem",
+    "label": "Ecosystem",
+    "group": "Runtime and Ecosystem",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "labels": {
+      "en": "Ecosystem",
+      "fr": "Écosystème",
+      "ru": "Экосистема",
+      "zh": "生态系统"
+    }
+  },
+  {
+    "slug": "sub-apps",
+    "label": "Sub-apps and Modules",
+    "group": "Runtime and Ecosystem",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "labels": {
+      "en": "Sub-apps and Modules",
+      "fr": "Sous-applications et modules",
+      "ru": "Вложенные приложения и модули",
+      "zh": "子应用与模块"
+    }
+  },
+  {
+    "slug": "caching-and-compression",
+    "label": "Caching and Compression",
+    "group": "Runtime and Ecosystem",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "labels": {
+      "en": "Caching and Compression",
+      "fr": "Mise en cache et compression",
+      "ru": "Кэширование и сжатие",
+      "zh": "缓存与压缩"
+    }
+  },
+  {
+    "slug": "jsx-and-html",
+    "label": "JSX and HTML",
+    "group": "Runtime and Ecosystem",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "labels": {
+      "en": "JSX and HTML",
+      "fr": "JSX et HTML",
+      "ru": "JSX и HTML",
+      "zh": "JSX 与 HTML"
+    }
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "Quality",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error Handling",
+    "group": "Quality",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "labels": {
+      "en": "Error Handling",
+      "fr": "Gestion des erreurs",
+      "ru": "Обработка ошибок",
+      "zh": "错误处理"
+    }
+  }
 ]
