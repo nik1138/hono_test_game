@@ -165,7 +165,7 @@ export const questions = [
     "question": "c.json(object, status) 返回什么？",
     "options": [
       "等运行时稍后序列化的普通 JavaScript 对象",
-      "带有 JSON 请求体和给定状态码的 Response",
+      "带有 JSON 响应体和给定状态码的 Response",
       "跳转到该对象 URL 的重定向",
       "流式文本块"
     ],
@@ -358,7 +358,7 @@ export const questions = [
     "type": "theoretical",
     "question": "c.req 是什么？",
     "options": [
-      "发出响应的 Response 对象",
+      "传出的 Response 对象",
       "环境绑定对象",
       "包裹传入 Request 的 HonoRequest，带有 param/query/header/json 辅助方法",
       "数据库查询构建器"
@@ -1637,7 +1637,7 @@ export const questions = [
       "document.cookie 赋值",
       "Set-Cookie: sid=v; HttpOnly; Path=/ 响应头",
       "JSON 字段",
-      "修改 c.req 响应头"
+      "修改 c.req 请求头"
     ],
     "correctIndex": 1,
     "explanation": "setCookie 通过 Context 响应发出 Set-Cookie 头。",
@@ -2027,7 +2027,7 @@ export const questions = [
       "没有验证器也能用",
       "它不解析 JSON",
       "它返回字符串",
-      "它返回已经解析、带类型、已验证的值，无需重新读取已消费的响应体流"
+      "它返回已经解析、带类型、已验证的值，无需重新读取已消费的请求体流"
     ],
     "correctIndex": 3,
     "explanation": "请求体只能消费一次；valid() 返回验证器中间件保存的带类型结果。",

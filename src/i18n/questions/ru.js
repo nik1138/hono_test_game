@@ -1284,7 +1284,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "Дано верхнего уровня: const client = hc<AppType>('http://localhost:8787'); const res = await client.posts.$get({ query: { id: '1' } }); res.ok true означает?",
+    "question": "Дано на верхнем уровне: const client = hc<AppType>('http://localhost:8787'); const res = await client.posts.$get({ query: { id: '1' } }); res.ok true означает?",
     "options": [
       "true семантически гарантирует существование поста",
       "Сервер ответил 2xx; типизированное сужение позволяет прочитать форму успешного JSON",
@@ -2347,7 +2347,7 @@ export const questions = [
     "options": [
       "Автоматическую аутентификацию JWT",
       "Форматирование Server-Sent Events (строки data:, поля id/event) с помощниками heartbeat/close",
-      "Стойкость в базе данных",
+      "Сохранение данных в базе данных",
       "Гарантии server push по HTTP/2"
     ],
     "correctIndex": 1,
@@ -3030,7 +3030,7 @@ export const questions = [
     "type": "practical",
     "question": "Дано: setCookie с sameSite: 'Lax', secure: true, httpOnly: true. Когда браузер отправит cookie?",
     "options": [
-      "При каждом месайтовом POST xhr без условий",
+      "При каждом межсайтовом POST xhr без условий",
       "Только в fetch init",
       "При односайтовых переходах браузера по GET на верхнем уровне по HTTPS, скрытую от JS",
       "Никогда, потому что httpOnly блокирует отправку"
@@ -3949,7 +3949,7 @@ export const questions = [
       "ETag"
     ],
     "correctIndex": 2,
-    "explanation": "Preflight-ответы сообщают браузеру, какие формы месайтовых запросов разрешены.",
+    "explanation": "Preflight-ответы сообщают браузеру, какие формы межсайтовых запросов разрешены.",
     "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
     "topics": [
       "cors",
@@ -4472,7 +4472,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "Дано: обработчик возвращается next() после того, как более раннее upstream middleware уже ответило? На самом деле upstream middleware уже вернуло short-circuit ответ. Запустится ли обработчик?",
+    "question": "Дано: обработчик возвращает next() после того, как более раннее upstream middleware уже ответило? На самом деле upstream middleware уже вернуло short-circuit ответ. Запустится ли обработчик?",
     "options": [
       "Нет, short-circuit предотвращает downstream-обработчики",
       "Да, next() в обработчике повторно входит в цепочку",
@@ -5087,10 +5087,10 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Дано: сессионная cookie SameSite=Strict при месайтовом top-level POST callback. Поведение браузера?",
+    "question": "Дано: сессионная cookie SameSite=Strict при межсайтовом top-level POST callback. Поведение браузера?",
     "options": [
       "Отправляется всегда",
-      "Cookie удерживается при месайтовом POST, потоками, нуждающимся в ней, нужно проектировать соответственно",
+      "Cookie не отправляется при межсайтовом POST, поэтому потоки, которым она нужна, должны проектироваться с учётом этого",
       "Блокируется сервером Hono",
       "Преобразуется в Bearer"
     ],
