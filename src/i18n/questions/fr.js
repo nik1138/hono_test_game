@@ -1284,7 +1284,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "Étant donné en haut de niveau : const client = hc<AppType>('http://localhost:8787') ; const res = await client.posts.$get({ query: { id: '1' } }) ; res.ok à true signifie ?",
+    "question": "Au niveau racine : const client = hc<AppType>('http://localhost:8787') ; const res = await client.posts.$get({ query: { id: '1' } }) ; res.ok à true signifie ?",
     "options": [
       "true garantit que l'article existe sémantiquement",
       "Le serveur a répondu 2xx ; le rétrécissement typé permet de lire la forme JSON de succès",
@@ -2473,7 +2473,7 @@ export const questions = [
       "Uniquement des assertions au niveau des sockets"
     ],
     "correctIndex": 2,
-    "explanation": "Parce que app.request renvoie une vraie Response, les tests affirment comme des tests d'intégration fetch sans port.",
+    "explanation": "Parce que app.request renvoie une vraie Response, les tests font des assertions comme des tests d'intégration fetch, sans port.",
     "docUrl": "https://hono.dev/docs/guides/testing",
     "topics": [
       "testing"
@@ -3695,7 +3695,7 @@ export const questions = [
   {
     "id": 211,
     "type": "theoretical",
-    "question": "La famille de helpers preview/proxy de l'écosystème Hono doit-elle prêter attention à quoi, en général ?",
+    "question": "À quoi la famille de helpers preview/proxy de l'écosystème Hono doit-elle généralement faire attention ?",
     "options": [
       "Transmettre fidèlement méthode/en-têtes/corps et ne pas fuiter les en-têtes internes",
       "Les algorithmes JWT",
