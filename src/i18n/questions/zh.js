@@ -1,4 +1,6 @@
-// Hono questions (zh), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> zh-CN), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -5277,6 +5279,3492 @@ export const questions = [
     "docUrl": "https://hono.dev/docs/getting-started/cloudflare-workers",
     "topics": [
       "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "当 /users/new 和 /users/:id 都可能匹配对 /users/new 的请求时，哪一个处理函数运行？",
+    "options": [
+      "运行匹配 :id 的处理函数，因为参数优先检查",
+      "都不运行；Hono 会抛出路由冲突错误",
+      "运行静态的 /users/new 处理函数，因为字面片段比参数更具体",
+      "运行后注册的那个处理函数，与路径模式无关"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由器优先选择更具体的静态片段而非命名参数，因此对于该确切路径，/users/new 获胜。:id 处理函数仍然服务于 /users/42 之类的值。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "处理函数结束时，用 c.set('key', value) 存储的值会怎样？",
+    "options": [
+      "它们保存在全局映射中，伴随应用进程的整个生命周期",
+      "它们随每次请求专属的 Context 一起被丢弃，不会与下一个请求共享",
+      "它们会自动写入 Cookie",
+      "它们默认存储在 session adapter 中"
+    ],
+    "correctIndex": 1,
+    "explanation": "Context 变量只在一次请求/响应周期内有效。下一个请求会得到全新的 Context，因此 c.set 不会在并发或连续请求之间泄漏数据。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "为什么不需要读取请求体的中间件应避免用 await c.req.json() 或 c.req.text() 读取它？",
+    "options": [
+      "读取请求体会让 Hono 切换到 HTTP/2",
+      "只要存在任何中间件，验证器就拒绝运行",
+      "它会自动压缩响应",
+      "请求体流通常只能消费一次，因此下游处理函数或验证器随后可能会看到空的或已被打乱的请求体"
+    ],
+    "correctIndex": 3,
+    "explanation": "原始 Fetch 请求体是一次性流。如果中间件在没有缓存的情况下消费它，后面也需要解析请求体的验证器和处理函数可能会得不到数据。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Hono 的处理函数必须是 async 函数吗？",
+    "options": [
+      "是，处理函数必须始终返回 Promise",
+      "不是，同步处理函数返回 Response（例如通过 c.text()）即可；只有处理函数需要 await 某些操作时才需要 async",
+      "同步处理函数会被 RegExpRouter 拒绝",
+      "只有中间件可以是同步的"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hono 处理函数接收 Context 并返回 Response。返回 c.json(...) 或 c.text(...) 的普通同步函数是有效的；async/await 用于执行异步工作的处理函数。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "处理函数如何分别读取完整的请求 URL 和路径名？",
+    "options": [
+      "c.req.url 给出完整 URL，c.req.path 给出路径名",
+      "c.req.rawPath() 给出 URL，c.req.url 只给出查询字符串",
+      "只有 c.req.query() 能暴露 URL",
+      "完整 URL 只能通过 c.env 获取"
+    ],
+    "correctIndex": 0,
+    "explanation": "HonoRequest 提供 url 表示完整 URL（包括查询字符串），path 表示路径名部分，这便于记录日志和进行路径检查，无需手动解析。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "在 zValidator 的 hook 中，结果参数的 success 属性告诉你什么？",
+    "options": [
+      "hook 函数本身是否抛出了异常",
+      "数据库写入是否成功",
+      "模式解析是否成功，从而你可以根据 result.data 与 result.error 分支处理并返回自定义响应",
+      "客户端是否已通过身份验证"
+    ],
+    "correctIndex": 2,
+    "explanation": "hook 接收的是 Standard Schema 的结果：成功时得到已解析的数据，失败时得到错误，你可以将其转换为自定义状态码和响应体，而不是默认的失败响应。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "RPC 客户端上的 hc 的 $url 方法有什么用途？",
+    "options": [
+      "它在不发送请求的情况下为某条路由构建请求 URL，适用于链接、重定向或调试",
+      "它向服务器上传文件",
+      "它从服务器删除该路由",
+      "它返回服务器的 OpenAPI 文档"
+    ],
+    "correctIndex": 0,
+    "explanation": "$url 纯粹在客户端把带类型的路径（包括参数）组合成 URL 字符串。它不执行 fetch，因此适合生成链接或共享规范地址。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "为什么从服务器模块 `import type { AppType }` 不会把服务器处理函数代码拉入客户端打包结果？",
+    "options": [
+      "仅类型导入会在编译时被擦除，因此只使用类型信息，不会生成任何服务器代码",
+      "appType 导入会在运行时从 CDN 懒加载",
+      "打包器始终会把类型导入内联为 JavaScript",
+      "Hono 会把类型导入重写为 fetch 调用"
+    ],
+    "correctIndex": 3,
+    "explanation": "仅类型导入只供编译器使用，会从生成的 JavaScript 中擦除。hc 客户端在运行时只执行 fetch 调用，因此服务器处理函数实现永远不会被打包进客户端代码。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "401 响应应带哪个头来请求 Bearer 凭据？",
+    "options": [
+      "WWW-Authenticate: Bearer realm=\"api\"（或类似值），告诉客户端哪种身份验证方案失败了",
+      "强制新建 session 的 Set-Cookie",
+      "只允许 GET、POST 的 Allow: GET, POST",
+      "X-Frame-Options: DENY"
+    ],
+    "correctIndex": 0,
+    "explanation": "符合 RFC 风格的 401 挑战应包含 WWW-Authenticate，让客户端和浏览器知道预期的方案。它是对状态码的补充；它本身并不能让任何人通过身份验证。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "为什么 JWT 验证必须使用服务器上配置的算法和密钥，而不能信任令牌头中命名的 alg？",
+    "options": [
+      "因为头是 base64url 编码的 JSON，因此“已加密”",
+      "因为令牌从不携带 alg 字段",
+      "必须防止算法混淆（例如把已签名令牌改成 alg none，或非对称/对称算法不匹配），不能让攻击者选择验证方法",
+      "因为 alg 缺失时 Hono 会忽略签名"
+    ],
+    "correctIndex": 2,
+    "explanation": "服务器自行决定接受哪些算法，并用自己的密钥/私钥验证签名。信任攻击者可控的 alg 头是经典的 JWT 算法混淆漏洞。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "CORS 的 exposeHeaders 选项控制什么？",
+    "options": [
+      "服务器接受哪些请求头",
+      "通过 Access-Control-Expose-Headers，浏览器允许跨源响应上的 JavaScript 暴露哪些响应头",
+      "哪些来源可以发送 Cookie",
+      "预检缓存条目的最长有效期"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认情况下，跨源 JavaScript 只能读取少量简单的响应头。exposeHeaders 列出额外的响应头名称（例如自定义的分页总数），浏览器可以将这些头暴露给脚本。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "当客户端没有发送某个 Cookie 时，getCookie(c, 'name') 返回什么？",
+    "options": [
+      "可以安全地用作 session id 的空字符串",
+      "抛出 TypeError，需要 onError 处理",
+      "undefined，因此处理函数应把缺失的 Cookie 当作不存在，而不是当作已存在的空值",
+      "字面字符串 'undefined'"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cookie helper 对不存在的 Cookie 返回 undefined。Session 代码在使用或比较该值之前必须检查这种情况。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "用 streamSSE 写 SSE 时，writeSSE({ event, id, data }) 会在线路上写入什么？",
+    "options": [
+      "把这些字段作为 HTTP 头的 JSON 响应体",
+      "处理函数返回前什么都不写，返回后发一个 JSON 响应",
+      "每个事件后都终止流的响应头",
+      "命名的 SSE 字段（event:、id:、data:），格式化为该事件的一个 text/event-stream 数据块"
+    ],
+    "correctIndex": 3,
+    "explanation": "writeSSE 把字段序列化为服务器发送事件的文本格式，让 EventSource 客户端能按事件名分发，并追踪最后一个事件 id 以便重连。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Node adapter 的 serveStatic helper 需要什么才能提供文件？",
+    "options": [
+      "一个 root/文件系统配置来告诉它文件所在位置，因为 Hono 核心自身没有文件系统访问能力",
+      "c.env 中的 JWT 密钥",
+      "一个 RegExpRouter 实例",
+      "允许浏览器调用 app.request 的权限"
+    ],
+    "correctIndex": 0,
+    "explanation": "提供静态文件是 adapter 层面的职责：Node helper 把 URL 映射到已配置根目录下的文件。Hono 核心只负责路由；它本身不读取磁盘。",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "Hono 那批小而可组合的内置中间件包（logger、cors、etag 等）有什么意义？",
+    "options": [
+      "它们取代了任何应用代码的必要性",
+      "即使从未注册它们也会全部运行",
+      "它们让你只选用需要的行为（保持打包结果小巧），而不是导入一个庞大的框架核心",
+      "它们由 RPC 客户端提供，而不是服务器"
+    ],
+    "correctIndex": 2,
+    "explanation": "每个 helper 都是一小段可显式注册的中间件。这样核心保持精简，也不会为应用未使用的功能付出打包/运行时成本。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "当子应用定义了 '/' 或 '/items' 时，app.route('/api', subApp) 如何拼接路径？",
+    "options": [
+      "子应用的路径被追加到前缀下，子应用中的 '/' 服务于挂载点本身（/api）",
+      "除非子应用也调用 basePath，否则会忽略前缀",
+      "路径会按字面拼接成双斜杠",
+      "合并后只保留子应用的根路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.route 把子应用挂载到给定前缀下：它的 '/' 变成前缀路径，'/items' 变成 '/api/items'。模块由此组合，无需重复写前缀。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "ETag 如何帮助重复的 GET 请求节省带宽？",
+    "options": [
+      "它用 gzip 压缩请求体",
+      "它把响应体存入 IndexedDB",
+      "客户端用存储的标签发送 If-None-Match，当标签仍匹配时服务器可返回无响应体的 304 Not Modified",
+      "它在所有情况下自动设置远期 Cache-Control"
+    ],
+    "correctIndex": 2,
+    "explanation": "etag 中间件根据响应体给响应打上标签。在 If-None-Match 匹配时服务器回复 304，不再重发载荷。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "在 Hono JSX 中，小写标签和大写标识符有什么区别？",
+    "options": [
+      "大写名称被当作 HTML 元素，小写名称被当作组件",
+      "两者相同；JSX 中大小写从不重要",
+      "小写名称成为原生 HTML 元素，大写标识符则被当作组件（以 props 调用渲染的函数/类式渲染器）",
+      "大写名称只是 CSS 类"
+    ],
+    "correctIndex": 2,
+    "explanation": "与 JSX 的一般规则一样，<div> 是原生元素，<Widget> 是组件引用。Hono 的 JSX runtime 通过 c.html 渲染时，会把两者都在服务器端转为 HTML。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "在 app.request('/path', init) 中，第二个参数是什么，其默认请求方法是什么？",
+    "options": [
+      "要合并的完整 Hono 应用；默认方法是 POST",
+      "一个 RequestInit 对象；省略时方法默认是 GET",
+      "一个 Cookie 值；方法默认是 DELETE",
+      "一个环境对象；方法默认是 PUT"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.request(path, init) 模仿 fetch 的 RequestInit：按需提供 method、headers 和 body。完全省略 init 时执行 GET，适合简单的路由测试。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "HTTPException 如何在保留自身状态码的同时携带完全自定义的 Response 响应体？",
+    "options": [
+      "构造异常时传入 { res: new Response(...) }（或一个 Response），使 getResponse()/默认处理使用该响应",
+      "抛异常后设置 c.status(500)；异常会被吞掉",
+      "从验证器 hook 中返回异常",
+      "把响应体挂到 c.env 上"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTPException 接受 res 选项；存在该选项时，发送的就是那个 Response（仍受异常状态处理约束），让你可以为错误发送 HTML 或问题形状的响应体。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "new Hono().basePath('/api') 改变了该应用上注册的路由的什么？",
+    "options": [
+      "它让你不再需要 app.route 挂载",
+      "它给该应用后续定义的路由加上 /api 前缀，处理函数无需重复写前缀",
+      "它把服务器端口改成 8080",
+      "它会自动添加 CORS 中间件"
+    ],
+    "correctIndex": 1,
+    "explanation": "basePath 为该应用实例设置前缀：之后 app.get('/items') 将服务 /api/items。大型多模块应用通常更偏好 app.route 挂载，但 basePath 是单个应用的快捷做法。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "c.req（HonoRequest）与 c.req.raw 有什么区别？",
+    "options": [
+      "c.req.raw 是已解析的 JSON 请求体；c.req 是路径",
+      "c.req 是一个 Response；c.req.raw 是一个 Request",
+      "c.req.path 返回原始流，c.req.raw 返回请求头",
+      "c.req 是 Hono 的封装（param/query/header helper、valid()）；c.req.raw 是底层的标准 Request 对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "HonoRequest 在 Fetch Request 之上提供便捷的访问器。当 helper 不够用时，降到 .raw 就能拿到原生 Request（其请求体流、clone()、signal 等）。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Hono 中间件执行的“洋葱”形态是什么？",
+    "options": [
+      "中间件只按注册顺序的逆序运行",
+      "所有中间件都在路由前运行，之后不运行任何中间件",
+      "每个中间件可以在 await next() 之前做工作，然后下游中间件/处理函数运行，接着中间件在 await next() 之后恢复并做工作",
+      "中间件由客户端而不是服务器执行"
+    ],
+    "correctIndex": 2,
+    "explanation": "await next() 是枢纽：它之前的代码在进入时运行，下游接着运行，它之后的代码在返回的路上运行，因此后面的中间件仍可修饰响应。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "异步箭头函数处理函数等待一次数据库调用后返回 c.json(rows)，可以吗？",
+    "options": [
+      "不可以，在处理函数内 await 需要改用回调",
+      "可以；Hono 会在定型 Response 前等待处理函数的 Promise，这是 I/O 密集型处理函数的正常写法",
+      "异步处理函数只能在 Node.js 上运行，不能在 Workers 上运行",
+      "异步处理函数仍须手动调用 c.res.send()"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数可以是同步或异步；Hono 会把返回的 Promise 解析为 Response。在异步处理函数中做数据库和 fetch 工作是所有受支持运行时上的标准用法。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "什么时候处理函数应当用 c.req.text() 而不是 c.req.json() 读取请求体？",
+    "options": [
+      "从不应该用；text() 只用于 SSE",
+      "只用于没有请求体的 GET 请求",
+      "text() 会把请求体 base64 编码用于 JWT",
+      "当载荷是纯文本或表单样式数据而非 JSON 时，这样能拿到原始字符串而不会遇到 JSON 解析错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "json() 会解析，遇到非 JSON 就抛错。text() 返回解码后的字符串，适用于 webhook 载荷、纯文本提交，或你打算自行解析/哈希的请求体。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "当没有中间件为本次请求设置某个键时，c.get('key') 返回什么？",
+    "options": [
+      "undefined，表示该值从未为本次请求存储",
+      "字符串 'undefined'",
+      "一个空的 Hono 应用",
+      "除非 Variables 声明了该键，否则会抛错"
+    ],
+    "correctIndex": 0,
+    "explanation": "运行时未设置的变量读回为 undefined，即使 Variables 类型承诺了某种形状。处理函数仍须保护那些依赖较早中间件已运行的值。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "在 Hono 中，app.use('/api/*', mw) 与 app.use(mw) 有何区别？",
+    "options": [
+      "路径形式只为匹配的路径注册中间件，无参形式则适用于每条路由",
+      "两者相同；路径对中间件被忽略",
+      "路径形式只在处理函数运行之后才应用",
+      "无参形式会把中间件注册成路由处理函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "按路径范围限定的中间件只在请求路径匹配其模式时才参与。全局的 app.use(mw) 适用于整个应用，因此限范围是让身份验证或日志不覆盖公开路由的方式。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "与中间件相比，终端路由处理函数接收什么参数？",
+    "options": [
+      "处理函数接收 (c, next)，必须调用 next() 才能结束",
+      "处理函数只接收 Context；next 回调是中间件用来委派下游的概念",
+      "处理函数接收原始的 Node req/res 对",
+      "处理函数不接收任何参数，而是读取全局 Context"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数的职责是产生 Response，因此其签名本质上就是 (c)。中间件额外接收 next，以便在自身工作前后调用链的其余部分。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "c.req.query() 不带参数调用时返回什么？",
+    "options": [
+      "完整的 URL 字符串",
+      "始终为 undefined",
+      "包含所有查询参数的对象（每个键的第一个值）",
+      "把查询回显出来的 Response"
+    ],
+    "correctIndex": 2,
+    "explanation": "不带键时，query() 返回整个已解析的查询对象，便于记录日志或转发。重复键重要时用 queries(key)，单个值用 query(key)。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "如果 Zod 模式对查询值使用 z.coerce.number()，处理函数通过 c.req.valid('query') 看到的是什么？",
+    "options": [
+      "原始字符串，因为验证器从不改变值",
+      "数字，因为强制转换在解析期间把查询字符串转换了，然后处理函数才读取它",
+      "仍看到字符串，只是 TypeScript 在说谎",
+      "除非客户端发送 JSON，否则该值被丢弃"
+    ],
+    "correctIndex": 1,
+    "explanation": "查询和参数值以字符串形式到达；coerce 在模式中转换它们。处理函数随后通过 valid() 读取已转换的、带类型的值，而不是线上的原始字符串。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "hc 客户端如何把像 client.posts.$post 这样的 RPC 方法名映射到一次 HTTP 调用？",
+    "options": [
+      "$post 对从服务器应用类型推断出的 /posts 路由执行 POST",
+      "$post 始终发送 GET，因为 $ 方法都是只读的",
+      "$post 对该路由打开 WebSocket",
+      "$ 后缀被忽略，方法来自 JSON 请求体"
+    ],
+    "correctIndex": 0,
+    "explanation": "以 $ 开头的动词对应 HTTP 方法：$get、$post、$put、$delete 等向相应的带类型路由发出请求，并返回 Response 形状的结果。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "hono/factory 的 createMiddleware<E>() 比普通的 (c, next) => {} 函数多提供了什么？",
+    "options": [
+      "它把中间件自动转换为路由处理函数",
+      "运行时什么都不多；它为中间件的类型标注 Env（Variables/Bindings），使 c.get/c.set/c.env 得到检查",
+      "它把中间件全局注册到每个应用上",
+      "它禁用中间件内部的 TypeScript 严格检查"
+    ],
+    "correctIndex": 1,
+    "explanation": "createMiddleware 是类型 helper：构建中间件时提供一次 Env，内部的 Context 类型便正确，各使用处无需强制转换。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "typescript",
+      "middleware"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "在 Hono 中，basicAuth 的 verify 回调会收到什么？",
+    "options": [
+      "原始的 Authorization 头和一个 Response",
+      "数据库中存储的、仅哈希后的密码",
+      "从 Basic 凭据解码出的用户名和密码，外加 Context，并返回是否接受",
+      "一个 JWT 和已配置的密钥"
+    ],
+    "correctIndex": 2,
+    "explanation": "basicAuth 解码 'Basic base64(user:pass)'，并把接受/拒绝的决定委派给你的 verify 回调（username、password、c）。返回 false 会产生 401 挑战。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/basic-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Hono 的 jwt 中间件处理的 JWT 载荷中通常有哪些数据？",
+    "options": [
+      "sub、exp、iss 等标准声明，加上你签名时加入的自定义声明，验证后可通过 c.get('jwtPayload') 读取",
+      "服务器的签名私钥",
+      "加密的请求体",
+      "仅密码的 HMAC"
+    ],
+    "correctIndex": 0,
+    "explanation": "载荷是经签名（非加密）的 JSON 声明。jwt 中间件验证签名和过期后，处理函数从 jwtPayload 读取 sub 之类的声明。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "CORS 的 maxAge 选项控制什么？",
+    "options": [
+      "浏览器可以缓存预检结果（Access-Control-Max-Age）多长时间，然后再重新询问",
+      "响应体的最大大小",
+      "JWT 的有效时长",
+      "etag 值的生命周期"
+    ],
+    "correctIndex": 0,
+    "explanation": "maxAge 告诉浏览器可复用成功预检结果多长时间，从而减少 OPTIONS 往返。数值过大可能让过期权限保留比预期更久。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "用 deleteCookie 使 Cookie 过期时，为什么路径应与设置它时使用的路径一致？",
+    "options": [
+      "浏览器以名称+路径（以及域）为 Cookie 的键，因此路径不同的已过期 Cookie 可能不会删除原 Cookie",
+      "deleteCookie 完全忽略属性",
+      "路径仅对安全 Cookie 重要",
+      "路径不一致会把 Cookie 变成 session Cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "删除的方式是发送名称/路径/域相同的 Cookie 并带过期日期。如果退出时的路径与登录时的路径不同，浏览器会保留另一个仍然有效的 Cookie。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Hono 的流式 helper 中 onAbort 回调有什么用途？",
+    "options": [
+      "出错后自动重启流",
+      "在客户端断开时收到通知，让生产者可以停止生成事件并清理",
+      "发送前压缩每个数据块",
+      "设置 SSE 心跳间隔"
+    ],
+    "correctIndex": 1,
+    "explanation": "流比初始响应存活得更久，因此检测断开很重要：onAbort 让你取消定时器、从队列退订，并停止做无人接收的工作。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "要让 Node.js 这类非 Web 标准运行时运行 Hono 应用，adapter 必须提供什么？",
+    "options": [
+      "一座桥梁：从运行时的原生请求创建标准 Request 对象，调用 app.fetch，再把返回的 Response 原生写回",
+      "把每个处理函数重写成 Express 中间件",
+      "浏览器 DOM 实现",
+      "替换 hono/jsx 的自有 JSX runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hono 应用使用 Fetch 的 Request/Response。@hono/node-server（及类似 adapter）在 Node 的 http req/res 与这些标准对象之间转换，中间调用 app.fetch。",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "基于 Web 标准构建为什么能让同一个 Hono 应用在 Workers、Bun、Deno 和 Node adapter 之间可移植？",
+    "options": [
+      "因为这些运行时都实现了兼容的 fetch Request/Response 处理，供 app.fetch 使用",
+      "因为 Hono 在启动时为每个运行时自行转译",
+      "因为处理函数到处使用运行时专属的全局变量",
+      "因为 RPC 客户端在每个运行时都内嵌了服务器"
+    ],
+    "correctIndex": 0,
+    "explanation": "可移植性来自共享接口：只要运行时能给 app.fetch 一个 Request 并接受一个 Response，相同的路由就能在那里运行。adapter 只补运行时缺少原生服务器的空缺。",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "用 app.route 挂载的子应用有自己的 app.use 中间件时，该中间件影响哪些请求？",
+    "options": [
+      "整个组合应用的每条路由",
+      "只有该子应用路由处理的请求（在其挂载前缀之下）",
+      "只有精确命中挂载路径且没有尾随片段的请求",
+      "没有请求；子应用中间件在合并时被丢弃"
+    ],
+    "correctIndex": 1,
+    "explanation": "挂载把子应用作为一个整体保留：它的中间件为前缀下的自有路由运行，这正是 /admin 之类模块把身份验证局限于自身内部的方式。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "middleware"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "为什么对已通过身份验证的、按用户定制的 GET 端点一概使用响应缓存很危险？",
+    "options": [
+      "跨用户共享的缓存键可能把一个用户的私有响应服务给另一个用户，除非排除带凭据的响应或正确键控",
+      "缓存会禁用该路由的 TypeScript 类型推断",
+      "第一次缓存命中后 ETag 就失效",
+      "缓存中间件会自动让用户退出登录"
+    ],
+    "correctIndex": 0,
+    "explanation": "仅以 URL 键控的缓存不知道它存的是谁的数据。个性化响应需要 Vary/与授权相关的处理，或者根本不缓存。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cache",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "JSX fragment（<>...</>）在 Hono 服务器渲染中做什么？",
+    "options": [
+      "它在输出中创建一个 <fragment> HTML 元素",
+      "它分组同级元素，但不输出自身的包裹元素",
+      "它在客户端懒加载子元素",
+      "它仅在 hono/jsx/dom 中有效，在服务器上从不有效"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fragment 让组件返回多个同级元素而无需虚构一个包裹 div，由此在用组件拼装布局时保持输出 HTML 干净。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "对于许多路由，testClient(app) 相比手写的 app.request 调用有何优势？",
+    "options": [
+      "它在随机端口启动真实 HTTP 服务器",
+      "它按设计跳过验证中间件",
+      "它提供与生产环境相同的带类型 RPC 风格客户端，因此测试调用得到路由/输入/输出推断",
+      "它只适用于 GET 路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "testClient 构建携带应用类型的进程内客户端，因此拼错的路径或错误的载荷形状在测试中会在编译时失败，正如对 hc 用户一样。",
+    "docUrl": "https://hono.dev/docs/helpers/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "为什么自定义 onError 通常应先对 HTTPException 特殊处理，而不是把一切格式化为 500？",
+    "options": [
+      "HTTPException 是数据库错误的子类",
+      "onError 从不会收到 HTTPException 实例",
+      "有意抛出的 HTTPException 携带预期的状态码（400、403、404 等），一概 500 的格式化会掩盖它们",
+      "自定义 onError 处理函数被禁止读取 err.status"
+    ],
+    "correctIndex": 2,
+    "explanation": "抛出 HTTPException 是带有选定状态码的控制流信号。好的 onError 对这类异常返回 err.getResponse()，只对意外错误才合成 500。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "同一路径模式可以分别为 GET 和 POST 注册吗？",
+    "options": [
+      "可以；处理函数以方法+路径为键，因此 /items 可以有不同的 GET 和 POST 处理函数",
+      "不可以；Hono 允许每条路径跨所有方法只有一个处理函数",
+      "只能通过 app.all，不能用 app.get/app.post",
+      "同时注册两者会让第二次注册替换第一次注册对所有方法的处理"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由表感知方法：一个资源在同一路径上通常有 GET /items（列表）和 POST /items（创建）两个独立处理函数。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "中间件在 await next() 之后赋值 c.res = someResponse 会怎样？",
+    "options": [
+      "赋值被忽略；第一个响应始终获胜",
+      "它替换下游响应，因此外层中间件可以在响应到达客户端前改写状态码、响应头或响应体",
+      "除非应用使用 contextStorage，否则会抛错",
+      "它并行发送第二个响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.res 可以赋值：返回路上的中间件可以换掉或增强已产生的 Response。追加响应头会改变它；赋一个新 Response 则整体替换它。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "如果内层中间件不调用 next() 就返回一个 Response，还有什么会运行？",
+    "options": [
+      "匹配的处理函数随后仍会运行",
+      "下游中间件和处理函数不会运行，但已 await next() 的外层中间件随后会恢复，并可修饰该响应",
+      "处理函数会运行，但它的响应有时会被静默丢弃",
+      "所有剩余中间件都被跳过，响应立即发送，完全绕过外层中间件"
+    ],
+    "correctIndex": 1,
+    "explanation": "短路意味着下游（更靠近处理函数的一侧）不运行，但已在 await next() 的外层中间件会随后恢复，仍可给短路响应加上响应头或日志。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "处理函数可以返回另一个处理函数调用产生的 Response 吗？",
+    "options": [
+      "不可以，返回的 Response 必须来自 c.json/c.text helper",
+      "可以，处理函数本质上就是返回 Response 的函数，因此组合处理函数结果就是普通的函数组合",
+      "只有两个处理函数都用 app.all 注册时才可以",
+      "返回外来的 Response 会强制状态码为 204"
+    ],
+    "correctIndex": 1,
+    "explanation": "既然处理函数是 (c) => Response 函数，委派就是调用其中一个并返回其结果。c.json 之类的 helper 是便利，不是唯一的合法 Response 来源。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "对于 multipart 或 urlencoded 表单提交，c.req.parseBody() 做什么？",
+    "options": [
+      "把表单字段（及文件）解析为以字段名为键的对象，供未使用 'form' 验证器的处理函数使用",
+      "把请求体序列化回 JSON 给客户端",
+      "只适用于 GET 请求",
+      "它把上传文件签名成 JWT"
+    ],
+    "correctIndex": 0,
+    "explanation": "parseBody 把表单提交解码成普通对象，处理函数无需手写 multipart 解析即可读取字段；以 'form' 为目标的验证器是带类型的替代方案。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "用 'header' 验证器验证头时，处理函数之后应如何读取自定义令牌？",
+    "options": [
+      "从 c.req.valid('header')['x-token']（头名称已规范化以便查找）",
+      "只能从 c.env，因为验证后头被剥离",
+      "验证器会删除头，处理函数必须重新原始读取 c.req.header()，不能用 valid()",
+      "头值会被合并进 JSON 请求体"
+    ],
+    "correctIndex": 0,
+    "explanation": "header 目标把请求头收集成对象；验证后，已解析/已检查的值可通过 valid('header') 获取，头名称由底层的 Headers 大小写不敏感地处理。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "给定：app.get('/a/:x/b/:y', (c) => c.json({ x: c.req.param('x'), y: c.req.param('y') }))；GET /a/1/b/2 返回什么 JSON？",
+    "options": [
+      "{\"x\":\"1\",\"y\":\"2\"}",
+      "{\"x\":1,\"y\":2}（以数字形式）",
+      "只有 {\"y\":\"2\"}，因为后面的参数覆盖前面的参数",
+      "{\"x\":\"a\",\"y\":\"b\"}，取自字面片段"
+    ],
+    "correctIndex": 0,
+    "explanation": "路径参数从匹配的片段中以字符串形式捕获。两个命名捕获都存在，以声明的名称为键。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "给定中间件执行 c.set('count', 41)，处理函数返回 c.json({ n: (c.get('count') ?? 0) + 1 })，客户端收到什么？",
+    "options": [
+      "{\"n\":42}",
+      "{\"n\":\"411\"}（字符串拼接）",
+      "{\"n\":null}，因为处理函数看不到中间件的值",
+      "{\"n\":0}，因为每一层都得到全新的 Context"
+    ],
+    "correctIndex": 0,
+    "explanation": "中间件与处理函数共享每次请求的一个 Context，因此存储的数字在下游可见。处理函数算出 42，并将其序列化为 JSON 数字。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "给定中间件：await next(); c.res.headers.set('X-Mode', 'new')，而处理函数通过 c.header 设置了 X-Mode: old。客户端看到的 X-Mode 是？",
+    "options": [
+      "old，因为处理函数的值始终获胜",
+      "old, new（两个值拼接）",
+      "new，因为 headers.set 在返回路上替换任何已存在的值",
+      "请求因重复头错误而失败"
+    ],
+    "correctIndex": 2,
+    "explanation": "Headers.set 替换为单个值而不是追加。因此在 next() 之后运行的外层中间件会覆盖处理函数早先设置的头。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "给定：app.delete('/items/:id', (c) => c.json({ deleted: c.req.param('id') }))；DELETE /items/9 返回什么？",
+    "options": [
+      "404，因为 Hono 没有 delete helper",
+      "{\"deleted\":\"9\"}",
+      "{\"deleted\":9}（以数字形式）",
+      "405 Method Not Allowed，列出 GET"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.delete 与 app.get/app.post 一样注册 DELETE 路由。捕获到的 id 是字符串 '9'。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "给定 POST 处理函数：const body = await c.req.text(); return c.text(body.toUpperCase());，客户端发送纯文本 hello，响应体是？",
+    "options": [
+      "HELLO",
+      "{\"body\":\"hello\"}",
+      "空响应体，因为 text() 需要 JSON Content-Type",
+      "Hono 核心返回 415 Unsupported Media Type"
+    ],
+    "correctIndex": 0,
+    "explanation": "text() 读取原始解码后的请求体，与 JSON 内容类型无关。把 'hello' 转大写得到文本响应 'HELLO'。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "给定 zValidator('query', z.object({ page: z.number() })) 和 GET /list?page=2（没有 coerce），验证结果是？",
+    "options": [
+      "通过，page === 2，因为查询字符串会自动转换",
+      "通过，page === '2' 但类型标注为数字",
+      "失败（默认 400），因为查询值是字符串 '2'，z.number() 在没有强制转换时拒绝字符串",
+      "通过，因为处理函数从不读取 page"
+    ],
+    "correctIndex": 2,
+    "explanation": "URL 查询值在线路上始终是字符串。没有 z.coerce.number()（或等价手段）时，数字模式看到的是字符串，验证以默认 400 响应失败。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "给定 const client = hc<AppType>('http://localhost:8787/api')；await client.posts[':id'].$get({ param: { id: '7' } })。请求的是哪个 URL？",
+    "options": [
+      "POST http://localhost:8787/api/posts，id 在请求体中",
+      "GET http://localhost:8787/api/posts/7，参数替换进路径",
+      "GET http://localhost:8787/api/posts?id=7，仅作为查询字符串",
+      "不发送请求；$get 只构建 URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "参数输入填充带类型路由路径中的 ':' 占位符，$get 发出 GET。结果 URL 是客户端基础 URL 下的 /api/posts/7。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "给定 new Hono<{ Variables: { userId: string } }>()，中间件执行 c.set('userId', 42)，编译时发生什么？",
+    "options": [
+      "编译通过；Variables 只影响 c.get，不影响 c.set",
+      "类型错误：42 是数字，但 userId 声明为 string",
+      "编译通过，运行时把 42 转成 '42'",
+      "TypeScript 忽略 Hono 实例上的泛型"
+    ],
+    "correctIndex": 1,
+    "explanation": "Variables 泛型同时约束读取和写入。在声明为 string 的位置存入数字，会在代码运行之前就被拒绝。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "给定 basicAuth({ verify: (u, p) => u === 'ada' && p === 's3cret' })，请求携带 Authorization: Basic base64('ada:s3cret')，处理函数运行，状态码是？",
+    "options": [
+      "401，因为 Hono 从不接受 Basic 身份验证",
+      "受保护处理函数返回 200，因为 verify 返回了 true",
+      "403，因为 basic auth 始终禁止访问",
+      "请求挂起，等待 Bearer 令牌"
+    ],
+    "correctIndex": 1,
+    "explanation": "verify 批准后，有效的 Basic 凭据通过中间件。匹配的处理函数随后产生其正常响应。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/basic-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "给定受 jwt 保护的路由和一个完全没有 Authorization 头的请求，响应是？",
+    "options": [
+      "200，jwtPayload 为空",
+      "处理函数运行，jwtPayload 为 undefined",
+      "500，因为 jwt 中间件抛出了非 HTTP 错误",
+      "jwt 中间件返回 401，且处理函数不运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "没有可验证的令牌时，jwt 中间件在下游处理函数之前拒绝请求。客户端必须发送有效的 Bearer（或已配置的 Cookie）令牌才能继续。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "给定 cors({ origin: 'https://good.example' })，来自 https://evil.example 的预检请求，浏览器使用什么？",
+    "options": [
+      "回显的 Access-Control-Allow-Origin: https://evil.example",
+      "没有与恶意来源匹配的 Access-Control-Allow-Origin，因此浏览器阻止后续请求",
+      "自动的 Access-Control-Allow-Origin: *",
+      "预检成功，因为 CORS 只检查简单请求"
+    ],
+    "correctIndex": 1,
+    "explanation": "CORS 只授予已配置的来源。不允许的来源收不到匹配的 allow-origin 头，浏览器拒绝把响应暴露给脚本。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "给定处理函数在没有其他选项的情况下执行 setCookie(c, 'theme', 'dark')，响应包含什么？",
+    "options": [
+      "Set-Cookie: theme=dark 头（采用 Hono 的默认路径处理）",
+      "自动添加的 JSON 响应体字段 theme",
+      "什么都没有；Cookie 只能通过 c.header 写入",
+      "setCookie 强制的 204 状态码"
+    ],
+    "correctIndex": 0,
+    "explanation": "setCookie 向最终响应追加 Set-Cookie 头。浏览器随后在匹配路径的后续请求中回传 theme=dark。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "给定 stream 的 executor 写入 'a'，等待 10ms，然后写入 'b'，并以 c.newResponse(stream) 样式流式返回，客户端响应体读到的是？",
+    "options": [
+      "只有 'b'，因为较早的数据块被缓冲掉了",
+      "500 错误，发生在处理函数返回时",
+      "ab，按顺序以两个数据块送达",
+      "ba，因为异步写入被重排序"
+    ],
+    "correctIndex": 2,
+    "explanation": "流式 helper 在写入发生时即转发到响应体，并保持顺序。客户端把数据块拼接为 'ab'。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "给定 Node 入口：serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 3000) })，且 PORT 未设置，服务器在哪个端口监听？",
+    "options": [
+      "端口 3000",
+      "端口 8787（Workers 默认值）",
+      "随机临时端口，仅在日志中报告",
+      "没有显式端口就无法启动"
+    ],
+    "correctIndex": 0,
+    "explanation": "?? 3000 的回退在 PORT 缺失时提供 3000，Node adapter 绑定该端口并把请求转发到 app.fetch。",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "给定 app.use('*', logger()) 样式的全局日志，加上其后注册的 cors()，一个普通的 GET / 响应包含？",
+    "options": [
+      "只有日志行，因为 cors 让一切都短路了",
+      "两种中间件对未匹配的路由都不运行",
+      "两种中间件在适用处的全部效果：日志行以及最终响应上的 CORS 头",
+      "注册两个全局中间件强制得到的 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "全局中间件按注册顺序围绕路由组合。请求被记录，通过 CORS 处理，到达处理函数，再返回穿过两者。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/logger",
+    "topics": [
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "给定 const sub = new Hono().get('/', (c) => c.text('root'))；app.route('/api', sub)；GET /api 返回？",
+    "options": [
+      "'root'，因为子应用的 '/' 服务于挂载点",
+      "404，因为 '/' 路由在挂载时被丢弃",
+      "只有带尾随斜杠的 /api/ 才返回 'root'",
+      "重定向到 /，然后 / 返回 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "挂载把子应用根映射到前缀本身。因此 GET /api 到达 '/' 处理函数并返回 'root'。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "给定 etag() 中间件，客户端在 GET /data 上发送不匹配当前响应体的 If-None-Match: \"stale-tag\"，响应是？",
+    "options": [
+      "304 且无响应体，因为任何 If-None-Match 都产生 304",
+      "200，带完整当前响应体和新的 ETag",
+      "始终 412 Precondition Failed",
+      "200 空响应，带旧响应体"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有提供的标签与当前表示匹配时 304 才正确。过期标签意味着客户端已过期，因此服务器以 200 发送完整响应体。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "给定 JSX 列表：<ul>{['a', 'b'].map((x) => <li>{x}</li>)}</ul> 并用 c.html 渲染，输出包含？",
+    "options": [
+      "<ul><li>a</li><li>b</li></ul>",
+      "<ul>[object Object][object Object]</ul>",
+      "字面文本 ['a','b']，因为数组不会被渲染",
+      "只有 <li>b</li>，因为 map 只保留最后一项"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hono 的 JSX runtime 通过拼接渲染元素数组。每个映射出的 <li> 都按顺序出现在 <ul> 内。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "给定 const res = await app.request('/echo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: 3 }) })，处理函数回显 await c.req.json()，res 响应体是？",
+    "options": [
+      "{\"n\":3}",
+      "空对象 {}，因为测试不能发送请求体",
+      "{\"n\":\"3\"}（字符串形式）",
+      "404，因为 POST 需要真实服务器"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.request 在进程内把 method、headers 和 body 转发到 app.fetch。JSON 请求体在处理函数中解析为 { n: 3 } 并回显。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "给定处理函数抛出 new HTTPException(429, { message: 'slow down' }) 且没有自定义 onError，客户端收到？",
+    "options": [
+      "500 并带堆栈跟踪",
+      "429，响应体为默认处理给出的异常消息",
+      "200 且响应体为空",
+      "404，因为抛出的错误变成未找到"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认错误处理尊重 HTTPException：使用其状态码（429）和消息。仅非 HTTP 错误才塌缩为通用的 500。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "给定 const app = new Hono().basePath('/api')；app.get('/items', h)；请求 GET /items（无前缀）结果是？",
+    "options": [
+      "h 返回 200，因为 basePath 只是文档提示",
+      "自动重定向到 /api/items",
+      "404/notFound，因为路由注册为 /api/items",
+      "405 Method Not Allowed"
+    ],
+    "correctIndex": 2,
+    "explanation": "basePath 给注册加前缀，因此实际路由是 /api/items。无前缀的路径什么都不匹配，落入 notFound 处理。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "给定两次连续的 app.request 调用，中间件分别（在两个应用中）设置 c.set('who', 'first') 和 'second'，每个读取 c.get('who') 的处理函数看到？",
+    "options": [
+      "两次都是 'second'，因为 Context 存储是全局的",
+      "依次是 'first'、'second'；每个请求得到全新 Context",
+      "测试中两次都是 undefined",
+      "两个值拼接为 'firstsecond'"
+    ],
+    "correctIndex": 1,
+    "explanation": "Context 变量作用域限于单个请求/响应周期。连续或并发请求永远看不到彼此的 c.set 值。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "testing"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "给定外层中间件 await next() 后追加 X-Outer: 1，内层中间件不调用 next() 就返回 c.text('stop', 401)，客户端收到？",
+    "options": [
+      "401 'stop'，并由外层中间件在返回路上追加 X-Outer",
+      "路由处理函数返回 200 且没有 X-Outer",
+      "401 'stop'，但外层 next() 之后的代码被完全跳过",
+      "500，因为短路是错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "内层中间件让处理函数短路，但外层中间件 next() 之后的代码仍会恢复，可以修饰那个 401 响应。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "给定 app.on(['PUT', 'PATCH'], '/doc', (c) => c.text('saved')) 和 PATCH /doc 请求，响应是？",
+    "options": [
+      "404，因为 on() 只注册 PUT",
+      "405 Method Not Allowed",
+      "状态 200 的 'saved'",
+      "在 GET 预检之后才返回 'saved'"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.on 为列出的每个方法注册处理函数。PATCH 在列表中，因此处理函数运行并返回其文本响应。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "给定处理函数 await c.req.json()，但客户端以 Content-Type: application/json 发送了请求体 'not json'，且没有自定义 onError，结果是？",
+    "options": [
+      "处理函数静默收到 {}",
+      "Hono 核心解析自动生成 400",
+      "JSON 解析抛出，通过错误处理表现为 500，除非 onError/验证器处理它",
+      "200 并回显请求体 'not json'"
+    ],
+    "correctIndex": 2,
+    "explanation": "手动 json() 解析在无效 JSON 上抛 SyntaxError；Hono 核心不会替你把它变成漂亮的 400。验证器或自定义 onError 是塑造解析失败之处。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "给定 const res = await client.items.$post({ json: { name: 'x' } })，路由成功返回 201 { id } 或失败返回 422 { error }，类型良好的客户端代码如何分支？",
+    "options": [
+      "检查 res.ok，然后通过与状态匹配的 success/error 联合类型读取 res.json()",
+      "它只被类型标注为 201，因此 422 响应体若被读作 { id } 会是类型谎言",
+      "无法分支；hc 对非 2xx 会抛错",
+      "必须经过 any 强转，因为 hc 只返回 Response"
+    ],
+    "correctIndex": 0,
+    "explanation": "hc 的带类型结果编码了路由声明的状态联合。检查 res.ok（或 res.status）可在编译时在成功载荷类型与错误载荷类型之间收窄。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "给定：const route = new Hono().get('/a', h)；export type Route = typeof route；const client = hc<Route>('http://x')。调用 client.a.$get() 指向哪里？",
+    "options": [
+      "除非该路由也用 export const app 导出，否则什么都不指向",
+      "指向基础 URL 下的 GET /a，因为链式实例的 typeof 携带路由类型",
+      "指向 POST /a，因为在 get 路由上用 $get 会翻转方法",
+      "不调用 .basePath('/a') 就是编译错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "链式调用在实例类型中保留路由信息，因此 typeof route 正是 hc 所需的。$get 随后向 /a 执行 GET。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "给定 bearerAuth({ verifyToken: async (token) => token === 'good' }) 和请求头 Authorization: Bearer good，下游处理函数看到什么？",
+    "options": [
+      "401，因为 verifyToken 的结果被忽略",
+      "处理函数返回 200，因为令牌通过了验证",
+      "特别地 403 Forbidden",
+      "重定向到 /login"
+    ],
+    "correctIndex": 1,
+    "explanation": "bearerAuth 提取 Bearer 令牌并询问 verifyToken；真值结果让请求继续到处理函数，后者返回其正常响应。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "给定 hono/jwt 的 decode(token) 在一个用不同密钥伪造签名的令牌上成功，decode 实际保证了什么？",
+    "options": [
+      "签名对服务器密钥有效",
+      "对真实性什么都没保证；decode 只对载荷做 base64 解码，不验证签名",
+      "exp 还没有过期",
+      "颁发者受信任"
+    ],
+    "correctIndex": 1,
+    "explanation": "decode 是检查 helper，不是安全边界。真实性需要用正确密钥和算法调用 verify()/jwt 中间件。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "给定 cors({ allowMethods: ['GET', 'POST'] }) 和对 DELETE 的跨源预检，浏览器会怎样？",
+    "options": [
+      "允许 DELETE，因为方法只是建议",
+      "收不到覆盖 DELETE 的 Access-Control-Allow-Methods，并阻止后续请求",
+      "自动把 DELETE 降级为 GET",
+      "照样发送 DELETE，让服务器返回 405"
+    ],
+    "correctIndex": 1,
+    "explanation": "预检必须声明实际请求将用的方法。如果 DELETE 不被允许，浏览器在发出带凭据的跨源调用之前就停下。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "给定请求发送 Cookie: theme=dark; session=abc，处理函数读取 getCookie(c, 'session')，结果是？",
+    "options": [
+      "'abc'",
+      "'dark'",
+      "undefined，因为只保留第一个 Cookie",
+      "整个 Cookie 头字符串"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cookie helper 把请求头解析成名称/值对。查找 'session' 返回其值 'abc'，与存在的其他 Cookie 无关。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "给定 SSE 处理函数在等待事件期间周期性写入 ': heartbeat\\n\\n' 注释，符合规范的 EventSource 客户端如何对待它们？",
+    "options": [
+      "作为可分发给应用的 'heartbeat' 事件",
+      "作为关闭连接的错误",
+      "作为保持连接存活但不触发消息事件的注释",
+      "作为流的结尾"
+    ],
+    "correctIndex": 2,
+    "explanation": "以 ':' 开头的行是 SSE 注释。它们刷新空闲超时/代理，但不投递应用事件，这正是使用心跳注释的原因。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "给定 Bun.serve({ fetch: app.fetch, port: 3000 })，传入的 HTTP 请求如何投递到 Hono 应用？",
+    "options": [
+      "Bun 把每个请求转换成标准 Request，并调用 app.fetch(request)",
+      "Hono 在处理函数内部打开自己的 TCP 监听",
+      "自动打包的 Node http adapter",
+      "浏览器手动的 fetch 调用"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun 原生使用 Fetch 风格的处理函数，因此把 app.fetch 作为 serve 回调传入就是全部集成；不需要 adapter 转换层。",
+    "docUrl": "https://hono.dev/docs/getting-started/bun",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "给定已注册 timing() 中间件和处理函数响应，调试客户端可以从哪里查看性能？",
+    "options": [
+      "中间件添加的 Server-Timing 响应头条目",
+      "追加到响应体中的隐藏 JSON 字段",
+      "响应的 JWT 载荷",
+      "始终的 c.env.TIMING"
+    ],
+    "correctIndex": 0,
+    "explanation": "timing 中间件记录时长并在标准的 Server-Timing 头中暴露，因此浏览器 devtools 和 curl 可以把时间归因到应用阶段。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/timing",
+    "topics": [
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "给定 root.route('/a', aApp).route('/b', bApp)，其中 bApp 有 get('/x')，对 /b/x 的 GET 由谁服务？",
+    "options": [
+      "aApp 的处理函数，因为所有子应用都合并到第一次挂载",
+      "/b 前缀下的 bApp /x 处理函数",
+      "404，因为只保留一个 route() 挂载",
+      "始终是根应用的 notFound 处理函数"
+    ],
+    "correctIndex": 1,
+    "explanation": "链式 route() 挂载可组合：每个子应用保留其前缀。因此 /b/x 匹配 bApp 的 /x 路由。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "给定 compress() 中间件，客户端为文本响应发送 Accept-Encoding: identity（不接受 gzip/br），线上的响应体是？",
+    "options": [
+      "仍然 gzip 压缩，因为 compress() 忽略偏好",
+      "空的，因为没有协商出编码",
+      "纯的、未压缩的响应体",
+      "Base64 编码的文本"
+    ],
+    "correctIndex": 2,
+    "explanation": "压缩是协商出来的：没有可接受的内容编码时，中间件原样透传响应体，而不是强迫客户端接受它没有提供的 gzip。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/compress",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "给定 JSX <p>{name}</p> 在服务器端用 name = '<script>alert(1)</script>' 渲染，输出的 HTML 包含？",
+    "options": [
+      "作为活元素执行的 script",
+      "转义后的文本 &lt;script&gt;...，浏览器把它显示为文本",
+      "什么都没有；JSX 丢弃包含 '<' 的表达式",
+      "仅使用 hono/jsx/dom 时才渲染 name"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSX 文本插值会转义 HTML 元字符。因此用户数据字面显示而不是成为标记，防止通过该表达式注入。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "给定测试实际用的是 app.request('/env', {}, { MODE: 'test' })，处理函数返回 c.env.MODE，响应体是？",
+    "options": [
+      "undefined，因为 env 不能供给 app.request",
+      "'test'，来自第三个参数的模拟环境",
+      "401，因为 env 需要身份验证",
+      "生产 Workers 环境，与参数无关"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.request 的第三个参数是模拟环境/bindings 对象。读取 c.env.MODE 的处理函数在测试中看到 'test'，无需任何平台启动。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "给定只注册了 app.get('/thing', h)（没有 app.all，没有自定义 notFound），到达 POST /thing 时状态是？",
+    "options": [
+      "405，并带 Hono 核心合成的 Allow: GET 头",
+      "h 返回 200，因为任何方法都匹配该路径上的 get 路由",
+      "默认 notFound 处理返回 404，因为没有匹配的 POST 路由",
+      "路由异常导致的 500"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hono 路由是方法+路径：向只有 GET 的路径 POST 不匹配任何路由，因此 notFound 处理给出 404。核心路由没有自动的 405 层。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "给定 app.get('/files/*', (c) => c.text(c.req.param('*'))) 和 GET /files/a/b.txt，param('*') 是？",
+    "options": [
+      "'a'",
+      "'a/b.txt'，即 /files/ 之后的路径余部",
+      "'*'",
+      "undefined，因为通配符捕获是未命名的"
+    ],
+    "correctIndex": 1,
+    "explanation": "通配符捕获静态前缀之后的一切，包括斜杠。嵌套资源路径完整到达，为 'a/b.txt'。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "给定处理函数：c.status(404); return c.text('missing') —— 响应是？",
+    "options": [
+      "404，响应体 'missing'",
+      "200，响应体 'missing'",
+      "404 且响应体为空，因为 text() 不重置状态",
+      "抛错，因为状态必须传给 text()"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.status 预设由下一个响应 helper 消费的状态。因此 text() 产生带 'missing' 响应体的 404 响应。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "给定 app.use('/api/*', spyMiddleware) 会递增计数器，然后请求 GET /api/users 和 GET /web/page，计数器最终是？",
+    "options": [
+      "2，因为按路径限定的中间件到处运行",
+      "0，因为 use() 模式从不为路由运行",
+      "1，因为只有 /api/users 匹配 /api/* 模式",
+      "注册时抛错，因为 /* 对 use() 无效"
+    ],
+    "correctIndex": 2,
+    "explanation": "限定范围的中间件只为匹配路径参与。/api/users 匹配 /api/* 而 /web/page 不匹配，因此计数器递增一次。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "给定异步处理函数：await sleep(10); return c.json({ ok: true })；GET 请求收到？",
+    "options": [
+      "await 解析前立即的空 200",
+      "500，因为处理函数不能 await",
+      "延迟后处理函数 Promise 解析时返回的 { \"ok\": true }",
+      "sleep 的结果（undefined）作为响应体"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hono 在定型响应前等待处理函数的 Promise。10ms 暂停后正常发送 JSON 结果。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "给定路由 /org/:orgId/member/:memberId 和处理函数 const p = c.req.param()；GET /org/acme/member/7 使 p 等于？",
+    "options": [
+      "{ orgId: 'acme', memberId: '7' }",
+      "{ org: 'acme', member: '7' }",
+      "['acme', '7'] 数组",
+      "undefined，因为 param() 需要参数"
+    ],
+    "correctIndex": 0,
+    "explanation": "不带参数调用 param() 返回所有命名捕获构成的对象，以声明名称为键，值为字符串。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "给定处理函数前的 validator('header', (v, c) => v['x-request-id'] ? v : c.json({ error: 'missing id' }, 400))，且没有发送 x-request-id 头，客户端得到？",
+    "options": [
+      "验证器返回 400 { error: 'missing id' }，处理函数不运行",
+      "处理函数返回 200，头对象为空",
+      "500，因为手动验证器不能拒绝",
+      "401，因为头验证意味着身份验证"
+    ],
+    "correctIndex": 0,
+    "explanation": "从手动验证器函数返回 Response 会以该响应让链短路。只有验证器返回数据时处理函数才运行。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "给定 const client = hc<AppType>('http://localhost:8787')；const url = client.posts[':id'].$url({ param: { id: '3' } })；url 是什么，有发送任何请求吗？",
+    "options": [
+      "'http://localhost:8787/posts/3'，本地构建，没有发送请求",
+      "'/posts/3'，立即以 GET 获取",
+      "该帖子的 Promise<Response>",
+      "undefined，因为 $url 需要先 fetch"
+    ],
+    "correctIndex": 0,
+    "explanation": "$url 纯在客户端由带类型路由和提供的参数组合 URL。它返回字符串/URL 值用于链接，不通过网络发送任何内容。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "给定 new Hono<{ Bindings: { TOKEN: string } }>()，处理函数代码 c.env.TOKEN.toUpperCase()，而 TOKEN 运行时为 undefined，什么改善了编译时安全？",
+    "options": [
+      "什么都不改善；对 undefined 调用 toUpperCase 无论泛型如何都会在运行时抛错",
+      "Bindings 泛型把 c.env.TOKEN 类型标为 string，因此缺失 env 的错误仅在你的配置要求严格空检查时会被捕获——泛型防止拼写错误和类型错误",
+      "泛型在启动时注入默认 env 值",
+      "测试中 c.env 总包含 TOKEN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bindings 泛型给 c.env 精确的形状：错误名称/类型是编译错误。宽松配置下运行时仍可能缺失，这正是类型契约重要的原因。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "给定 bearerAuth 以坏令牌拒绝请求，响应通常包括？",
+    "options": [
+      "401 状态和 WWW-Authenticate: Bearer 挑战头",
+      "302 重定向到登录页",
+      "200 且响应体为空",
+      "500 并把令牌回显在响应体中"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bearer 身份验证失败回复 401，并以 Bearer 方案挑战客户端，表示需要（新的）凭据，而不是被永久禁止。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "给定 jwt 中间件配置密钥 'server-secret'，令牌用 'attacker-secret' 签名，对受保护路由的请求收到？",
+    "options": [
+      "200，因为任何结构有效的 JWT 都通过",
+      "401，因为签名对已配置密钥验证失败",
+      "500，因为密钥不匹配是服务器配置错误",
+      "200，并信任攻击者的 sub 声明"
+    ],
+    "correctIndex": 1,
+    "explanation": "验证用服务器密钥重算签名；在别处签名的令牌会失败，在处理函数信任其声明之前以 401 被拒绝。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "给定 cors({ origin: 'https://app.example', exposeHeaders: ['X-Total'] }) 和成功的跨源 GET，浏览器中的脚本能读取？",
+    "options": [
+      "只能读取状态和简单头；X-Total 被隐藏",
+      "X-Total 响应头，因为 exposeHeaders 把它列入脚本可访问白名单",
+      "服务器回显的请求头",
+      "Set-Cookie 值（跨源始终可读）"
+    ],
+    "correctIndex": 1,
+    "explanation": "除非列在 Access-Control-Expose-Headers 中，跨源响应会向 JavaScript 隐藏非简单头。exposeHeaders 使 X-Total 对调用脚本可读。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "RegExpRouter（在支持的运行时上）如何高效地匹配请求？",
+    "options": [
+      "它把已注册的模式编译成组合正则表达式，一次遍历就把路径与它们匹配",
+      "它同步调用每个处理函数，并丢弃方法不符的结果",
+      "它只匹配最后一秒内注册的路由",
+      "它把匹配委派给浏览器的地址栏"
+    ],
+    "correctIndex": 0,
+    "explanation": "RegExpRouter 把许多路径模式融合成少数正则表达式，因此即使有数千条路由，分发也很快。SmartRouter 会为在用的模式挑选合适的路由器。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "为什么在测试中把 Request 对象而不是 URL 字符串传给 app.request 有用？",
+    "options": [
+      "它会自动启动 Node adapter",
+      "它按设计绕过所有中间件",
+      "你可以精确设置请求头、请求体、方法和 URL（包括绝对 URL）一次，并重用/检查处理函数作为 c.req.raw 收到的同一个 Request",
+      "Request 对象是 app.request 唯一接受的输入"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.request 接受 URL 字符串加 init，或现成的 Request。提供 Request 让测试精确使用标准 Fetch 构造器——包括预构建的请求体和 signal——无需监听服务器。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "中间件在 await next() 已产生响应之后抛错，会发生什么？",
+    "options": [
+      "因为已有响应，错误被静默忽略",
+      "它传播到 Hono 的错误处理（onError/默认 500），已产生的下游响应被错误响应替换",
+      "下游响应保持不变重发",
+      "客户端的下一个中间件被再次调用"
+    ],
+    "correctIndex": 1,
+    "explanation": "组合链中任何位置的错误都会展开到应用的错误处理。如果 onError 返回响应，即便处理函数此前已产生响应，那个错误响应也成为最终响应。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "除了返回 Response 之外，处理函数还可以如何产生最终响应？",
+    "options": [
+      "它必须返回 Response；赋值 c.res 是被禁止的",
+      "它可以赋值 c.res（或依赖存放在 Context 上的 helper）并什么都不返回，由 Hono 使用 Context 的响应",
+      "它可以调用 process.exit 来刷出响应",
+      "它可以直接写套接字句柄"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理函数通常返回 c.json(...)/c.text(...)，但 Context 保存着当前响应。在中间件/处理函数中赋值 c.res 是受支持的替换待发送响应的方式。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "中间件如何检查请求体，同时让验证器之后仍能解析它？",
+    "options": [
+      "消费其中一份副本之前先克隆 Request（c.req.raw.clone()），留原请求体供下游读取",
+      "从同一流读两次；流会自动重播",
+      "把 Content-Type 设置两次 application/json",
+      "在两处都调用 c.req.json()；Hono 全局缓存已解析 JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fetch 请求体是一次性流，但 Request 可以在任一副本被消费前克隆。记录日志的中间件克隆自己的副本，保留 c.req.raw 的请求体给验证器。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "middleware"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "验证失败但你需要带字段错误的 422 时，zValidator hook 能做什么？",
+    "options": [
+      "什么都做不了；模式始终决定状态码 400",
+      "从 hook 返回 c.json({ errors: result.error }, 422)，替换默认失败响应",
+      "抛 TypeError 让 onError 编造字段错误",
+      "处理函数运行后设置 c.status(422)"
+    ],
+    "correctIndex": 1,
+    "explanation": "hook 接收失败结果，可以返回任意 Response。在此处返回 422 JSON 体是针对字段级错误载荷的官方定制点。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "hc 客户端如何在构造时自定义每个请求（例如全局 Authorization 头）？",
+    "options": [
+      "只能编辑服务器中间件",
+      "给 hc() 传入 headers/fetch 等选项，它们会被应用到客户端发出的请求上",
+      "hc 客户端不能发送请求头",
+      "对客户端对象调用 app.use"
+    ],
+    "correctIndex": 1,
+    "explanation": "hc<AppType>(baseUrl, { headers, fetch }) 让你为每个客户端提供默认头或自定义 fetch 实现，所有 $ 方法调用都继承，除非逐调用覆盖。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "authentication"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "写 new Hono() 不带任何泛型参数时，默认 Env 是什么？",
+    "options": [
+      "Bindings 和 Variables 形状为空、按需放宽的 Env",
+      "仅类型标注为 Workers 环境的 Bindings",
+      "强制 userId: string 的 Variables",
+      "没有显式 Env 就拒绝编译"
+    ],
+    "correctIndex": 0,
+    "explanation": "无参应用使用宽松的默认 Env。只有声明 new Hono<E>() 才会把 c.env 和 c.var 收紧到你声明的 Bindings 与 Variables。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "为什么相比把 session 令牌存成页面 JavaScript 可读的形式，更偏好 httpOnly session Cookie？",
+    "options": [
+      "httpOnly Cookie 发送更快",
+      "JavaScript 无法读取 httpOnly Cookie，因此 XSS 漏洞不能简单窃取 session 令牌并在别处重放",
+      "httpOnly 会自动禁用 CSRF",
+      "浏览器端到端加密 httpOnly Cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "httpOnly 让凭据不在 document.cookie 的触及范围。结合 Secure 和 SameSite 属性，脚本注入漏洞很难把 session 窃取出去。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "authentication",
+      "cookies"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "从结构上看，JWT 中签名的是什么？",
+    "options": [
+      "载荷本身，未经编码",
+      "base64url(header) + '.' + base64url(payload) 被签名（例如 HMAC），并作为第三段附加",
+      "仅 exp 声明的值",
+      "服务器的密码哈希"
+    ],
+    "correctIndex": 1,
+    "explanation": "签名覆盖编码后的 header 和 payload 段。改变任一段都会使验证失效，这就是为什么被篡改的令牌被 jwt 中间件拒绝。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "CORS 中间件动态反射任意 Origin 值时，为什么还应管理 Vary 头？",
+    "options": [
+      "Vary: Origin 告诉共享缓存响应因 Origin 而异，防止把其他来源 allow 头的缓存响应重放出去",
+      "Vary 能把预检变成 204 从而加速",
+      "没有 Vary，浏览器会完全忽略 CORS",
+      "Vary 只需要用于 Cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "动态 CORS 响应是来源专属的。声明 Vary: Origin 防止缓存把一个来源的 Access-Control-Allow-Origin 服务给另一个来源。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "对 session Cookie 而言，SameSite=Lax 相比 SameSite=Strict 允许什么？",
+    "options": [
+      "Lax 允许顶层跨站 GET 导航时发送 Cookie，但跨站 POST 时不发送；Strict 一般不对跨站请求发送",
+      "Lax 禁用 Secure",
+      "Strict 仍在跨站 POST 回调上发送 Cookie",
+      "SameSite 只影响第三方分析"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lax 是务实的默认：从邮件/OAuth 链接正常导航回来时保留 session，而跨站 POST 表单攻击得不到 Cookie。Strict 更强，但进入链接可能让用户退出登录。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "为什么流式生产者应 await stream.write()，而不是在紧循环中自发地写入？",
+    "options": [
+      "await 施加背压：写入在数据块被接受/下游就绪时解析，让慢客户端的内存保持 bounded",
+      "write() 仅同步，await 它会抛错",
+      "await 会压缩每个数据块",
+      "自发写入在断开时会自动重试"
+    ],
+    "correctIndex": 0,
+    "explanation": "流式写入器的 Promise 反映下游就绪情况。await 它把生产节流到消费，而不是为慢的或已消失的客户端缓冲无界数据。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Hono 应用在 Cloudflare Workers 上常见的两种导出形式是什么？",
+    "options": [
+      "export default app，或 export default { fetch: app.fetch }",
+      "module.exports = app，其他都不行",
+      "只有具名导出 fetch = app.fetch",
+      "Workers 忽略导出，全局发现应用"
+    ],
+    "correctIndex": 0,
+    "explanation": "Workers 调用模块默认导出的 fetch 处理函数。导出应用本身可行，因为 Hono 实例暴露 fetch；用显式对象字面量包裹也一样。",
+    "docUrl": "https://hono.dev/docs/getting-started/cloudflare-workers",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "基于 Hono 构建的生成 OpenAPI 的生态 helper（例如 zod-openapi 风格工具）典型目的是什么？",
+    "options": [
+      "用 WebSocket 替换 fetch",
+      "从运行时验证请求的那同一套路由/模式定义派生 OpenAPI 文档",
+      "压缩服务器打包结果",
+      "把路由存储到数据库"
+    ],
+    "correctIndex": 1,
+    "explanation": "这些 helper 复用你的路由和模式定义生成 OpenAPI 规约，让文档和运行时验证保持同步，而不是维护一份手写的 YAML 副本。",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "validators"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "根中间件调用 c.set('requestId', id)，挂载的子应用处理函数读取 c.get('requestId')，会怎样？",
+    "options": [
+      "为 undefined，因为子应用得到独立的 Context",
+      "能读到值，因为挂载的路由共享组合应用每次请求的那一个 Context",
+      "子应用处理函数必须用 c.env 取共享值",
+      "值在每个 app.route 边界重置"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.route 把路由组合成一个应用，每次请求服务一个 Context。因此根中间件的值在该请求的子应用处理函数中可见。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "context"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "Cache-Control: no-store 与 ETag 在目的上有何不同？",
+    "options": [
+      "它们是同义词；单独任意一个都能永久防止所有缓存",
+      "no-store 禁止存储响应，而 ETag 允许存储但支持用条件请求廉价再验证",
+      "ETag 禁止存储；no-store 支持再验证",
+      "no-store 只适用于 POST 响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "no-store 是隐私/不保留指令。ETag 则让已保留的副本可验证：匹配的 If-None-Match 换得无响应体的 304，而不是整包重新下载。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "在 Hono JSX 中，<Layout title=\"x\">body</Layout> 的 props.children 包含什么？",
+    "options": [
+      "字符串 'x'",
+      "什么都没有；children 只用于 DOM 渲染",
+      "标签之间传入的嵌套内容（'body'），供组件函数使用",
+      "JWT 载荷"
+    ],
+    "correctIndex": 2,
+    "explanation": "JSX 把嵌套内容编译为 props.children。Layout 组件通过包裹 {children} 组合页面，无需每个处理函数重复外层标记。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "为什么对同一 app.request 结果先读 res.json() 再读 res.text() 会失败？",
+    "options": [
+      "Response 响应体是一次性流；被 json() 消费后第二次读取会拒绝，因为响应体已被使用/打乱",
+      "app.request 结果是不可变快照",
+      "text() 在测试中不可用",
+      "json() 会自动克隆响应体供后续读取"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fetch Response 响应体只能消费一次。测试应在双读前 clone()，或只读一次 text() 后自己 JSON.parse。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "HTTPException 的 cause 选项有什么帮助？",
+    "options": [
+      "它设置 HTTP 状态码",
+      "它附上底层错误，让 onError/日志能检查原失败，同时以 HTTP 异常的状态/消息响应",
+      "它自动重试处理函数",
+      "它是错误的 Cookie 名"
+    ],
+    "correctIndex": 1,
+    "explanation": "把底层错误作为 cause 包起来，保留诊断信息（堆栈、数据库错误码）供服务器日志，而客户端收到你选定的干净 HTTP 状态和消息。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "为什么 Hono 模式中的路径参数名必须是 :userId 这样有效标识符？",
+    "options": [
+      "因为它们成为 c.req.param() 中的对象键和 c.req.param('userId') 的 TypeScript 类型",
+      "因为路由器把它们存为全局变量",
+      "标识符仅对通配符路由是必需的",
+      "':' 之后的任意字符串都会开始一条新路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "参数名表现为参数对象的键和带类型 param() 调用中的字面键。标识符式名称让运行时对象和推断类型都保持合理。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "typescript"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "c.var.userId 与 c.get('userId') 之间有什么实际区别？",
+    "options": [
+      "c.var 是请求体；c.get 读取请求头",
+      "c.var 在未设置时抛错，c.get 返回 undefined",
+      "c.var 是对 c.get/c.set 使用的同一 Variables 存储的带类型便捷访问器",
+      "c.var 只在中间件中有效，在处理函数中无效"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.var 把声明的 Variables 镜像为属性以便易用和类型标注。底层是中间件通过 c.set 填充的同一个每次请求的存储。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "typescript"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "const { createMiddleware, createHandlers } = createFactory<E>() 给你什么？",
+    "options": [
+      "新的服务器和新的路由器",
+      "绑定 Env 的工厂，你导出的中间件和处理函数都对 E 做类型标注，无需重复泛型",
+      "导入时自动注册路由",
+      "在处理函数中禁用严格模式的方法"
+    ],
+    "correctIndex": 1,
+    "explanation": "createFactory 一次绑定 Env 并返回带类型的创建器。用 createHandlers 导出处理函数/中间件的模块，在每个定义点都得到正确的 c.env/c.var 类型。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "typescript"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "同一 method+path 注册了两个处理函数，第一个调用 await next()，由谁服务请求？",
+    "options": [
+      "第一个处理函数的返回值始终是最终的",
+      "注册顺序无关；Hono 随机挑选",
+      "第二个处理函数作为下游运行，其响应成为最终响应，除非第一个随后替换 c.res",
+      "两者并行运行，响应合并"
+    ],
+    "correctIndex": 2,
+    "explanation": "同一路由的多个处理函数形成迷你链。调用 next() 委派给后续处理函数；不调用 next() 则第一个处理函数的响应结束链。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "什么时候 c.req.parseBody() 比直接读 c.req.raw.formData() 更可取？",
+    "options": [
+      "当不需要文件元数据时，parseBody 对 urlencoded/multipart 请求体返回字段普通对象，比处理 FormData API 更简单",
+      "parseBody 只适用于 JSON 请求体",
+      "raw.formData() 在 Hono 中根本不能用",
+      "parseBody 会自动验证上传文件类型"
+    ],
+    "correctIndex": 0,
+    "explanation": "parseBody 把表单提交收拢为以字段为键的对象（与 'form' 验证器检查的形状相同）。需要 File 对象及其明细时降到 raw.formData()。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "两条路由仅参数名不同时可能出什么问题，例如 /users/:id 和 /users/:userId？",
+    "options": [
+      "没问题；参数名无关紧要，因为处理函数收不到名称",
+      "路由器自动给两条路径都加 /users 前缀",
+      "第二次注册会在闭包中静默改名第一个处理函数的参数",
+      "两种模式匹配同一路径形状，因此分发取决于路由器规则，两个处理函数可能互相遮蔽，而不是服务不同的资源"
+    ],
+    "correctIndex": 3,
+    "explanation": "两种模式描述同一路径形状。应把它们看作给一条路由起两个名字：选一个规范参数名，或用方法或静态片段把它们区分开。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "响应就绪后在 Cloudflare Workers 上为什么 c.executionCtx.waitUntil(...) 有用？",
+    "options": [
+      "它保持 HTTP 响应打开，直到后台工作完成",
+      "调用 c.json() 前必须用它",
+      "它把处理函数转换成 WebSocket",
+      "它登记运行时在响应后仍可继续做的工作（例如日志或缓存预热），而不延迟客户端"
+    ],
+    "correctIndex": 3,
+    "explanation": "waitUntil 在响应立即返回的同时延长调用的生命周期。它适合那些不能拖慢客户端的自发分析或响应后写入。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "在一次调用中注册多个中间件，例如 app.use(a, b, c)，对执行顺序意味着什么？",
+    "options": [
+      "它们合并成一个中间件并行运行",
+      "列表中只有最后一个中间件被注册",
+      "使用时注册顺序被逆转",
+      "它们按列出的顺序组成链运行：较早的中间件在 await next() 周围包裹较晚的中间件"
+    ],
+    "correctIndex": 3,
+    "explanation": "可变参数的 use() 按顺序组合所列函数。第一个列出的最外层，因此其 next() 前代码最先运行，next() 后代码最后运行。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "中间件赋值 c.res，之后的处理函数什么都不返回，发送给客户端的是什么？",
+    "options": [
+      "500，因为处理函数必须始终返回 Response",
+      "返回 undefined 强制的空 204",
+      "上一个请求的响应，被运行时复用",
+      "Context 上持有的响应不会因处理函数什么都不返回而消失，因此中间件赋值的 c.res 可作为最终响应"
+    ],
+    "correctIndex": 3,
+    "explanation": "Context 携带当前响应。只读取数据（或依赖已设置 c.res 的上游代码）的处理函数可以保留该响应，而不是返回新响应。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "c.req.header('Authorization') 对头名称大小写的行为如何？",
+    "options": [
+      "头名称必须与客户端的原始大小写完全一致，否则结果为 undefined",
+      "它只对 hc 客户端发送的请求返回该头",
+      "它返回前把值转小写",
+      "通过底层 Headers 对象的头查找大小写不敏感，因此 'authorization' 和 'Authorization' 找到同一值"
+    ],
+    "correctIndex": 3,
+    "explanation": "HTTP 头名称大小写不敏感，Fetch Headers 使查找规范化。客户端发送 X-Custom 而处理函数询问 x-custom，两者仍会相遇。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "日志中间件中检查请求体而不破坏下游 JSON 验证器，安全做法是什么？",
+    "options": [
+      "在 logger 中读取并解析请求体，然后让验证器重读同一被打乱的流",
+      "把已解析对象存入 c.env 给验证器",
+      "让客户端把请求体发两遍",
+      "先克隆原始 Request 再读自己的副本，把原请求体留给下游"
+    ],
+    "correctIndex": 3,
+    "explanation": "消费前克隆让每边都有自己的可读副本。下游验证器随后照常解析未动的原始流。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "middleware"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "如何把 hc 客户端指向进程内测试替身而不是真实 HTTP 服务器？",
+    "options": [
+      "不能；hc 始终打开套接字",
+      "用测试请求体调用 $url",
+      "把客户端用 app.use() 注册",
+      "在选项中给 hc 提供自定义 fetch 实现，拦截客户端发出的请求"
+    ],
+    "correctIndex": 3,
+    "explanation": "hc 接受 fetch 选项。提供由 app.request 或桩支持的 fetch，测试无需监听端口就能演练带类型客户端。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "为什么角色检查应放在身份验证中间件填充用户之后的中间件或处理函数中？",
+    "options": [
+      "角色在签名检查前从 JWT 头读取",
+      "角色中间件必须在令牌验证之前运行",
+      "中间件无法读取 jwtPayload，因此检查必须在客户端",
+      "身份验证回答“是谁”，授权回答“这个谁能否做这件事”；混淆它们会让 401 和 403 响应出错"
+    ],
+    "correctIndex": 3,
+    "explanation": "身份验证确立身份；授权随后决定权限，并对已验证但被禁止的用户选择 403。分开步骤保持这些状态码有意义。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "jwt 中间件与在每个处理函数中手动验证令牌有什么实际区别？",
+    "options": [
+      "手动验证更快，因为跳过了头",
+      "中间件根本不读取令牌",
+      "手动代码产生不同的载荷格式",
+      "中间件把密钥/算法/Cookie 配置和拒绝逻辑集中，处理函数只需读取已验证的载荷"
+    ],
+    "correctIndex": 3,
+    "explanation": "把验证集中避免了在每个处理函数中重复密钥处理、过期检查和 401 塑形。处理函数可以信任：能到达它们就意味着令牌已验证。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "middleware"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "CORS 的 allowHeaders 选项在预检响应中控制什么？",
+    "options": [
+      "脚本可读取哪些响应头",
+      "多少来源可调用 API",
+      "最大请求体大小",
+      "后续跨源请求可发送哪些请求头（Access-Control-Allow-Headers），由服务器许可"
+    ],
+    "correctIndex": 3,
+    "explanation": "预检同时协商方法和头。allowHeaders 列出非简单请求头，例如 Authorization 或 X-Api-Key，浏览器在预检成功后可发送它们。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "处理函数中为什么用 getCookie 解析 Cookie，而不是手动拆分原始 Cookie 头？",
+    "options": [
+      "必须手动拆分，getCookie 已弃用",
+      "原始拆分返回带类型的值而非字符串",
+      "getCookie 自动验证 Cookie 签名",
+      "getCookie 解析名称/值对（包括含 '=' 的值），处理函数无需重新实现头语法"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cookie 头是带自身分隔符规则的名称/值对列表。该 helper 集中处理这种解析，包括值内含 '=' 的边缘情况。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "把上游 fetch 响应体通过 Hono 处理函数管道转发时，用该响应体流喂入新 Response 返回，达到什么效果？",
+    "options": [
+      "迫使上游响应体先经过 JSON 解析",
+      "发送任何内容前把整个响应体缓存在内存中",
+      "把响应变成 SSE 流",
+      "客户端在上游生产者发出数据块时即收到数据块，处理函数无需物化完整响应体"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fetch 请求体是流。把 ReadableStream 交给 Response，运行时即可增量转发数据块，大型或缓慢的上游延迟和内存都低。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "团队在 Node.js 上为什么选暴露 getRequestListener 的 adapter 而不是 serve()？",
+    "options": [
+      "它在监听器内禁用 Hono 路由",
+      "serve() 不能与 app.fetch 一起用",
+      "getRequestListener 启动 RPC 客户端",
+      "团队已有自己的 http.Server（自定义超时、套接字，或另一个框架），希望 Hono 处理它收到的请求"
+    ],
+    "correctIndex": 3,
+    "explanation": "getRequestListener 返回已存在的 Node 服务器每次请求调用的 (req, res) 回调。serve() 是 Hono 自行拥有服务器时的快捷方式。",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "ORM、队列或 auth 库这类生态工具无需修改 Hono 核心即可与其集成，是什么意思？",
+    "options": [
+      "它们用自己的调度器替换 app.fetch",
+      "它们需要分叉路由器",
+      "它们只在浏览器中运行",
+      "它们通过普通的处理函数/中间件代码和 Fetch 标准的 Request/Response 值工作，因此 Hono 仍是路由层"
+    ],
+    "correctIndex": 3,
+    "explanation": "因为处理函数是基于标准对象的普通函数，ORM 调用、队列入队或身份验证检查可插入处理函数或中间件。集成不需要框架内部钩子。",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "子应用已经用了 basePath('/v1')，又用 app.route('/api', subApp) 挂载时应注意什么警告？",
+    "options": [
+      "挂载会相互抵消，路由在 '/' 服务",
+      "子应用一旦挂载到任何地方，basePath 就被忽略",
+      "TypeScript 禁止 basePath 与 route() 组合",
+      "前缀会叠加，实际路由变成 /api/v1/...，除非丢弃两个前缀中的一个"
+    ],
+    "correctIndex": 3,
+    "explanation": "挂载加上 /api，而子应用的自有路由在 basePath 下已携带 /v1。每个前缀段应从一处负责，避免双重路径。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "内置 cache 中间件的 Cache-Control maxAge 与 ETag 有何不同？",
+    "options": [
+      "maxAge 是验证器；ETag 告诉缓存可复用响应多长时间",
+      "它们是同一头两种拼写",
+      "maxAge 给已存响应声明新鲜期，ETag 标识版本用于再验证",
+      "两者都不适用于 GET 响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "新鲜期（max-age）表示无需询问即可复用；ETag 表示廉价地询问已存副本是否仍是最新的。缓存中间件依靠 Cache-Control 指令作用于其已存条目。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cache",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Hono JSX 中组件把 props 展开到原生元素上（例如 <a {...props}>）时会怎样？",
+    "options": [
+      "展开属性成为元素的文本内容",
+      "展开仅在组件上有效，在元素上无效",
+      "用展开后元素丢失全部属性",
+      "展开的 props 作为属性传给该元素，调用方可用一个对象转发 href、class 和处理函数"
+    ],
+    "correctIndex": 3,
+    "explanation": "JSX 把展开编译到目标上。在原生元素上，键成为 HTML 属性，这正是小封装组件无需枚举每个 prop 就能转发的方式。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "测试为何通过 Request signal 中止 app.request，而不是简单忽略其结果？",
+    "options": [
+      "app.request 对带 signal 的请求一律拒绝",
+      "中止只改变响应状态文本",
+      "各 Fetch 实现都忽略 signal",
+      "已中止的 signal 模拟客户端断开到达处理函数，演练应用内部的超时和取消路径"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理函数可观察 c.req.raw.signal。测试中传入已中止或正在中止的 signal，验证应用以对消失客户端的方式停止工作。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "自定义 onError 处理函数在格式化错误时自身抛错，兜底是什么？",
+    "options": [
+      "客户端收到原处理函数的响应不变",
+      "Hono 重试原处理函数一次",
+      "错误传播到最后手段的 500 样式响应，而不是无限穿过 onError 循环",
+      "进程以抛出的错误退出"
+    ],
+    "correctIndex": 2,
+    "explanation": "错误处理必须收敛。如果格式化用的 onError 也失败，框架回退到通用错误响应，而不是递归穿过同一处理函数。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Hono 的 TrieRouter（某些配置使用）与纯模式列表路由器相比强调什么？",
+    "options": [
+      "它把处理函数存在 Cookie 中",
+      "它要求每条路由都是 WebSocket",
+      "它禁用静态片段优先级",
+      "它把路径片段组织成树，匹配时共享前缀只遍历一次"
+    ],
+    "correctIndex": 3,
+    "explanation": "片段树在查找时共享路由间的公共前缀。这适合有许多路由共享 /orgs/:id/... 之类前缀的 API。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "为什么应让 c.set 值限于每次请求，而不是在中间件中把每用户数据写进模块级变量？",
+    "options": [
+      "模块变量读取更慢",
+      "Context 存储跨进程共享",
+      "Hono 完全禁止模块级变量",
+      "并发请求在 await 点交错，共享变量会把一个用户的值泄漏进另一个的响应"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步处理函数在 await 处让出，期间其他请求运行。每次请求专属的 Context 存储是防止跨用户泄漏的隔离边界。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "compress() 与 etag() 中间件同时注册时应考虑什么相互作用？",
+    "options": [
+      "它们互相抵消，都变为空操作",
+      "compress() 完全禁用条件请求",
+      "etag() 必须在路由器存在之前注册",
+      "压缩会改变响应体，因此再验证语义必须指已协商编码实际发送的表示"
+    ],
+    "correctIndex": 3,
+    "explanation": "ETag 标识一个表示。如果压缩按 Accept-Encoding 改变字节，缓存需要与正在服务的编码变体一致的验证器。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/compress",
+    "topics": [
+      "caching-and-compression",
+      "middleware"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "服务器路由用状态码返回 c.json 但没有显式对象模式时，hc 的 TypeScript 故事如何变化？",
+    "options": [
+      "推断失败，客户端类型自动变成 any",
+      "类型系统在所有情况下都忽略状态码",
+      "客户端仍从 c.json 参数推断字面载荷形状，并把状态码推断为字面类型",
+      "hc 在给任何路由标注类型前需要 Zod 模式"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.json(obj, 201) 同时贡献对象形状和 201 字面量到路由类型。hc 无需单独模式定义即可呈现该联合。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Hono 在处理函数中读取已验证的 cookie 目标的 helper 有什么目的？",
+    "options": [
+      "它以无类型方式从头重新解析 Cookie 头",
+      "它在验证后删除 Cookie",
+      "它把 Cookie 转成 JSON 请求体字段",
+      "它在声明的模式下返回已检查的 Cookie 值，处理函数读取带类型的 session/theme 值，而不是原始头片段"
+    ],
+    "correctIndex": 3,
+    "explanation": "'cookie' 目标验证器把 Cookie 对收集成对象并按模式检查。valid('cookie') 随后给处理函数带类型的值，而不是手动拆头。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "cookies"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "用自定义方法字符串（如 'PURGE'）的 app.on 什么时候比 app.all 更可取？",
+    "options": [
+      "app.all 不能注册任何处理函数",
+      "自定义方法由 RPC 客户端处理",
+      "app.on 正好针对所列方法，而 app.all 还会对同一路径上的 GET/POST 应答",
+      "方法必须小写注册 app.all 才行"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.on 接受显式方法列表，因此只处理 PURGE 的处理函数不会吞掉该路径上的普通动词。app.all 是给真正任意方法的端点。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "给定 app.get('/shops/:shopId/items/:itemId', (c) => c.json(c.req.param())) 和 GET /shops/s9/items/i4，JSON 响应体是？",
+    "options": [
+      "{\"shopId\":\"s9\"}，因为嵌套参数在第一次捕获处停止",
+      "{\"shopId\":\"s9\",\"itemId\":\"i4\"}，但 id 值是数字",
+      "{\"s9\":\"i4\"}，以值而非名称为键",
+      "{\"shopId\":\"s9\",\"itemId\":\"i4\"}，两个捕获都是字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "param() 不带参数返回以声明名称为键的每个命名捕获。shopId 和 itemId 都是字符串出现。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "给定中间件：c.set('visits', 1); await next(); c.set('visits', 2)，处理函数返回 c.text(String(c.get('visits')))，客户端收到什么响应体？",
+    "options": [
+      "'2'，因为 next() 之后设置在处理函数前运行",
+      "空响应体，因为 next() 之后的设置被丢弃",
+      "'12'，因为两个值被拼接",
+      "'1'，因为处理函数在两次设置之间作为下游运行，在第二次设置执行前作答"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理函数在两次 c.set 调用之间于 await next() 期间执行。因此它读到 1；之后设置成 2 发生在响应产生之后。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "给定 app.patch('/notes/:id', (c) => c.json({ id: c.req.param('id'), ok: true })) 和 PATCH /notes/n77 请求，响应是？",
+    "options": [
+      "404，因为 Hono 没有 patch helper",
+      "405，因为 PATCH 需要 app.on",
+      "{\"id\":77,\"ok\":true}，id 被解析为数字",
+      "{\"id\":\"n77\",\"ok\":true}，回显自命名捕获"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.patch 与其他动词 helper 一样注册 PATCH 路由。捕获到的 id 仍是路径片段中的字符串 'n77'。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "给定处理函数：const raw = c.req.raw.clone(); const copy = await raw.text(); const parsed = await c.req.json(); return c.json({ copy, echoed: parsed.n })，客户端 POST JSON {\"n\":5}，响应是？",
+    "options": [
+      "500，因为 clone() 不能在 raw 上调用",
+      "{\"copy\":\"\",\"echoed\":5}，因为克隆排空了原请求体",
+      "{\"copy\":\"{\\\"n\\\":5}\",\"echoed\":5}，因为克隆在消费任一请求体前取了，两次读取都成功",
+      "{\"copy\":\"\",\"echoed\":null}，因为 raw.text() 消费了原请求体"
+    ],
+    "correctIndex": 2,
+    "explanation": "任何读取前克隆会把流分成两份可消费副本。克隆产生原始文本，原请求体下游仍可解析为 JSON。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "middleware"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "给定 POST /cart 上 zValidator('json', z.object({ qty: z.coerce.number().int() })) 和请求体 {\"qty\":\"3\"}，处理函数把 valid('json').qty 读为？",
+    "options": [
+      "字符串 '3'，因为强制转换仅用于输出",
+      "被拒绝的请求，因为 JSON 数字必须以数字到达",
+      "null，因为类型不同时 qty 被丢弃",
+      "3（数字），因为 z.coerce.number() 在验证期间转换字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "强制转换模式在解析时转换线上传输的值。JSON 中的字符串 '3' 仍可为处理函数强制转换为数字 3。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "给定 const client = hc<AppType>('http://api.test', { headers: { 'X-App': 'shop' } }) 和调用 client.items.$get()，请求使用哪个 URL 和头？",
+    "options": [
+      "GET http://api.test/items 且无自定义头，因为头只适用于 $post",
+      "POST http://api.test/items，头在 JSON 请求体中",
+      "GET http://api.test/X-App，shop 作为查询值",
+      "GET http://api.test/items，每次调用都由客户端选项供给 X-App: shop"
+    ],
+    "correctIndex": 3,
+    "explanation": "hc 选项中的客户端级头会被应用到客户端发出的请求。$get 到 /items 时携 X-App: shop，与带类型路由一起。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "给定 new Hono<{ Variables: { traceId: string } }>()，处理函数读取 c.var.traceId 而没有中间件设置它，处理函数运行时观察到什么？",
+    "options": [
+      "类型在编译时保证该值是非空字符串",
+      "c.var 给出字符串 'undefined'",
+      "运行时为 undefined，尽管声明了类型，因为类型不会填充每次请求的存储",
+      "工厂供给的空 Hono 应用实例"
+    ],
+    "correctIndex": 2,
+    "explanation": "泛型描述预期形状；它们不运行中间件。如果什么都没调用 c.set('traceId', ...)，运行时值就缺失，与声明类型无关。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "给定 app.use('/deals/*', basicAuth({ verify: (u, p) => u === 'promo' && p === 'deal1' }))，GET /deals/today 带 Basic promo:deal1，再加无身份验证的 GET /catalog，结果是？",
+    "options": [
+      "两个请求都返回 401，因为限范围身份验证全局生效",
+      "GET /deals/today 返回 401，/catalog 返回 200",
+      "GET /deals/today 通过身份验证到达其处理函数，而 /catalog 从不运行限定范围的中间件，正常返回",
+      "两个处理函数都无身份验证运行，因为 basicAuth 只记录凭据"
+    ],
+    "correctIndex": 2,
+    "explanation": "按路径限定的 basicAuth 只守卫 /deals/*。正确凭据到达 deals 处理函数；/catalog 在模式之外，不受影响。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/basic-auth",
+    "topics": [
+      "authentication",
+      "middleware"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "给定 jwt({ secret: 's3cr3t', cookie: 'auth' }) 和携带 Cookie: auth=<valid-token> 的请求，受保护处理函数如何读取载荷？",
+    "options": [
+      "401，因为设置 secret 时 jwt 中间件忽略 Cookie",
+      "undefined，因为 Cookie 令牌需要在处理函数中用 decode()",
+      "c.get('jwtPayload') 读取已验证载荷，因为 Cookie 令牌像 Bearer 令牌一样被验证了",
+      "500，因为 Cookie 名不能含 'auth'"
+    ],
+    "correctIndex": 2,
+    "explanation": "配置 cookie 后，jwt 中间件从该 Cookie 提取令牌并以同样方式验证。下游代码照常读取已验证载荷。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "cookies"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "给定 cors({ origin: 'https://shop.example', allowHeaders: ['X-Cart-Id'] }) 和请求 X-Cart-Id 的预检，预检响应包含？",
+    "options": [
+      "索要 X-Cart-Id 值的 401",
+      "没有 allow-headers，因为 allowHeaders 只影响实际请求",
+      "以 Access-Control-Allow-Origin: * 取代已配置来源",
+      "Access-Control-Allow-Headers 列出 X-Cart-Id（外加默认项），浏览器可为后续实际请求发送该头"
+    ],
+    "correctIndex": 3,
+    "explanation": "预检协商自定义请求头。在 allowHeaders 中列 X-Cart-Id，会在 Access-Control-Allow-Headers 中宣告，后续请求可携带它。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "给定处理函数：setCookie(c, 'lang', 'fr=CA', { path: '/' })；随后请求发送 Cookie: lang=fr=CA，getCookie(c, 'lang') 返回？",
+    "options": [
+      "'fr'",
+      "整个 'lang=fr=CA' 对，包括名称",
+      "undefined，因为含 '=' 的值被丢弃",
+      "'fr=CA'，因为值合法地可能包含 '='，解析只在第一个 '=' 处拆分"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cookie 解析在每个对的第一个 '=' 处拆分。余下的 'fr=CA' 是值，这就是 getCookie 原样返回它的原因。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "给定用 streamSSE 写事件 'tick' 数据 '1'、再写 '2' 的 SSE 处理函数，发送 Last-Event-ID: 1 的重连 EventSource 应收到？",
+    "options": [
+      "两个事件合并为一个数据字段",
+      "自动收到 Hono 核心重发的未收到的 '2' 事件",
+      "404，因为 SSE 流不能重连",
+      "只得到全新订阅，协议本身不保证重播；重播取决于服务器处理函数利用最后 id 恢复其事件源"
+    ],
+    "correctIndex": 3,
+    "explanation": "SSE 重连是浏览器行为；恢复是应用逻辑。服务器自行读 Last-Event-ID，并决定从自身事件日志重播什么。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "给定把 getRequestListener(app) 传给已存在的 http.createServer，传入的 Node 请求由谁处理？",
+    "options": [
+      "RPC 客户端拦截套接字流量",
+      "Hono 每次请求在随机端口打开第二个服务器",
+      "由路由合成的 Express 中间件",
+      "监听器把它转换成 Fetch Request，调用 app.fetch，并把 Response 写回 Node 响应对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "getRequestListener 是 Node 桥梁：它把 req/res 适配为 app.fetch 期望的 Fetch 对象，并把返回的 Response 流回。",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "给定 const billing = new Hono().post('/charge', h)；app.route('/pay', billing)；POST /pay/charge 请求由谁服务？",
+    "options": [
+      "404，因为 route() 只挂载 GET 处理函数",
+      "根应用的 notFound 处理函数，因为子应用 POST 被丢弃",
+      "/pay 前缀下 billing 的 /charge 处理函数，返回其正常响应",
+      "GET /charge 处理函数，因为 POST 在挂载时被改写"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载保留方法和路径。POST /pay/charge 匹配在 /pay 下组合的子应用 POST /charge 路由。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "给定 GET /feed 上 maxAge 60 的 cache 中间件，返回 'v1'，60 秒内第二个相同 GET 收到？",
+    "options": [
+      "新的 500，因为缓存响应立即过期",
+      "重定向到 /feed?cached=1",
+      "只有客户端重发 ETag 时才收到 v1",
+      "在 maxAge 内用 Cache-Control 新鲜期返回已存的 'v1' 响应，而不是重跑处理函数"
+    ],
+    "correctIndex": 3,
+    "explanation": "缓存中间件在 maxAge 窗口内按其键存储响应。该窗口内的重复请求从缓存服务，不重跑处理函数。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cache",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "给定 JSX const Row = (p) => <li {...p}>{p.label}</li> 用作 <Row class=\"hot\" label=\"Sale\" />，渲染出的 <li> 包含？",
+    "options": [
+      "什么都没有，因为组件不能把 props 展开到元素上",
+      "只有 label=\"Sale\"，因为 class 被组件消费了",
+      "字面文本 '{...p}'，因为展开没有被编译",
+      "class=\"hot\" label=\"Sale\" 作为属性，'Sale' 作为文本，因为展开转发 props，子元素渲染标签"
+    ],
+    "correctIndex": 3,
+    "explanation": "把 p 展开到 <li> 上会把其条目转发为属性，{p.label} 渲染为元素文本。Row 这类封装组件正依靠这种转发。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "给定 app.onError((err, c) => { throw new Error('formatter down') }) 和处理函数抛 new Error('db')，GET 请求收到？",
+    "options": [
+      "原始 'db' 错误响应体，因为 onError 被重试",
+      "格式化失败者返回的 200 空响应体",
+      "挂起，因为错误处理等待 onError 返回",
+      "通用 500 兜底响应，因为自定义错误格式化器自身失败了"
+    ],
+    "correctIndex": 3,
+    "explanation": "抛错的 onError 不能自作兜底。Hono 面对这种情况用最后手段的错误响应作答，而不是递归或挂起。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "给定 Workers 处理函数：c.executionCtx.waitUntil(logLater()); return c.text('ok')，客户端收到？",
+    "options": [
+      "只有 logLater() 完成后才收到 'ok'，因为 waitUntil 阻塞响应",
+      "流保持打开直到日志完成",
+      "什么都不收到，直到下一个请求触发日志",
+      "立即收到 'ok'，同时 logLater() 在 waitUntil 下于响应发送后继续"
+    ],
+    "correctIndex": 3,
+    "explanation": "waitUntil 是 Workers 上响应后工作的手段。客户端立即得到作答，运行时为日志 Promise 保持调用存活。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "给定 app.use(first, second)，两者都在 await next() 前记 'in'、之后记 'out'，处理函数记 'H'，日志序列是？",
+    "options": [
+      "second-in, first-in, H, first-out, second-out",
+      "H, first-in, second-in, first-out, second-out",
+      "first-in, H, second-in, second-out, first-out",
+      "first-in, second-in, H, second-out, first-out"
+    ],
+    "correctIndex": 3,
+    "explanation": "可变参数 use() 按列出顺序组合。first 是最外层：先进入、最后退出，second 和处理函数嵌在它内部。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "给定中间件：c.res = c.text('preset', 202)；处理函数从不调用 await next()、只是直接返回；GET 收到？",
+    "options": [
+      "500，因为处理函数返回 undefined",
+      "返回 undefined 强制的 204 空响应体",
+      "处理函数自身的隐式文本响应",
+      "202 响应体 'preset'，因为上游设置的 Context 响应在处理函数无产出时站住"
+    ],
+    "correctIndex": 3,
+    "explanation": "上游中间件用预设的 c.res 让链短路，因此没有下游处理函数运行。该预设响应就是最终作答。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "给定客户端发送头 'AUTHORIZATION: Bearer tok'，处理函数读取 c.req.header('authorization')，值是？",
+    "options": [
+      "undefined，因为大小写必须完全一致",
+      "空字符串，因为 Fetch 中头名称大小写敏感",
+      "'Bearer tok'，因为 Headers 查找大小写不敏感",
+      "'authorization'，因为查找回显询问的名称"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fetch Headers 对名称查找做大小写不敏感规范化。询问 'authorization' 的处理函数能找到客户端的 'AUTHORIZATION' 条目。",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "给定 hc<AppType>('http://unused.test', { fetch: async () => new Response(JSON.stringify({ stub: true }), { status: 200 }) }) 和 await client.ping.$get()，调用返回？",
+    "options": [
+      "网络错误，因为 unused.test 无法解析",
+      "通过 HTTP 获取的真实 /ping 响应",
+      "unused.test 服务器的 404",
+      "桩化的 200 { stub: true } 响应，因为自定义 fetch 应答而非网络"
+    ],
+    "correctIndex": 3,
+    "explanation": "fetch 选项替换传输。hc 把请求交给所供 fetch，测试无需服务器即可确定性地桩化响应。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "给定 jwt 中间件及其后的角色中间件，请求带角色声明 'viewer' 的有效令牌命中仅管理员处理函数，响应是？",
+    "options": [
+      "401，因为角色失败是身份验证失败",
+      "200，因为有效令牌授予每个角色",
+      "重定向到 /login 并保留 viewer session",
+      "403 Forbidden，因为用户已通过身份验证但未获管理员授权"
+    ],
+    "correctIndex": 3,
+    "explanation": "401 表示身份不明；403 表示已识别但不被许可。身份验证成功后的角色检查正确地对 viewer 产生 403。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "给定 cors({ origin: 'https://admin.example', allowHeaders: ['Authorization', 'X-Trace'] }) 和来自该来源请求头 X-Trace 的预检，浏览器继续是因为？",
+    "options": [
+      "预检对同路径请求始终成功",
+      "带凭据请求忽略 allowHeaders",
+      "响应回显 admin.example 的 Access-Control-Allow-Origin，并在允许头中列出 X-Trace",
+      "服务器以 X-Trace 值本身应答预检"
+    ],
+    "correctIndex": 2,
+    "explanation": "匹配的来源加上 Access-Control-Allow-Headers 中的 X-Trace 满足预检协商。浏览器随后带该头发送实际请求。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "给定处理函数转发上游响应体：const up = await fetch('https://files.example/big'); return new Response(up.body)，下载它的客户端收到？",
+    "options": [
+      "Hono 核心重编码为 JSON 的完整响应体",
+      "500，因为处理函数只能返回 c.text/c.json 结果",
+      "空响应体，因为上游流不能返回",
+      "上游产生数据块时即转发的数据块，处理函数无需缓冲完整文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "用上游 ReadableStream 返回 Response 会增量管道传输字节。内存保持有界，而不是先装入整个文件。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "给定 const listener = getRequestListener(app)；const server = http.createServer(listener)；server.listen(3100)，对 3100 端口的请求由谁处理？",
+    "options": [
+      "adapter 合成的 Express 风格路由",
+      "仅静态文件服务，路由被忽略",
+      "Node 进程内运行的 RPC 客户端",
+      "通过监听器转换每个 Node 请求而到达的 Hono app.fetch"
+    ],
+    "correctIndex": 3,
+    "explanation": "你自己的 Node 服务器接收套接字；监听器把每个请求适配为 Fetch 形式，调用 app.fetch，并把 Response 写回。",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "给定 const sub = new Hono().basePath('/v2').get('/status', h)；app.route('/api', sub)；GET /api/status 返回？",
+    "options": [
+      "h 返回 200，因为挂载时丢弃 basePath",
+      "404，因为 basePath 与 route() 不能共存",
+      "只有 /api/v2/status 时 h 返回 200，因为两个前缀叠加",
+      "从 /api/status 重定向到 /api/v2/status"
+    ],
+    "correctIndex": 2,
+    "explanation": "挂载加上 /api，而子应用的 basePath 已经加了 /v2。实际路径是 /api/v2/status，因此 /api/status 什么都不匹配。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "给定 GET /feed 前有 maxAge 30 的缓存中间件，31 秒后到达的请求，处理函数再次运行是因为？",
+    "options": [
+      "缓存条目只以 user agent 为键",
+      "maxAge 只是浏览器可能忽略的提示，在服务器端无效",
+      "已存条目超过新鲜期，因此中间件重新执行下游并存储新响应",
+      "客户端收到 304，因为 maxAge 过期合成了条件请求"
+    ],
+    "correctIndex": 2,
+    "explanation": "maxAge 后缓存副本已过期。中间件未命中（或重新验证），处理函数产生新响应供下一窗口存储。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cache",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "给定 JSX <span {...{ id: 'x1', title: 'Tip' }}>hi</span> 用 c.html 渲染，输出的 span 带有？",
+    "options": [
+      "无属性，因为元素上对象展开被忽略",
+      "id=\"x1\" 和 title=\"Tip\" 属性，文本 'hi'",
+      "字面 '{...}' 属性名",
+      "只有 title，因为 id 被运行时保留"
+    ],
+    "correctIndex": 1,
+    "explanation": "把对象展开到原生元素上会把每个键赋为属性。span 渲染时文本周围带 id 和 title。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "给定 const ctrl = new AbortController()；ctrl.abort()；const res = await app.request(new Request('http://t/slow', { signal: ctrl.signal }))，处理函数等待长操作并检查 c.req.raw.signal.aborted，处理函数观察到？",
+    "options": [
+      "signal.aborted === false，因为 app.request 剥离 signal",
+      "正常完成的响应，因为已中止请求被重试",
+      "signal.aborted === true，处理函数可放弃为已离开客户端做的工作",
+      "signal.aborted === true，但只在处理函数返回后，因为 signal 被缓冲"
+    ],
+    "correctIndex": 2,
+    "explanation": "传给 app.request 的 Request 把其 signal 作为 c.req.raw.signal 带入处理函数。已中止的 signal 让感知取消的代码立即停止。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "给定 TrieRouter 风格前缀 /orgs/:org/settings 和 /orgs/:org/members，对 /orgs/o1/settings 的请求通过遍历什么来匹配？",
+    "options": [
+      "共享的 /orgs/:org 片段一次，然后分支到 settings 分支",
+      "按注册顺序从头检查每个已注册模式",
+      "路径匹配前的 Cookie 查找",
+      "RPC 客户端路由表而非服务器路由器"
+    ],
+    "correctIndex": 0,
+    "explanation": "片段树在查找时共享公共前缀。匹配走 /orgs、:org 捕获，然后选其下的 settings 分支。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "给定两个并发请求，其处理函数在中间件设置 c.set('userId', <各自请求的用户>) 后都 await 一次 sleep，每个读取 c.get('userId') 的处理函数看到？",
+    "options": [
+      "任一请求最近设置的那个 userId",
+      "两者都为 undefined，因为设置在 await 间丢失",
+      "两个响应都为同第一个 userId",
+      "各自请求自己的 userId，因为 Context 存储按请求隔离，即便处理函数交错"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个请求拥有自己的 Context，与 await 处交错无关。并发处理函数永不观察彼此的 c.set 值。",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "给定 app.on('PURGE', '/cache', (c) => c.text('purged')) 和 GET /cache，响应是？",
+    "options": [
+      "'purged'，因为 app.on 对该路径匹配每个方法",
+      "核心路由合成的 405 Method Not Allowed",
+      "notFound 的 404，因为 /cache 只注册了 PURGE 处理函数",
+      "200 响应体为空的清除确认"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.on 只注册所列方法。GET 在该路径不匹配任何处理函数，因此默认 notFound 处理作答，而不是运行 PURGE 处理函数。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "给定 zValidator('cookie', z.object({ theme: z.enum(['light', 'dark']) })) 和 Cookie: theme=neon，结果是？",
+    "options": [
+      "通过，theme 为 'neon'，因为枚举接受任意字符串",
+      "通过但 theme 被丢弃，因为未知枚举值被剥离",
+      "验证失败（默认 400），因为 'neon' 不在枚举中",
+      "500，因为 cookie 目标不能验证"
+    ],
+    "correctIndex": 2,
+    "explanation": "cookie 目标把 Cookie 收集成对象供模式检查。'neon' 违反枚举，因此验证以默认失败响应失败。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "cookies"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "给定 const route = new Hono().get('/health', (c) => c.json({ ok: true }, 200))；export type Route = typeof route；hc<Route>('http://h').health.$get() 对 200 的类型包含？",
+    "options": [
+      "错误类型，因为 200 响应不能标注类型",
+      "状态 200 匹配的成功分支上 { ok: boolean }",
+      "只有 URL 字符串，因为 $get 不返回响应体类型",
+      "文件中每条路由的属性合并"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.json(obj, 200) 把 { ok: boolean } 贡献为 200 载荷类型。hc 按该状态字面量收窄结果。",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "给定 new Hono<{ Bindings: { DB: string } }>()，处理函数 c.env.DB.concat('!')，app.request('/x', {}, { DB: 'main' })，处理函数基于 DB 'main' 返回？",
+    "options": [
+      "app.request 调用点类型错误，因为 env 不能模拟",
+      "undefined.concat 抛错，因为模拟绕过 Bindings 类型",
+      "类型为 string 的 'main!'，因为模拟环境满足声明的 Bindings 形状",
+      "空字符串，因为模拟 env 值被丢弃"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.request 第三个参数是模拟 bindings 对象。提供 DB: 'main' 满足声明形状，处理函数在该值上计算。",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "typescript",
+      "testing"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "给定 /v2/* 上 bearerAuth({ verifyToken: async (t) => t.startsWith('live_') }) 和对 /v2/me 带 Authorization: Bearer live_abc 的请求，处理函数看到？",
+    "options": [
+      "401，因为 bearerAuth 只接受 Cookie 中的令牌",
+      "403，因为令牌前缀被当作角色",
+      "500，因为 verifyToken 必须是同步的",
+      "/v2/me 处理函数响应，因为令牌通过了 verifyToken 中的前缀检查"
+    ],
+    "correctIndex": 3,
+    "explanation": "bearerAuth 把决定委派给 verifyToken。'live_abc' 满足前缀谓词，请求继续下游。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "给定 jwt({ secret: 'k', alg: 'HS256' }) 和 exp 声明已过期的令牌发到受保护路由，响应是？",
+    "options": [
+      "200，过期载荷被信任一次宽限请求",
+      "500，因为过期令牌是服务器错误",
+      "jwt 中间件返回 401，因为过期是验证的一部分",
+      "302 重定向到中间件虚构的刷新端点"
+    ],
+    "correctIndex": 2,
+    "explanation": "验证包括 exp。过期令牌在处理函数信任其声明之前以 401 被拒绝。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "给定 cors({ origin: ['https://one.example', 'https://two.example'] }) 和来自 https://two.example 的简单跨源 GET，响应携带？",
+    "options": [
+      "Access-Control-Allow-Origin: https://two.example，回显匹配的已配置来源",
+      "Access-Control-Allow-Origin: *，因为列表塌缩为通配符",
+      "没有 CORS 头，因为简单请求跳过 CORS 中间件",
+      "Access-Control-Allow-Origin: https://one.example，始终列表第一项"
+    ],
+    "correctIndex": 0,
+    "explanation": "来源为列表时，中间件把请求 Origin 与列表匹配并回显匹配项，此处是 two.example。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "给定处理函数：const pref = getCookie(c, 'theme') ?? 'light'；return c.text(pref)，请求没有 theme Cookie，响应体是？",
+    "options": [
+      "字面文本 'undefined'",
+      "500，因为 getCookie 在缺失时抛错",
+      "'light'，因为 Cookie 缺失时空值合并回退供给默认值",
+      "空响应体，因为 text() 丢弃 undefined 偏好"
+    ],
+    "correctIndex": 2,
+    "explanation": "getCookie 对缺失的 Cookie 返回 undefined。?? 运算符代入 'light'，给处理函数其默认偏好。",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "给定 streamSSE 在慢定时器上写入、客户端断开，处理函数的 onAbort 触发，以便它能？",
+    "options": [
+      "自动为同一客户端重启流",
+      "取消定时器并退订其生产者，而不是写入死套接字",
+      "为重连压缩剩余数据块",
+      "把最后一个事件 id 作为 Cookie 重发"
+    ],
+    "correctIndex": 1,
+    "explanation": "onAbort 通知生产者消费者已消失。处理函数应停止定时器和订阅，而不是继续生成无人接收的事件。",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "给定 Deno.serve({ port: 8000, handler: app.fetch }) 和对 8000 端口的请求，Deno 如何投递？",
+    "options": [
+      "用标准 Request 调用 app.fetch，并使用返回的 Response",
+      "在后台启动 Node adapter 服务器",
+      "自动把处理函数转译为 Deno.serveHttp 路由",
+      "对每个传入套接字调用 RPC 客户端"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deno 原生使用 Fetch，因此 app.fetch 就是 serve 处理函数。Deno 与应用之间不需要 adapter 转换层。",
+    "docUrl": "https://hono.dev/docs/getting-started/deno",
+    "topics": [
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "给定处理函数调用 ORM 查询（普通异步函数）然后返回 c.json(rows)，需要的 Hono 专属集成是？",
+    "options": [
+      "把 ORM 注册为路由器",
+      "用 ORM 客户端替换 app.fetch",
+      "什么框架专属的都不需要：await 后的 rows 只是异步处理函数中 c.json 的数据",
+      "每个模型挂载一个子应用"
+    ],
+    "correctIndex": 2,
+    "explanation": "生态库是处理函数内部的普通异步代码。Hono 负责路由；ORM 调用只是响应前 await 的工作。",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "给定 const api = new Hono().get('/items', h)；const app = new Hono().route('/v1', api)；GET /v1/items 到达 h，GET /items 到达？",
+    "options": [
+      "也到达 h，因为挂载同时注册裸子路径",
+      "api 子应用的 notFound 处理函数",
+      "route() 发出的到 /v1/items 的重定向",
+      "根应用的 404，因为子路由只在其 /v1 挂载下存在"
+    ],
+    "correctIndex": 3,
+    "explanation": "挂载只在前缀下组合路径。根应用上从未注册裸 /items 路径，因此落入 notFound。",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "给定 etag() 与 compress() 都已注册，压缩表示未变的重复 GET 应返回？",
+    "options": [
+      "200 带完整压缩响应体，因为 etag 只适用于 identity 编码",
+      "If-None-Match 匹配当前表示标签时 304 无响应体",
+      "带完整响应体的压缩 304",
+      "412，因为两个缓存中间件冲突"
+    ],
+    "correctIndex": 1,
+    "explanation": "匹配的验证器为正在服务的表示换得无响应体 304。压缩按协商改变字节，但匹配标签仍使响应体短路。",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "给定 JSX 组件 const Item = ({ label }) => <li>{label}</li> 和通过 c.html 的 <ul><Item label=\"Pen\" /></ul>，输出包含？",
+    "options": [
+      "<ul><li>Pen</li></ul>",
+      "<ul>Pen</ul>，没有组件返回的 li",
+      "<ul><Item label=\"Pen\" /></ul> 字面文本",
+      "什么都没有，因为组件需要先在客户端水合"
+    ],
+    "correctIndex": 0,
+    "explanation": "服务器 JSX 调用组件函数，并发出其返回的 <li> 到 <ul> 内。label prop 成为元素文本。",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "给定 const res = await app.request('/boom')；处理函数抛 new HTTPException(418, { message: 'teapot' }) 且未设置 onError，res.status 是？",
+    "options": [
+      "500，因为 HTTPException 默认是服务器错误",
+      "418，异常消息由默认错误处理处理",
+      "200，'teapot' 作为成功响应体",
+      "404，因为抛出的错误变成未找到"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认处理尊重 HTTPException 选定的状态和消息。只有意外的非 HTTP 错误才塌缩为通用 500。",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "给定 app.get('/dup/:a', h1) 和 app.get('/dup/:b', h2)，h1 调用 await next() 且什么都不返回，GET /dup/x 由谁服务？",
+    "options": [
+      "h1，因为即使 next() 后第一个注册始终获胜",
+      "都不服务，因为重复形状是启动错误",
+      "下游的 h2，因为 next() 委派给第二个匹配处理函数",
+      "两个处理函数并行，响应体合并"
+    ],
+    "correctIndex": 2,
+    "explanation": "同形状路由像中间件一样成链。h1 的 next() 运行 h2，h1 之后未添加时 h2 响应成为最终响应。",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "给定中间件：await next()；c.res.headers.append('X-Seen', 'yes') 和处理函数返回 c.json({ ok: true })，GET 响应包含？",
+    "options": [
+      "没有 X-Seen 头，因为 next() 后代码无法触碰响应",
+      "X-Seen 只出现在错误响应上",
+      "名为 X-Seen 的重复 JSON 响应体字段而非响应头",
+      "返回路上追加到处理函数响应上的 X-Seen: yes"
+    ],
+    "correctIndex": 3,
+    "explanation": "await next() 后 c.res 是下游响应，响应头仍可变。在此处追加可修饰最终给客户端的响应。",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "给定 app.post('/echo', async (c) => c.json(await c.req.json())) 及其已验证变体：zValidator('json', schema) 在读取 c.req.valid('json') 的同一处理函数之前，已验证处理函数收到？",
+    "options": [
+      "再次收到原始未解析响应体，因为验证器不存储结果",
+      "空对象，因为 valid() 只在中间件中有效",
+      "模式已解析（可能已强制转换）的 JSON 值，可直接回显",
+      "FormData 对象，因为 json 验证器规范化为表单数据"
+    ],
+    "correctIndex": 2,
+    "explanation": "验证器把已解析输出存放在 valid('json') 读取之处。处理函数使用该带类型的值，而不是重解析一次性响应体流。",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
     ]
   }
 ];
