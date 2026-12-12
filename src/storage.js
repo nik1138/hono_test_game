@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   questionMode: 'hono-test-game-question-mode',
   questionTopics: 'hono-test-game-question-topics',
   gameMode: 'hono-test-game-game-mode',
+  timer: 'hono-test-game-timer',
 };
 
 export function readStoredValue(key) {
