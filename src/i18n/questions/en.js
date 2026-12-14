@@ -8765,5 +8765,7260 @@ export const questions = [
       "validators",
       "request-and-response"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "What does passing a custom router in `new Hono({ router })` let you choose?",
+    "options": [
+      "Which router implementation matches patterns for this app, instead of always using the default router selection",
+      "A static folder for the app",
+      "The JSON body encoding",
+      "The session cookie name"
+    ],
+    "correctIndex": 0,
+    "explanation": "new Hono({router}) selects the matcher for the app instead of relying on the default router selection.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "What is the difference between the RegExpRouter and TrieRouter ideas in Hono's router family?",
+    "options": [
+      "TrieRouter compiles every route to one regex and RegExpRouter stores routes in a trie",
+      "RegExpRouter compiles routes into regular expressions for fast matching, while TrieRouter walks a segment tree",
+      "RegExpRouter only handles query strings",
+      "TrieRouter requires a database lookup per request"
+    ],
+    "correctIndex": 1,
+    "explanation": "RegExpRouter precompiles patterns to regexps for speed; TrieRouter walks segments, aiding patterns regexps handle poorly.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "How does the SmartRouter choose how to serve requests?",
+    "options": [
+      "It randomly picks a router per request",
+      "It merges routes into one static file",
+      "It tries the RegExpRouter first and falls back to another router when a pattern is unsupported by RegExpRouter",
+      "It delegates matching to the browser"
+    ],
+    "correctIndex": 2,
+    "explanation": "SmartRouter tries RegExpRouter/backends in order and falls back when a pattern cannot be handled by the first.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Are Hono route paths case-sensitive for literal segments?",
+    "options": [
+      "No, all literal segments are lower-cased before matching",
+      "Only uppercase segments match",
+      "Case matters only for query values",
+      "Yes, literal segments such as /Users and /users are different paths"
+    ],
+    "correctIndex": 3,
+    "explanation": "Paths are matched literally, so differently-cased literal segments are different routes.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Does the query string participate in route matching?",
+    "options": [
+      "No, routes match the pathname and the query string is read separately with c.req.query()",
+      "Yes, /items?x=1 needs a ?x=1 suffix in the pattern",
+      "The query string becomes the '*' parameter",
+      "Query values must match literal segments exactly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Matching uses only the pathname; query values are available separately via c.req.query().",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "What pattern form constrains a parameter with a regular expression?",
+    "options": [
+      "Square brackets appended to the literal path",
+      "A brace pattern such as /posts/:slug{[a-z-]+} on a router that supports regex parameters",
+      "A query flag named regex",
+      "A separate routes.json entry per pattern"
+    ],
+    "correctIndex": 1,
+    "explanation": "Regex-constrained parameters use :name{pattern} syntax on routers that support regexp parameters.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "When /static/logo.png and /static/* could both match a request for /static/logo.png, which pattern is more specific?",
+    "options": [
+      "The wildcard, because * is checked first",
+      "The one registered second, regardless of pattern",
+      "The literal /static/logo.png pattern, because a concrete segment beats a wildcard",
+      "Neither, Hono reports a routing conflict"
+    ],
+    "correctIndex": 2,
+    "explanation": "A literal segment is more specific than a wildcard, so it wins regardless of registration order.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Can one handler function be reused for several routes by registering it at multiple paths?",
+    "options": [
+      "No, each handler can only be registered once per app",
+      "Only app.all allows reuse",
+      "Reuse requires copying the function source",
+      "Yes, the same handler can be passed to several app.get/app.post registrations"
+    ],
+    "correctIndex": 3,
+    "explanation": "The same handler function can be registered for many method+path pairs.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "What does registering a catch-all pattern such as app.all('*', handler) achieve?",
+    "options": [
+      "A handler that matches any path, often used as an SPA or final fallback",
+      "A handler only for the root path",
+      "A route that only matches numeric ids",
+      "A pattern that disables all other routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.all('*', handler) matches every path, providing SPA serving or a last-resort fallback.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "How is an encoded slash (%2F) inside a path segment treated?",
+    "options": [
+      "It always splits the path into two segments",
+      "It makes the route fail to match",
+      "It is appended to the query string",
+      "It stays inside one segment for matching and decodes to / in the captured parameter"
+    ],
+    "correctIndex": 3,
+    "explanation": "%2F does not split segments during matching; the captured value is percent-decoded afterwards.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "What kind of value does `c.json(data, status)` return?",
+    "options": [
+      "A web-standard Response with a JSON body, JSON content type and the given status",
+      "A plain JavaScript object the runtime serialises later",
+      "A cookie value",
+      "A promise that middleware must resolve manually"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.json builds a JSON Response with application/json content type at the requested status.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "What does `c.text(body, status)` set on the response it builds?",
+    "options": [
+      "An application/json content type",
+      "The body text with a text/plain content type and the chosen status",
+      "A redirect Location header",
+      "No content type at all"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.text builds a text/plain Response at the requested status.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "How can middleware add a header that should appear even when the handler later returns its own response?",
+    "options": [
+      "By writing it into the request body",
+      "By returning a string from middleware",
+      "Set it with c.header() before next(), so preset headers are merged into the handler's response",
+      "Only handlers may set headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Headers preset with c.header() before next() are merged into the downstream handler's response.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "What is the purpose of `c.res` on the Context?",
+    "options": [
+      "It stores request query values",
+      "It is a database connection",
+      "It lists registered routes",
+      "It exposes the current response so middleware can inspect or replace it after next()"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.res exposes the in-flight response so middleware can inspect status/headers or replace it.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "What does assigning `c.res = newResponse` before next() do for a downstream handler that returns its own response?",
+    "options": [
+      "The handler's returned response replaces the preset one unless middleware reassigns c.res afterwards",
+      "The preset response always wins and the handler is skipped",
+      "It appends the preset body to the handler body",
+      "It throws because c.res is read-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "A handler's returned response supersedes a previously preset c.res unless middleware reassigns it after next().",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "How does `c.status(code)` interact with a following `c.json(...)` that passes no status?",
+    "options": [
+      "c.json() always resets the status to 200",
+      "The status set earlier is used for the response built by c.json()",
+      "c.status() only works in middleware",
+      "The status is stored as a cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.status() records the status that the next response helper (called without a status) will use.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "handlers"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "What does `c.executionCtx` throw or do when accessed outside a Cloudflare Workers runtime?",
+    "options": [
+      "It returns process.env",
+      "It creates a fake timer",
+      "It throws because there is no execution context on that runtime",
+      "It returns the request body"
+    ],
+    "correctIndex": 2,
+    "explanation": "executionCtx is Workers-only; reading it elsewhere throws because there is no execution context.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "How are typed variables on the Context normally declared for c.set and c.get?",
+    "options": [
+      "By adding fields to topics.json",
+      "By annotating the handler return type",
+      "Variables are always `any` with no typing option",
+      "Through the Variables generic on the app or factory, for example new Hono<{ Variables: { userId: string } }>()"
+    ],
+    "correctIndex": 3,
+    "explanation": "Variables<E> typing makes c.set/c.get keys and value types checked at compile time.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "typescript"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "What does `c.newResponse(body, init)` give a handler that c.json() cannot express on its own?",
+    "options": [
+      "A fully custom Response built from a body plus status and headers init object",
+      "A database transaction",
+      "Automatic content negotiation",
+      "A websocket upgrade"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.newResponse lets callers supply arbitrary body/status/headers instead of helper-fixed shapes.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "How can middleware append a second value to a response header instead of replacing it?",
+    "options": [
+      "By calling c.header twice with the same value, which always appends",
+      "By setting the header on c.req instead",
+      "Append mode is only available on handlers",
+      "By passing { append: true } as the options argument to c.header(name, value, { append: true })"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.header's append option adds a value instead of overwriting the existing header.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "What does a middleware factory such as logger() return?",
+    "options": [
+      "A middleware function configured with those options, ready to register with app.use()",
+      "An HTTP server instance",
+      "A route handler that ends every request",
+      "A JSON schema"
+    ],
+    "correctIndex": 0,
+    "explanation": "Factories like logger() return a configured middleware function ready for app.use().",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "In the onion model, in what order does post-next() code run relative to the handler?",
+    "options": [
+      "Before the handler, always",
+      "Post-next() code runs after the handler, from the innermost middleware outward",
+      "Only when the handler throws",
+      "In registration order on the way in only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Post-next() code runs on the way back out, innermost first, after downstream completes.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "What should middleware do with a response it wants to short-circuit?",
+    "options": [
+      "Call next() twice",
+      "Throw a generic Error",
+      "Return a Response (for example c.text('blocked', 401)) without calling next()",
+      "Set a cookie and return undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Returning a Response without next() short-circuits: downstream handlers never run.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "How is createMiddleware from hono/factory typically used differently from a plain inline function?",
+    "options": [
+      "It compiles middleware to WebAssembly",
+      "It registers the middleware globally automatically",
+      "It replaces the need for next() entirely",
+      "It creates a reusable middleware whose Context and environment are typed from the generic you supply"
+    ],
+    "correctIndex": 3,
+    "explanation": "createMiddleware<E>() builds reusable middleware whose Context/env are typed by E.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "typescript"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Why should auth middleware usually run before handlers that read the authenticated user from c.get()?",
+    "options": [
+      "Because middleware that sets the user value on the Context must execute before the handler reads it",
+      "Handlers cannot read Context variables at all",
+      "Auth middleware must be last to work",
+      "Order never matters in Hono"
+    ],
+    "correctIndex": 0,
+    "explanation": "Middleware runs in registration order, so a setter must run before a handler/reader.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "What happens if middleware calls `await next()` and then returns a brand-new Response instead of touching c.res?",
+    "options": [
+      "Both responses are sent concatenated",
+      "The returned response replaces the downstream response for the client",
+      "The downstream response always wins",
+      "Hono merges their bodies automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "A Response returned after await next() replaces the downstream response entirely.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "How does path-scoped middleware registration with app.use('/api/*', mw) differ from app.use(mw)?",
+    "options": [
+      "Scoped middleware runs only after handlers",
+      "Unscoped middleware runs only for POST",
+      "The scoped form only runs for requests under /api/, while the unscoped form runs for every request",
+      "Scoping changes the URL path"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.use('/api/*', mw) scopes mw to that prefix; app.use(mw) runs for all requests.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "When is response-modifying code placed after `await next()` rather than before it?",
+    "options": [
+      "Only for logging usernames",
+      "When the handler has not been registered yet",
+      "Never, post-next() code is ignored",
+      "When it needs to inspect or change the final status, headers or body produced downstream"
+    ],
+    "correctIndex": 3,
+    "explanation": "After next(), c.res holds the final response, so status/headers can be adjusted there.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "What is the effect of registering middleware with app.use(a, b, c) in one call?",
+    "options": [
+      "The middlewares run in the listed order as one composed chain",
+      "They run in parallel and race",
+      "Only the first one is registered",
+      "They are sorted alphabetically"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.use(a, b, c) composes them in that order into one middleware chain.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Can middleware be a synchronous function when it does not await anything?",
+    "options": [
+      "No, middleware must always be async functions",
+      "Sync middleware cannot set Context variables",
+      "Sync middleware only works in tests",
+      "Yes, a plain synchronous middleware that calls next() or returns a Response is valid"
+    ],
+    "correctIndex": 3,
+    "explanation": "Middleware may be synchronous; async is only needed when it awaits something.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "What must a terminal handler do that middleware need not do?",
+    "options": [
+      "Return the Response that ends the request; middleware may instead call next() and return nothing",
+      "Call next() to reach handlers always",
+      "Return a plain object for Hono to serialise",
+      "Terminal handlers cannot be async"
+    ],
+    "correctIndex": 0,
+    "explanation": "Terminal handlers produce the final Response; middleware can pass control with next() and finish void.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Which registration helper registers a handler for every HTTP method on a path?",
+    "options": [
+      "app.any(path, handler)",
+      "app.all(path, handler)",
+      "app.use(path, handler) for terminal handling",
+      "app.on('*', path, handler)"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.all registers the handler for every HTTP method on the path.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Why register one handler for both PUT and PATCH via app.on?",
+    "options": [
+      "PUT and PATCH must always have separate handlers",
+      "app.on merges the two request bodies",
+      "Both methods commonly replace/update the same resource, so one handler can implement the shared update logic",
+      "One method would shadow the other"
+    ],
+    "correctIndex": 2,
+    "explanation": "PUT and PATCH often share update semantics, so one app.on handler avoids duplication.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Can a single route registration take several handlers chained with next()?",
+    "options": [
+      "No, extra handlers throw a registration error",
+      "Only middleware may be chained",
+      "Chained handlers share one response body automatically",
+      "Yes, handlers passed together run in order and each may call next()"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiple handlers on one route run in order; each may await next() to continue.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "What does a handler return value of undefined mean when no middleware preset c.res?",
+    "options": [
+      "There is no terminal response from that handler, unlike returning a Response",
+      "Hono synthesises a JSON {ok:true} body",
+      "It is treated as status 204 automatically",
+      "It retries the next route always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Returning undefined yields no terminal response from that handler (unlike a Response).",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Why do GET routes in Hono commonly also answer HEAD requests?",
+    "options": [
+      "HEAD is rewritten to POST by the router",
+      "HTTP expects HEAD to behave like GET without a body, and Hono serves the GET handler for HEAD by default",
+      "Browsers never send HEAD to APIs",
+      "app.get registers HEAD explicitly in code"
+    ],
+    "correctIndex": 1,
+    "explanation": "HEAD behaves like GET without a body; Hono serves GET routes for HEAD by default.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Can a handler return a plain web Response instead of a c.json()/c.text() result?",
+    "options": [
+      "No, handlers must use Context response helpers",
+      "Plain Responses are only allowed in middleware",
+      "Yes, returning new Response(body, init) directly is a valid handler result",
+      "Returning a Response throws unless async"
+    ],
+    "correctIndex": 2,
+    "explanation": "A handler may return any Response, including one built directly with new Response().",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "What does the fetch handler exposed as app.fetch accept and return?",
+    "options": [
+      "A Node IncomingMessage only",
+      "A port number and a callback",
+      "Nothing, it starts listening itself",
+      "A standard Request and a Promise of a standard Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.fetch is the standard fetch handler: Request in, Promise<Response> out.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "When is app.on with a custom method string useful instead of app.all?",
+    "options": [
+      "When only a specific non-standard or single method should reach the handler",
+      "When every method should match",
+      "When registering global middleware",
+      "When the path is a catch-all wildcard only"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.on('<METHOD>', ...) targets one (possibly custom) method, unlike app.all.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Can a handler delegate by returning the Response produced by calling another handler function?",
+    "options": [
+      "No, handlers may only return c.json() results",
+      "Delegation requires app.route only",
+      "The returned response is discarded",
+      "Yes, returning that handler's Response makes it the response for this route"
+    ],
+    "correctIndex": 3,
+    "explanation": "Returning another handler's Response delegates response production to that handler.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "What does c.req expose beyond the raw Request?",
+    "options": [
+      "HonoRequest helpers such as param(), query(), header() and valid() alongside the standard API",
+      "Only Node.js stream methods",
+      "A SQL query builder",
+      "The route table"
+    ],
+    "correctIndex": 0,
+    "explanation": "HonoRequest adds param/query/header/valid helpers on top of the standard Request API.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "What does c.req.header(name) return when the client sends that header twice?",
+    "options": [
+      "Only the last value",
+      "The combined header value as a single string, per Fetch Headers semantics",
+      "An array of values",
+      "undefined, repeated headers are invalid"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fetch Headers.get() combines repeated headers into one comma-joined string.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "How can a handler parse query values directly from the full URL when needed?",
+    "options": [
+      "Only c.req.raw.query() is available",
+      "Query strings are stripped from c.req.url",
+      "With new URL(c.req.url).searchParams, alongside the c.req.query() helpers",
+      "URL parsing requires the router"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.req.url is the full request URL, so URLSearchParams can read its query directly.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "How can a handler type an unvalidated JSON body read?",
+    "options": [
+      "Validators are the only way to type bodies",
+      "Cast through unknown is required",
+      "json() accepts a schema argument",
+      "By calling c.req.json<YourType>() so the parsed value is typed"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.req.json<T>() offers a generic escape hatch for typed bodies without a validator.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "What happens when a handler awaits c.req.json() on an empty body?",
+    "options": [
+      "JSON parsing throws, which flows to onError (typically a 400/500) unless the handler guards it",
+      "It resolves to {} automatically",
+      "It resolves to null",
+      "The router returns 411 before the handler"
+    ],
+    "correctIndex": 0,
+    "explanation": "Empty bodies are not valid JSON, so c.req.json() throws into error handling.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "What does c.req.parseBody() handle that c.req.json() does not?",
+    "options": [
+      "JSON arrays with numeric ids",
+      "Multipart and urlencoded form bodies, parsed into form fields",
+      "Response headers",
+      "Path parameters"
+    ],
+    "correctIndex": 1,
+    "explanation": "parseBody parses multipart/urlencoded form fields, which json() cannot handle.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Why can a body be read only once through the standard Request stream?",
+    "options": [
+      "Hono deletes bodies after routing",
+      "Validators cache every body forever",
+      "A Fetch body is a one-shot stream unless it is cloned before consumption",
+      "Bodies expire after one handler by design of the router"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Fetch body stream is consumed once; clone before reading twice.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "middleware"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "Can a handler call c.req.text() and then c.req.json() on the same un-cloned request?",
+    "options": [
+      "Yes, Hono caches parsed bodies automatically",
+      "Only if a validator runs between them",
+      "Text reads are replayable by design",
+      "No, the one-shot body stream is already consumed, so the second read fails unless the request was cloned first"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bodies are one-shot streams; a second read needs a clone taken before consuming.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "middleware"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "How does c.req.header(name) behave for a header the client did not send?",
+    "options": [
+      "It returns undefined",
+      "It returns an empty string always",
+      "It throws a TypeError",
+      "It returns the header name itself"
+    ],
+    "correctIndex": 0,
+    "explanation": "Missing headers read as undefined, so callers must handle absence explicitly.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "What does c.req.path return compared with c.req.url?",
+    "options": [
+      "The full URL including query",
+      "Only the query string",
+      "The request method",
+      "Only the pathname portion, while url is the full request URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.req.path is only the pathname; c.req.url includes scheme, host and query.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Which request targets can Hono validator helpers validate besides the JSON body?",
+    "options": [
+      "Query, path params, headers, cookies, form data and JSON",
+      "Only JSON and query",
+      "Only the Authorization header",
+      "Only multipart files"
+    ],
+    "correctIndex": 0,
+    "explanation": "Validator helpers cover json, query, param, header, cookie and form targets, not just JSON.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "What does the `valid()` argument passed to a validator check function contain for the json target?",
+    "options": [
+      "The final Response",
+      "The parsed JSON body value before schema or manual checking",
+      "The route parameters object",
+      "The raw request headers"
+    ],
+    "correctIndex": 1,
+    "explanation": "A json validator's check function receives the parsed body value to inspect or transform.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Why does reading a validated value with c.req.valid('json') beat re-parsing with await c.req.json() in the handler?",
+    "options": [
+      "valid() re-reads the stream a second time",
+      "json() cannot be called in handlers",
+      "The validator already consumed and transformed the body stream, and valid() returns that stored, typed result",
+      "Validators cache the body in a global"
+    ],
+    "correctIndex": 2,
+    "explanation": "valid() returns the validator's stored output; re-reading the stream would disturb or fail.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "How are header names represented in a validated 'header' target object?",
+    "options": [
+      "Header names keep the exact casing the client sent",
+      "Headers are validated from the JSON body",
+      "Header validation requires c.req.raw access",
+      "Header keys are normalised to lowercase, so a schema field x-token reads the X-Token request header"
+    ],
+    "correctIndex": 3,
+    "explanation": "Header validation reads normalised lowercase keys, matching Fetch's case-insensitive header names.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "How does Zod's default object parsing treat unknown JSON keys not in the schema?",
+    "options": [
+      "They are stripped from the parsed result returned by valid()",
+      "They cause an automatic 400",
+      "They are copied through unchanged",
+      "They become path parameters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zod objects strip unknown keys by default, so valid() output excludes them.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "What does z.coerce.number() change for a query value such as ?page=2?",
+    "options": [
+      "It rejects numeric strings",
+      "The string '2' from the query is coerced to the number 2 before validation completes",
+      "It leaves the value as a string",
+      "It only works for JSON bodies"
+    ],
+    "correctIndex": 1,
+    "explanation": "z.coerce.number() converts the query string '2' to the number 2 during validation.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "What additional failure response can a zValidator hook return compared with the default?",
+    "options": [
+      "A websocket upgrade",
+      "A redirect to the login page",
+      "A custom Response, such as a 422 JSON body listing field errors",
+      "Nothing, defaults cannot be changed"
+    ],
+    "correctIndex": 2,
+    "explanation": "A hook may return any Response (such as 422 with field errors) instead of the default.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Why can the same validator schema be reused for both server validation and RPC client typing?",
+    "options": [
+      "Schemas are converted to routes.json",
+      "The client re-runs server validation code",
+      "TypeScript erases schema types at compile time entirely",
+      "The inferred input/output types flow into Hono's handler and hc client types from one schema definition"
+    ],
+    "correctIndex": 3,
+    "explanation": "One schema drives both runtime validation and the inferred types used by handlers and hc.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "What does a Standard Schema adapter let a validator accept besides Zod schemas?",
+    "options": [
+      "Schemas from libraries such as Valibot or ArkType that implement the Standard Schema spec",
+      "Only hand-written functions",
+      "SQL table definitions",
+      "OpenAPI documents"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard Schema adapters let Valibot/ArkType schemas plug into Hono validators like Zod.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "What does c.req.valid('form') return after a form validator runs?",
+    "options": [
+      "A standard FormData instance",
+      "The raw multipart byte stream",
+      "Only the file fields",
+      "The parsed form fields as an object (files included as provided), not a raw FormData"
+    ],
+    "correctIndex": 3,
+    "explanation": "valid('form') returns parsed form fields as an object, with files kept as provided.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "How is a server root route `GET /` called through an hc client?",
+    "options": [
+      "With client.$get() directly on the client, since the root has no path segment property",
+      "With client.root.$get()",
+      "Root routes cannot be called via hc",
+      "With client.index.$post()"
+    ],
+    "correctIndex": 0,
+    "explanation": "The root route has no segment property, so hc exposes it as client.$get() itself.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "How does client.posts[':id'].$get({ param: { id: '7' } }) map to an HTTP request?",
+    "options": [
+      "It sends POST /posts with id in the body",
+      "It builds GET /posts/7 on the client's base URL and sends it",
+      "It only constructs a URL without fetching when $get is used",
+      "It substitutes :id into the query string"
+    ],
+    "correctIndex": 1,
+    "explanation": "hc builds the path from the route tree and substitutes bracketed param segments.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "How does a path in the hc base URL affect calls?",
+    "options": [
+      "The base path is ignored and only the host is used",
+      "The base path replaces the route path segments",
+      "The base path is prepended to every route path, so hc<...>('http://h/api').items.$get() requests /api/items",
+      "Base paths only work for $url() calls"
+    ],
+    "correctIndex": 2,
+    "explanation": "hc prepends its base URL path to each route path when forming request URLs.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Why must routes be chained (or the app type exported) for hc<AppType> inference to see them all?",
+    "options": [
+      "hc traverses the server filesystem",
+      "Chaining changes runtime routing only",
+      "TypeScript reads routes.json instead",
+      "hc infers from the app's type; unchained registrations on a bare new Hono() are not part of the exported route type unless the chained type is captured"
+    ],
+    "correctIndex": 3,
+    "explanation": "Routes enter AppType through chaining; the exported typeof captures the whole route tree.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Which hc method suffix sends an HTTP DELETE with a path param?",
+    "options": [
+      "client.items[':id'].$delete({ param: { id: '9' } }) sends DELETE /items/9",
+      "client.items.$remove({ param: { id: '9' } })",
+      "client.items[':id'].$get({ param: { id: '9' } })",
+      "client.items[':id'].$post({ param: { id: '9' } })"
+    ],
+    "correctIndex": 0,
+    "explanation": "DELETE/PATCH suffixes send those verbs; the property chain mirrors the path segments.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "How does hc send an array query value such as { tag: ['a', 'b'] }?",
+    "options": [
+      "It sends tag=a,b as one comma-joined value",
+      "It appends the key repeatedly, producing ?tag=a&tag=b on the wire",
+      "Arrays in query are rejected",
+      "It JSON-stringifies the array into one value"
+    ],
+    "correctIndex": 1,
+    "explanation": "Array query values are serialised as repeated keys, matching URLSearchParams conventions.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Can one hc call combine param, query and json inputs?",
+    "options": [
+      "No, each call accepts exactly one input kind",
+      "Only fetch() can combine them",
+      "Yes, one argument object can carry param, query and json keys for routes that accept all of them",
+      "Combining inputs requires raw fetch instead"
+    ],
+    "correctIndex": 2,
+    "explanation": "One hc argument can carry param, query and json keys simultaneously.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "What input shape does a POST hc call use for a JSON body?",
+    "options": [
+      "{ body: 'raw string' } always",
+      "{ query: {...} } for JSON bodies",
+      "No input object is accepted",
+      "{ json: {...} }, matching the server's validated JSON input"
+    ],
+    "correctIndex": 3,
+    "explanation": "POST hc calls pass the JSON body under the json key, matching validated server input.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "What must client code do itself after an hc call resolves?",
+    "options": [
+      "Check res.ok/status and parse the body (for example await res.json()), because hc returns a Response",
+      "Nothing, hc parses and validates the body automatically",
+      "hc throws for every non-2xx status",
+      "hc returns the handler's plain object directly"
+    ],
+    "correctIndex": 0,
+    "explanation": "hc resolves to a Response; body parsing and error branching remain the caller's job.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "handlers"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "What happens when an hc call's underlying fetch rejects (for example the server is unreachable)?",
+    "options": [
+      "It resolves to a synthetic 404 Response",
+      "It resolves to a 500 Response from Hono",
+      "It retries silently forever",
+      "The hc call promise rejects with that network error instead of resolving to a Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "A rejecting fetch (network failure) rejects the hc promise rather than yielding a Response.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "What two shapes does the Env generic of new Hono<E>() typically declare?",
+    "options": [
+      "Bindings for environment values and Variables for per-request Context values",
+      "Routes and middleware only",
+      "Headers and query strings",
+      "Schemas and sub-apps"
+    ],
+    "correctIndex": 0,
+    "explanation": "Env<E> splits into Bindings (environment) and Variables (per-request Context values).",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "How should an optional binding such as a KV namespace be declared in Env?",
+    "options": [
+      "Bindings are always required at compile time",
+      "As an optional Bindings property, for example Bindings: { KV?: KVNamespace }, so handlers must narrow before use",
+      "Optional bindings cannot be declared",
+      "Env properties are implicitly optional numbers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Optional Bindings properties model bindings that may be absent, forcing narrowing before use.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "How does c.req.param('id') get its allowed names typed?",
+    "options": [
+      "From a manually declared interface only",
+      "From the JSON schema",
+      "From the route pattern string literal, so param names are inferred per route",
+      "Param names are always `string` keys with no inference"
+    ],
+    "correctIndex": 2,
+    "explanation": "Route pattern literals type the parameter names available to c.req.param().",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "What does the path-pattern generic parameter of a route Context represent?",
+    "options": [
+      "The server port type",
+      "The JSON schema type",
+      "The middleware order index",
+      "The route path literal (such as '/users/:id'), which constrains param() names for that handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Context's pattern generic ties param() typing to the specific route path literal.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "routing",
+      "context"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "How can a standalone handler function get a typed Context without the app instance?",
+    "options": [
+      "By annotating its parameter with the Context type for the app's Env generic",
+      "Standalone handlers are always typed any",
+      "Context must be imported from the router",
+      "Only middleware can be typed this way"
+    ],
+    "correctIndex": 0,
+    "explanation": "Annotating a standalone handler's Context<E> parameter gives it fully typed c.env/c.var.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "How can a handler's Input be typed for a validator's query data?",
+    "options": [
+      "By casting c.req.query() to any",
+      "Through the validator/schema typing that flows into c.req.valid('query')",
+      "Input types are runtime-only",
+      "Only JSON bodies can be typed"
+    ],
+    "correctIndex": 1,
+    "explanation": "valid() is typed from the schema, so handlers receive the parsed output type directly.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "validators"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Why avoid declaring Bindings as Record<string, any> in an Env generic?",
+    "options": [
+      "Record<string, any> is required for Workers bindings",
+      "Concrete Env types cannot include secrets",
+      "It discards checked c.env property names/types, letting handlers read misspelled or unsafe bindings silently",
+      "Any bindings are faster at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "Concrete Bindings types keep c.env accesses checked instead of silently any-typed.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "What does exporting `type AppType = typeof route` from a chained app capture?",
+    "options": [
+      "Only the last registered route",
+      "The server port configuration",
+      "Runtime handler functions",
+      "The full inferred route tree type that hc<AppType> uses for fully typed calls"
+    ],
+    "correctIndex": 3,
+    "explanation": "typeof a chained route captures every chained registration in the exported client type.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "How do Bindings on the Env generic affect c.env access in handlers?",
+    "options": [
+      "Declared binding names and types become properties of c.env with checking",
+      "Bindings are read from process.env automatically",
+      "c.env ignores declared types at compile time",
+      "Bindings only apply to tests"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declared Bindings become typed c.env properties, checked at compile time.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "What does a validator schema's inferred input type give an hc client call?",
+    "options": [
+      "hc accepts any JSON object regardless of schema",
+      "Input types are only available on the server",
+      "The client must mirror types by hand",
+      "The $post/$get argument shape is checked against the schema input at compile time"
+    ],
+    "correctIndex": 3,
+    "explanation": "The schema's inferred input flows into hc's call arguments, so wrong-typed payloads fail compilation.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "Why scope auth middleware to protected prefixes instead of registering it globally?",
+    "options": [
+      "Scoping protects only the routes that need identity while public routes stay reachable without credentials",
+      "Global auth is required for bearer tokens to work",
+      "Scoped middleware never runs for subpaths",
+      "Public routes cannot coexist with auth middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prefix-scoped auth guards protected routes while leaving public routes credential-free.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "What scheme does bearerAuth expect in the Authorization header?",
+    "options": [
+      "Basic base64 credentials",
+      "A Bearer token, sent as `Authorization: Bearer <token>`",
+      "An API key in a custom header by default",
+      "A session cookie only"
+    ],
+    "correctIndex": 1,
+    "explanation": "bearerAuth expects the Bearer scheme: Authorization: Bearer <token>.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "When is 401 correct versus 403 for a protected Hono route?",
+    "options": [
+      "401 for permission failures and 403 for bad tokens",
+      "Both statuses mean the same thing",
+      "401 when identity is missing or invalid, 403 when an authenticated identity lacks permission",
+      "403 is for missing Authorization headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unauthenticated requests get 401; authenticated-but-forbidden requests get 403.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "What kind of work can bearerAuth's verifyToken do before deciding?",
+    "options": [
+      "It only compares the token string synchronously by rule",
+      "It must decode a JWT payload",
+      "It can set the response body directly",
+      "It may asynchronously look the token up (database, session store or remote check) and return acceptance"
+    ],
+    "correctIndex": 3,
+    "explanation": "verifyToken may asynchronously look tokens up (database/session) before returning acceptance.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "What should a basicAuth verify callback compare the supplied password against?",
+    "options": [
+      "A stored password hash/digest for that user, not a plaintext password kept in code",
+      "The username string itself",
+      "The Authorization header verbatim",
+      "A JWT signature"
+    ],
+    "correctIndex": 0,
+    "explanation": "Credential checks should compare against stored hashes, never plaintext passwords in code.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "What happens if verifyToken throws an error instead of returning false for a bad token?",
+    "options": [
+      "It is treated exactly like returning false (401)",
+      "The throw propagates to error handling (typically a 500) instead of the clean 401 rejection",
+      "Hono converts it to 403 automatically",
+      "The handler still runs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Throwing in verify callbacks surfaces as a 500, bypassing the intended 401 rejection.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Why store only a random session id in the cookie instead of session data itself?",
+    "options": [
+      "Session data in cookies is encrypted by default",
+      "Cookie contents cannot be read by clients",
+      "Server-side session state can be invalidated and cannot be tampered with by editing cookie contents",
+      "Session ids expire automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Opaque server-side session ids allow revocation and resist client tampering with session data.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "cookies"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "How does a verified user id normally travel from auth middleware to a handler?",
+    "options": [
+      "Through a global currentUser variable",
+      "By re-reading the Authorization header raw in every handler",
+      "Via the route pattern parameters",
+      "Through typed Context variables set by the middleware and read with c.get/c.var in the handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Typed Context variables pass the verified identity from middleware to handlers per request.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "How are Basic credentials split when the password itself contains colons?",
+    "options": [
+      "On the first colon only, so the password may contain colons while the username may not contain one",
+      "On the last colon, so usernames may contain colons",
+      "Basic credentials are split on dots",
+      "Colons in passwords make Basic invalid"
+    ],
+    "correctIndex": 0,
+    "explanation": "Basic splits credentials on the first colon, so passwords may themselves contain colons.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Why does a stateless bearer token need an expiry or revocation story?",
+    "options": [
+      "Bearer tokens expire automatically in one request",
+      "Revocation is handled by the router",
+      "Tokens are bound to one IP by default",
+      "A copied token stays valid until it expires or is revoked, so lifetimes must be bounded"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stateless tokens need bounded lifetimes because a copied token works until expiry/revocation.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "What do a JWT header's alg, typ and kid fields tell a verifier?",
+    "options": [
+      "alg names the signing algorithm, typ the token type, and kid can select which key should verify",
+      "kid carries the payload signature",
+      "typ encrypts the payload",
+      "alg is chosen by the server after verification"
+    ],
+    "correctIndex": 0,
+    "explanation": "Header fields declare algorithm/token type and may identify the verifying key.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Which claims commonly appear in a Hono JWT payload?",
+    "options": [
+      "Only a username",
+      "Standard claims such as sub, exp, iat and iss, plus application claims",
+      "The raw request body",
+      "Route patterns"
+    ],
+    "correctIndex": 1,
+    "explanation": "Payloads typically carry standard claims (sub/exp/iat/iss) plus application claims.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "What is the practical difference between HS256 and RS256 signing setups?",
+    "options": [
+      "HS256 is asymmetric and RS256 is symmetric",
+      "Both use a shared secret only",
+      "HS256 uses one shared secret to sign and verify, while RS256 uses a private key to sign and a public key to verify",
+      "The algorithm never changes key handling"
+    ],
+    "correctIndex": 2,
+    "explanation": "HS256 shares one secret for sign+verify; RS256 signs with a private key, verifies with the public key.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "What security guarantee does decode() on a JWT NOT provide?",
+    "options": [
+      "It verifies the algorithm fully",
+      "It checks the secret",
+      "It rejects expired tokens",
+      "It does not verify the signature or expiry, it only parses the token"
+    ],
+    "correctIndex": 3,
+    "explanation": "decode() only parses claims; it performs no signature or expiry verification.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Why must verification pin the expected algorithm instead of trusting the token header's alg?",
+    "options": [
+      "An attacker can choose alg in an unsigned/forged header, so the server must require its configured algorithm and secret",
+      "The header alg is always trustworthy",
+      "Algorithms do not affect security",
+      "Hono reads the secret from the token"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pinning alg+secret server-side prevents alg-confusion and forged-header attacks.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "How can jwt middleware be told to read the token from a cookie instead of the header?",
+    "options": [
+      "By setting any cookie at all",
+      "By configuring its cookie option with the cookie name",
+      "Via the CORS credentials flag",
+      "Cookies are read automatically first"
+    ],
+    "correctIndex": 1,
+    "explanation": "jwt's cookie option names the cookie to read the token from instead of the header.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "Why must secrets never be placed in a JWT payload?",
+    "options": [
+      "Payloads are encrypted with the signing secret",
+      "Secrets in payloads are stripped by middleware",
+      "The payload is base64url-encoded, not encrypted, so anyone holding the token can read its claims",
+      "Only the server can decode payloads"
+    ],
+    "correctIndex": 2,
+    "explanation": "JWT payloads are base64url-encoded, not encrypted, so secrets must never be placed in them.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "What happens to a token whose exp claim is in the past at a protected route?",
+    "options": [
+      "Hono refreshes the token automatically",
+      "The payload is still trusted",
+      "Only a warning is logged downstream",
+      "Verification fails and the request is rejected, typically with 401"
+    ],
+    "correctIndex": 3,
+    "explanation": "An expired exp fails verification, so protected routes reject the request (typically 401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "What is signed in a JWT: the payload alone, or more?",
+    "options": [
+      "The encoded header and payload, so tampering with either breaks the signature",
+      "Only the secret key",
+      "Only the payload's exp claim",
+      "The whole HTTP request"
+    ],
+    "correctIndex": 0,
+    "explanation": "The signature covers the encoded header and payload, so tampering with either is detected.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Why centralise JWT verification in middleware instead of verifying in every handler?",
+    "options": [
+      "Handlers cannot call verify at all",
+      "Middleware makes tokens valid longer",
+      "Per-handler checks skip expiry",
+      "One configured check protects all mounted routes consistently and populates jwtPayload once"
+    ],
+    "correctIndex": 3,
+    "explanation": "Central middleware verifies once and populates jwtPayload consistently for all mounted routes.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "What kind of cross-origin request triggers a CORS preflight from a browser?",
+    "options": [
+      "A non-simple request, such as one with a custom header, a non-simple method, or a JSON content type",
+      "Every cross-origin GET request",
+      "Any request without cookies",
+      "Requests from curl or server-side fetch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Preflights are triggered by non-simple requests: custom headers, non-simple methods or content types.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Who enforces CORS: the browser or the server receiving the request?",
+    "options": [
+      "The Hono router rejects disallowed origins before handlers",
+      "The browser enforces it when exposing the response to page JavaScript; servers only send the policy headers",
+      "Non-browser clients are blocked by CORS middleware",
+      "CORS replaces authentication on the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "CORS is enforced by browsers reading policy headers; servers merely emit those headers.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "authentication"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Does CORS apply to a same-origin request from the app's own page?",
+    "options": [
+      "Yes, every request needs an Origin allow-list entry",
+      "Same-origin POSTs always preflight",
+      "No preflight or CORS check is needed for same-origin requests, though middleware may still add headers",
+      "CORS middleware blocks same-origin calls"
+    ],
+    "correctIndex": 2,
+    "explanation": "Same-origin requests are not cross-origin, so browsers send them without preflight.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "routing"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "What Origin header fact can a cors origin callback rely on?",
+    "options": [
+      "Clients can send any Origin header via fetch options",
+      "Origin is set only by Hono middleware",
+      "curl always sends a browser Origin",
+      "Browsers set Origin on CORS requests (and many POSTs), and page script cannot spoof another Origin value"
+    ],
+    "correctIndex": 3,
+    "explanation": "Browsers set Origin themselves, and page script cannot forge a different Origin value.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "What does Access-Control-Allow-Credentials: true on a response require from cors() config?",
+    "options": [
+      "It is emitted when credentials: true is configured, and then the allowed origin must be a specific origin, not *",
+      "It is emitted whenever any Origin header is present",
+      "Credentials mode works with a wildcard origin in browsers",
+      "It is set by secureHeaders()"
+    ],
+    "correctIndex": 0,
+    "explanation": "credentials:true emits Allow-Credentials, and browsers then require a specific (non-*) origin.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "cookies"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Why can a browser script read a custom response header in one app but not another?",
+    "options": [
+      "Custom headers are stripped by the router",
+      "Cross-origin script can only read CORS-safelisted headers unless exposeHeaders exposes the custom header",
+      "All response headers are always readable cross-origin",
+      "Readable headers are decided by the client fetch options"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cross-origin script reads only safelisted headers unless exposeHeaders exposes a custom one.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "What does a wildcard cors origin configuration send back?",
+    "options": [
+      "The exact request Origin reflected always",
+      "No CORS headers at all",
+      "Access-Control-Allow-Origin: * when the origin option allows any origin with credentials off",
+      "A 401 response"
+    ],
+    "correctIndex": 2,
+    "explanation": "A wildcard origin config answers Access-Control-Allow-Origin: * when credentials are off.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "How does the cors middleware treat a successful OPTIONS preflight?",
+    "options": [
+      "It passes preflight to the matching app.get handler",
+      "It requires an explicit app.options route to work",
+      "It returns 204 with no CORS headers",
+      "It answers the preflight itself with the configured allow headers/methods instead of calling downstream handlers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cors middleware answers preflight OPTIONS itself with the configured policy headers.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "handlers"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "What is the role of Access-Control-Max-Age during repeated preflights?",
+    "options": [
+      "It tells the browser how long it may cache the preflight result before asking again",
+      "It sets the JWT expiry for CORS requests",
+      "It is the maxAge option converted to a cookie",
+      "It limits the request body size"
+    ],
+    "correctIndex": 0,
+    "explanation": "Max-Age bounds how long a browser may reuse a cached preflight result.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "cookies"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Why is CORS not a substitute for authentication or authorization?",
+    "options": [
+      "CORS validates tokens on the server",
+      "Disallowed origins cannot reach handlers at all",
+      "CORS encrypts the request body",
+      "CORS only controls browser exposure of responses; non-browser clients ignore it and credentials still need auth checks"
+    ],
+    "correctIndex": 3,
+    "explanation": "CORS controls browser exposure only; authentication/authorization are still required server-side.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "authentication"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "What does getCookies(c) from hono/cookie return?",
+    "options": [
+      "An object mapping every cookie name sent by the client to its value",
+      "Only the session cookie",
+      "A single raw Cookie header string",
+      "A Set-Cookie response header"
+    ],
+    "correctIndex": 0,
+    "explanation": "getCookies returns an object of all cookie name/value pairs from the request.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "What does a session cookie mean when setCookie is called without maxAge/expires?",
+    "options": [
+      "It expires after 24 hours by default",
+      "It has no persistent expiry and the browser discards it when the browsing session ends",
+      "It is stored forever on the server",
+      "It becomes an httpOnly cookie automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without maxAge/expires a cookie is a session cookie, discarded at browser session end.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "How does the Path attribute of setCookie affect later requests?",
+    "options": [
+      "Path is only cosmetic response metadata",
+      "Path must match the route that set it to be stored",
+      "The browser only sends that cookie to request paths under the configured path",
+      "Cookies ignore path on POST"
+    ],
+    "correctIndex": 2,
+    "explanation": "Browsers send a cookie only to paths under its Path attribute.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "What does deleteCookie(c, name, options) emit?",
+    "options": [
+      "A request to the browser to delete its cookie jar",
+      "An identical cookie with a far-future expiry",
+      "A JSON body telling the client to log out",
+      "A Set-Cookie that clears the value and expires the cookie immediately, scoped by the given options such as path"
+    ],
+    "correctIndex": 3,
+    "explanation": "deleteCookie emits an expired, cleared Set-Cookie scoped by the supplied options.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "When is SameSite=None usable for a cookie?",
+    "options": [
+      "Only together with Secure, so the cookie travels only over HTTPS",
+      "For any HTTP cookie without other attributes",
+      "SameSite=None disables cookie storage",
+      "None is the default when unspecified"
+    ],
+    "correctIndex": 0,
+    "explanation": "SameSite=None cookies must also be Secure, so they only travel over HTTPS.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "How does the browser combine multiple cookies set by one Hono response?",
+    "options": [
+      "All cookies merge into a single Cookie response header",
+      "Each setCookie call appends its own Set-Cookie header rather than merging into one header line",
+      "Only the last setCookie call survives",
+      "Cookies are joined with commas into one header"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each setCookie call appends its own Set-Cookie header rather than merging headers.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "What does the Secure attribute on a cookie emitted by setCookie require for delivery?",
+    "options": [
+      "Secure cookies are encrypted end-to-end by Hono",
+      "Secure only affects SameSite=Lax cookies",
+      "The browser sends it only over secure (HTTPS) connections, with localhost treated as secure in browsers",
+      "Without Secure, cookies cannot be httpOnly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Secure cookies are sent only over HTTPS (localhost counts as secure in browsers).",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Why does getCookie return undefined instead of throwing for a missing cookie?",
+    "options": [
+      "Missing cookies always mean a client bug",
+      "getCookie throws only in strict mode",
+      "Undefined signals a malformed Cookie header specifically",
+      "Absent cookies are a normal case, so handlers can fall back with ?? to a default"
+    ],
+    "correctIndex": 3,
+    "explanation": "Missing cookies return undefined so handlers can default with ?? instead of throwing.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "What is the difference between reading cookies and reading the Cookie header manually in a handler?",
+    "options": [
+      "getCookie parses values (including handling surrounding cookies) instead of error-prone manual splitting",
+      "Manual splitting is required by Hono helpers",
+      "getCookie reads Set-Cookie response headers",
+      "The Cookie header only exists on responses"
+    ],
+    "correctIndex": 0,
+    "explanation": "getCookie parses the Cookie header reliably instead of fragile manual splitting.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "What should a logout handler normally do besides deleteCookie?",
+    "options": [
+      "Nothing else is ever needed",
+      "Redirect to /login only",
+      "Set the same cookie to a random value",
+      "Invalidate the server-side session/token state as well, because deleting the browser cookie alone does not revoke a copied token"
+    ],
+    "correctIndex": 3,
+    "explanation": "Logout should also invalidate server-side session/token state, not just delete the cookie.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "What resources does Hono's streaming helper executor receive?",
+    "options": [
+      "A stream object with write/writeln-style methods for pushing chunks to the client",
+      "A Node response socket",
+      "A database cursor",
+      "A websocket pair"
+    ],
+    "correctIndex": 0,
+    "explanation": "The streaming executor receives a stream writer for pushing encoded chunks to the client.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "What content type does an SSE response from streamSSE carry?",
+    "options": [
+      "application/json",
+      "text/event-stream, signalling an EventSource stream to the client",
+      "text/plain with a charset only",
+      "application/octet-stream"
+    ],
+    "correctIndex": 1,
+    "explanation": "SSE responses use text/event-stream so EventSource treats them as an event stream.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Why can't a browser EventSource send a custom Authorization header?",
+    "options": [
+      "EventSource automatically adds Bearer tokens",
+      "Hono strips custom headers from SSE requests",
+      "EventSource follows the browser EventSource API: GET only, no custom request headers, so auth relies on cookies or query handling",
+      "EventSource only supports POST with headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Browser EventSource is GET-only with no custom headers, constraining SSE authentication.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "authentication"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "What is lost when a handler returns `new Response(upstream.body)` by piping a fetch result?",
+    "options": [
+      "Nothing, Response copies upstream metadata automatically",
+      "The upstream connection stays open to the client",
+      "Piping converts the body to JSON",
+      "Upstream status and headers are not copied; the new Response gets its own defaults unless supplied"
+    ],
+    "correctIndex": 3,
+    "explanation": "new Response(upstream.body) does not copy upstream status/headers unless explicitly supplied.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "How can a long-running streaming producer notice a disconnected client?",
+    "options": [
+      "By checking abort state / handling the helper's onAbort callback and stopping work then",
+      "The client sends a goodbye chunk",
+      "Hono keeps writing forever without signal",
+      "Only the load balancer can notice"
+    ],
+    "correctIndex": 0,
+    "explanation": "onAbort/abort checks let producers stop work when the client disconnects.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Why await stream.write() instead of firing many writes without awaiting?",
+    "options": [
+      "Writes are synchronous and cannot be awaited",
+      "Awaiting applies backpressure so a fast producer does not buffer unbounded chunks for a slow client",
+      "Unawaited writes are dropped always",
+      "Backpressure only matters for files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Awaiting write() applies backpressure instead of buffering unboundedly for slow clients.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "What does streamText add over the lower-level stream helper?",
+    "options": [
+      "It converts JSON",
+      "It sets SSE event fields",
+      "It encodes each written string as text chunks for a plain text streaming response",
+      "It buffers until the handler returns"
+    ],
+    "correctIndex": 2,
+    "explanation": "streamText encodes written strings as text chunks for plain text streaming.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "How do SSE comment lines beginning with ':' behave in an EventSource stream?",
+    "options": [
+      "They are delivered as events with no data",
+      "They close the stream",
+      "They set the event id",
+      "They are ignored by the client and are commonly used as keep-alive heartbeats"
+    ],
+    "correctIndex": 3,
+    "explanation": "Colon-prefixed SSE comments are ignored by EventSource and serve as heartbeats.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "When should a streaming handler clean up subscriptions and timers?",
+    "options": [
+      "When the executor finishes or the client aborts, ideally via onAbort, so work stops with the connection",
+      "Only at process shutdown",
+      "After the next request arrives",
+      "Never, streams clean themselves up"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cleanup on finish/abort (via onAbort) stops timers and subscriptions with the connection.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "What happens to middleware that appends headers after next() for a streamed response?",
+    "options": [
+      "Middleware cannot run for streamed responses",
+      "Post-next headers are appended to the last chunk",
+      "Streaming bypasses all middleware",
+      "Header edits made before streaming starts still apply, because response headers are sent before body chunks"
+    ],
+    "correctIndex": 3,
+    "explanation": "Headers are sent before body chunks, so pre-stream middleware header edits still apply.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "middleware"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "How does environment access differ between Node.js and Cloudflare Workers in a Hono app?",
+    "options": [
+      "Workers-style bindings come from c.env, while Node code typically reads process.env outside the Context",
+      "Both always use process.env inside handlers",
+      "c.env is only for tests",
+      "Workers populates process.env with bindings"
+    ],
+    "correctIndex": 0,
+    "explanation": "Workers bindings surface through c.env; Node code reads process.env outside the Context.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "context",
+      "testing"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Why do edge runtimes restrict which Node.js APIs a Hono app may use?",
+    "options": [
+      "Hono bans all runtime APIs equally",
+      "Workers-style runtimes implement Web Standards APIs and omit many Node built-ins such as fs and net servers",
+      "Edge runtimes run unmodified Node servers",
+      "Only the router is restricted"
+    ],
+    "correctIndex": 1,
+    "explanation": "Edge runtimes provide Web Standards APIs and omit many Node built-ins like fs/net.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "What does a Lambda-style adapter do with an API Gateway event?",
+    "options": [
+      "It starts a long-lived HTTP server per event",
+      "It writes routes to a routes.json file",
+      "It converts the event into a standard Request, calls app.fetch, and converts the Response back",
+      "It requires the handler to read S3 directly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lambda adapters convert API Gateway events to Requests and Responses back to events.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "What must always be true of the value an adapter hands request handling to Hono?",
+    "options": [
+      "It must open a TCP listener itself",
+      "It must register routes on the app",
+      "It must parse the body into objects first",
+      "It must ultimately invoke the standard fetch handler (app.fetch) with a Request and await a Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adapters must ultimately call app.fetch(Request) and await its Response.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "How does serveStatic from an adapter differ per runtime?",
+    "options": [
+      "Each runtime adapter supplies its own static-file serving backed by that runtime's file or asset storage",
+      "One shared implementation reads the local disk everywhere",
+      "Static files are served by the router automatically",
+      "serveStatic works without any adapter import"
+    ],
+    "correctIndex": 0,
+    "explanation": "Static serving is supplied per runtime adapter backed by that runtime's storage.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Why is there no `app.listen()` call in a Cloudflare Workers Hono entry?",
+    "options": [
+      "Workers apps must call listen in middleware",
+      "The platform invokes the exported fetch handler per request instead of keeping a user-managed listening server",
+      "Hono starts listening when routes are registered",
+      "listen is only a typing helper on Workers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Workers platforms invoke exported fetch per request; there is no user-listened server.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "What does @hono/node-server's serve() add around app.fetch on Node.js?",
+    "options": [
+      "It compiles TypeScript routes at startup",
+      "It replaces the need for app.fetch",
+      "It creates and listens with a Node HTTP server that translates requests/responses to and from fetch",
+      "It runs the app in a browser"
+    ],
+    "correctIndex": 2,
+    "explanation": "@hono/node-server serve() bridges a Node HTTP server to the standard fetch handler.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Which export shape can a Workers entry use besides `export default app`?",
+    "options": [
+      "A named listen function only",
+      "A routes array export",
+      "module.exports in ESM always",
+      "An object with a fetch property, such as export default { fetch: app.fetch }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Workers entries may export an object with fetch, not only the app default export.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Why can the same handler code run on Bun and Deno without a Node adapter?",
+    "options": [
+      "Both natively serve standard fetch handlers, so app.fetch can be passed straight to their serve APIs",
+      "Bun and Deno both emulate Node http servers internally for Hono",
+      "Hono transpiles handlers per runtime",
+      "Handlers must be rewritten per runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun and Deno natively serve standard fetch handlers, so app.fetch plugs in directly.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "What is getRequestListener(app) from @hono/node-server for?",
+    "options": [
+      "Starting a server on port 8000 immediately",
+      "Converting responses to WebSockets",
+      "Registering routes without handlers",
+      "Adapting app.fetch into a Node http request listener for a server you create and configure yourself"
+    ],
+    "correctIndex": 3,
+    "explanation": "getRequestListener adapts app.fetch to a Node listener for a self-managed http server.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "What does the CSRF middleware from the ecosystem check on unsafe requests?",
+    "options": [
+      "It compares the Origin (or Referer fallback) against the Host for state-changing methods",
+      "It verifies a JWT signature",
+      "It hashes passwords before storage",
+      "It sets CORS allow headers"
+    ],
+    "correctIndex": 0,
+    "explanation": "CSRF middleware compares Origin/Referer against Host on unsafe, state-changing methods.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "cors"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "Why are built-in middlewares imported from separate hono/* entry points?",
+    "options": [
+      "Separate entry points are only documentation examples",
+      "So apps pull in only the middleware they use (logger, cors, etag and similar) instead of one monolithic framework bundle",
+      "Each entry point starts its own server",
+      "Imports from hono/* are replaced at runtime by plugins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Separate hono/* entry points let apps import only the middleware they actually use.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "What does the timing middleware expose to debugging clients?",
+    "options": [
+      "A JSON body with stack traces",
+      "Set-Cookie timing cookies",
+      "Server-Timing entries describing how long parts of the request took",
+      "A query parameter named timing"
+    ],
+    "correctIndex": 2,
+    "explanation": "timing() adds Server-Timing entries describing request processing durations.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "testing"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "How does prettyJSON change a c.json response in development?",
+    "options": [
+      "It validates the JSON against a schema",
+      "It compresses the body with gzip",
+      "It adds a timing header",
+      "It pretty-prints the JSON body with indentation instead of compact JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "prettyJSON indents JSON bodies for readable development responses.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "What language sources can a language-detection helper consider?",
+    "options": [
+      "Signals such as the Accept-Language header, and app-chosen cookie or query values where configured",
+      "Only the server OS locale",
+      "The JWT iss claim",
+      "The route pattern language segment only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Language helpers consider Accept-Language and app-configured cookie/query signals.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "What care does a proxy helper require when forwarding requests?",
+    "options": [
+      "Proxy helpers automatically authenticate to the upstream",
+      "It must forward method, headers and body deliberately, because proxying changes the target and trust boundary",
+      "Forwarding needs no header decisions",
+      "Proxying is identical to app.route mounting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Proxying forwards method/headers/body to another origin, crossing a trust boundary.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Why do OpenAPI-generating helpers need runtime schema definitions, not just TypeScript types?",
+    "options": [
+      "TypeScript types are emitted to clients at runtime",
+      "OpenAPI specs are built from routes.json files",
+      "An OpenAPI document is emitted at runtime, so schemas must exist as values the server can inspect when generating the spec",
+      "Runtime schemas change route matching"
+    ],
+    "correctIndex": 2,
+    "explanation": "Runtime schemas are required because OpenAPI documents are generated at runtime.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "What does it mean that an ORM or queue library integrates with Hono without core changes?",
+    "options": [
+      "The library patches the router internals",
+      "Hono ships ORM-specific middleware in core",
+      "Integration requires forking Hono",
+      "Handlers call its plain async functions and return responses, because Hono only needs the resulting data"
+    ],
+    "correctIndex": 3,
+    "explanation": "External libraries integrate via plain async calls from handlers, without Hono core changes.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "How can a Node Hono handler read the client remote address?",
+    "options": [
+      "Via getConnInfo(c) from @hono/node-server/conninfo, which returns the connection info",
+      "Via c.req.header('X-Remote-Addr') set by Hono",
+      "c.env.REMOTE_ADDR is populated by the adapter",
+      "Remote addresses are unavailable on Node"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adapters expose platform connection details through helpers like getConnInfo instead of c.env.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Why does Web Standards portability matter for ecosystem middleware?",
+    "options": [
+      "Middleware must be rewritten for each runtime",
+      "Standards APIs are only for browsers",
+      "Adapters translate every middleware call",
+      "Middleware written against Request/Response/fetch runs across runtimes and adapters without per-runtime rewrites"
+    ],
+    "correctIndex": 3,
+    "explanation": "Web Standards middleware runs unchanged across runtimes and their adapters.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "middleware"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "How can one sub-app module be mounted under different prefixes in tests and production?",
+    "options": [
+      "The root supplies the prefix at mount time, so the same module serves under /test-api in tests and /api in production",
+      "Prefixes are hard-coded inside every sub-app route",
+      "Mounting requires copying the module per prefix",
+      "Only one prefix can ever be used"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mount prefixes are supplied by the root, so one module can serve under different prefixes.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "testing",
+      "routing"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Can a sub-app be exercised on its own before it is mounted?",
+    "options": [
+      "No, mounting is required before any route works",
+      "Yes, a sub-app is a normal Hono app with routes that app.request can call directly",
+      "Sub-apps only run inside their parent",
+      "Only root apps support app.request"
+    ],
+    "correctIndex": 1,
+    "explanation": "A sub-app is a full Hono app, so app.request can exercise it before mounting.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "testing"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "What happens when the same sub-app instance is mounted under two prefixes?",
+    "options": [
+      "The second mount is rejected",
+      "Routes are copied and then frozen",
+      "Both prefixes serve its routes, because mounting registers its handlers at each prefix",
+      "Only the first prefix remains reachable"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mounting registers the sub-app's handlers at each prefix, aliasing them under both.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "How do root-app middlewares and mounted sub-app routes interact?",
+    "options": [
+      "Mounted routes bypass all root middleware",
+      "Root middleware applies only to root-defined routes",
+      "Sub-app routes run in a separate request pipeline",
+      "Middlewares registered on the root apply to mounted routes too, in root registration order"
+    ],
+    "correctIndex": 3,
+    "explanation": "Root-registered middleware wraps mounted routes because they become part of the root app.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "middleware"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Why export a sub-app's own route type from its module?",
+    "options": [
+      "So clients and tests can type against that module's routes and compose them into the root AppType",
+      "To start the sub-app server separately",
+      "To register its routes twice",
+      "Types are required for mounting at runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exporting a sub-app's type lets clients/tests compose it into the root AppType.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "How do nested mounts compose paths?",
+    "options": [
+      "Only the innermost prefix applies",
+      "Prefixes concatenate outward-in, so root.route('/api', sub) where sub mounts inner at '/v1' serves inner routes under /api/v1/...",
+      "Mount prefixes replace each other",
+      "Nested mounts must share one prefix"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mount prefixes compose outward-in across nested route() calls.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "How can two API versions reuse similar modules with app.route?",
+    "options": [
+      "Clone the root app per version only",
+      "Versions require separate deployments",
+      "Mount version-specific sub-apps (or instances) under /v1 and /v2 prefixes on one root app",
+      "Prefix must be added inside every handler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Version sub-apps/instances mounted under /v1 and /v2 serve parallel API versions.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "What should a team check when two mounted sub-apps define overlapping paths?",
+    "options": [
+      "Nothing, overlaps always merge bodies",
+      "Hono randomly picks a mount",
+      "Overlaps require duplicate registration of the root",
+      "Which mount pattern is more specific and whether middleware from both scopes runs for the overlap"
+    ],
+    "correctIndex": 3,
+    "explanation": "Overlapping mounted paths resolve by pattern specificity, with scoped middleware from each mount.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Does app.route copy handler code into the root app?",
+    "options": [
+      "No, it registers the sub-app's handlers under the prefix on the root app",
+      "Yes, source is duplicated per mount",
+      "It serialises handlers to routes.json",
+      "Mounting only forwards to a separate process"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.route registers handlers under a prefix rather than duplicating handler source.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "handlers"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "How does a root basePath combine with app.route prefixes?",
+    "options": [
+      "basePath replaces the mount prefix",
+      "Mount prefixes ignore basePath",
+      "They are mutually exclusive options",
+      "Both segments compose in order: the root basePath, then the mount prefix, then sub-app paths"
+    ],
+    "correctIndex": 3,
+    "explanation": "Root basePath and mount prefixes compose in order before sub-app paths.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "What does a weak ETag (W/\"...\") signify compared with a strong ETag?",
+    "options": [
+      "The representation is semantically equivalent but may not be byte-identical, unlike a strong validator",
+      "Weak tags are ignored by caches",
+      "Weak tags are only used for POST bodies",
+      "Strong tags require compression first"
+    ],
+    "correctIndex": 0,
+    "explanation": "Weak validators signal semantic equivalence without requiring byte-identical representations.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Why does a compressed variant response need Vary: Accept-Encoding?",
+    "options": [
+      "Vary is only for cookies",
+      "Shared caches must key stored responses by the encoding the client accepted",
+      "Compression removes the need for Vary",
+      "Vary determines the ETag value"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vary: Accept-Encoding tells shared caches to key variants by accepted encoding.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Which responses are poor candidates for compress() middleware?",
+    "options": [
+      "Only JSON responses can be compressed",
+      "Compression applies to every status equally well",
+      "Already-compressed bodies and tiny or binary payloads, where CPU cost and size gain are poor trades",
+      "Text responses should never be compressed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Compressing already-compressed or tiny/binary bodies wastes CPU for little or negative gain.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "What storage does the built-in cache middleware use on Workers-style runtimes?",
+    "options": [
+      "A module-level JavaScript Map shared by all requests",
+      "Redis automatically",
+      "The client cookie jar",
+      "The runtime Cache API (caches storage) keyed by the request, rather than a process-global map"
+    ],
+    "correctIndex": 3,
+    "explanation": "The built-in cache middleware uses the runtime Cache API keyed by request.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "What do Cache-Control directives on a cached GET tell downstream caches and browsers?",
+    "options": [
+      "How long they may store and reuse the response (for example max-age) before revalidating",
+      "They expire JWTs in the response",
+      "They set the compression level",
+      "They only affect error responses"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cache-Control max-age directs browsers/shared caches how long a response may be reused.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "How does an ETag differ from cache max-age during revalidation?",
+    "options": [
+      "max-age sends If-None-Match automatically",
+      "The ETag lets a client revalidate cheaply with If-None-Match, while max-age permits reuse without contacting the server",
+      "ETags replace the need for any origin contact forever",
+      "Both are the same header"
+    ],
+    "correctIndex": 1,
+    "explanation": "ETag revalidation (If-None-Match) saves bandwidth while max-age avoids contacting the origin.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Why should per-user authenticated GETs not use a blanket shared cache?",
+    "options": [
+      "Authenticated responses are never cacheable by clients",
+      "Hono cache middleware always varies by user",
+      "A shared cache could serve one user's authorised response to another user",
+      "ETags encrypt per-user bodies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shared caching of per-user responses risks serving one user's data to another.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "authentication"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "What is the purpose of the cache middleware's cacheControl option?",
+    "options": [
+      "To choose the compression algorithm",
+      "To set the ETag hash function",
+      "To enable CORS credentials",
+      "To control the Cache-Control header value written on cached responses, such as its max-age"
+    ],
+    "correctIndex": 3,
+    "explanation": "cacheControl sets the Cache-Control header written on cached responses.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "How does compress() decide whether to encode a response?",
+    "options": [
+      "It negotiates with the request Accept-Encoding header and encodes only when the client accepts an available encoding",
+      "It always gzips every response body",
+      "Encoding is chosen by route pattern",
+      "Clients cannot decline compression"
+    ],
+    "correctIndex": 0,
+    "explanation": "compress() only encodes when the client's Accept-Encoding accepts an available encoding.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "What does Cache-Control: no-store instruct caches to do?",
+    "options": [
+      "Store but always revalidate",
+      "Compress the body before storing",
+      "Reject requests carrying the header",
+      "Not store the response at all, unlike max-age=0 or an ETag which still permit storage rules"
+    ],
+    "correctIndex": 3,
+    "explanation": "no-store forbids storing the response entirely, unlike revalidation-based directives.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "What does raw() from hono/html do inside an html template or JSX children?",
+    "options": [
+      "It inserts trusted markup without escaping, for fragments the author intentionally wants as HTML",
+      "It escapes markup more strictly",
+      "It fetches a URL and inlines it",
+      "It sanitises untrusted input automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "raw() marks trusted markup to insert unescaped, bypassing normal child escaping.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "How is Hono's JSX runtime normally selected in a TypeScript project?",
+    "options": [
+      "By importing React in every component",
+      "By configuring jsxImportSource to 'hono/jsx' (with the react-jsx runtime setting) so JSX compiles to Hono's jsx function",
+      "By adding a routes.json JSX entry",
+      "JSX needs a Vite React plugin always"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting jsxImportSource to hono/jsx makes TypeScript compile JSX to Hono's jsx function.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "typescript"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "What does a capitalised JSX identifier signify versus a lowercase tag?",
+    "options": [
+      "Capitalised tags must be renamed to lowercase",
+      "Lowercase identifiers call components",
+      "A capitalised name is a component function/variable, while a lowercase name is an intrinsic HTML element",
+      "Case has no meaning in Hono JSX"
+    ],
+    "correctIndex": 2,
+    "explanation": "Capitalised JSX names are components; lowercase names are intrinsic HTML elements.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "How are numeric children rendered by Hono JSX on the server?",
+    "options": [
+      "Numbers become comments",
+      "Numbers throw unless wrapped",
+      "Only strings are allowed as children",
+      "They are stringified into the output like other text children"
+    ],
+    "correctIndex": 3,
+    "explanation": "Numeric children are stringified into the rendered output.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "What happens to string children such as '<b>x</b>' in normal JSX rendering?",
+    "options": [
+      "They are escaped as text, so the markup is shown literally rather than parsed as elements",
+      "They are injected as raw HTML always",
+      "They are stripped silently",
+      "They become attributes"
+    ],
+    "correctIndex": 0,
+    "explanation": "String children are escaped as text, so embedded markup displays literally.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "How does props.children reach a layout component in Hono JSX?",
+    "options": [
+      "Through a global registry by component name",
+      "As the children prop containing the nested JSX/content passed between its tags",
+      "Only via c.get('children')",
+      "Children are rendered before props exist"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nested JSX arrives in a layout component as its children prop.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "context"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "What does c.html() accept besides a JSX element?",
+    "options": [
+      "Only JSX elements, never strings",
+      "A Response object to unwrap",
+      "An HtmlEscaped/string value from hono/html helpers, which it sends with an HTML content type",
+      "A template file path"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.html sends strings/HtmlEscaped values with an HTML content type.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "How do boolean attributes such as disabled behave in Hono JSX intrinsic elements?",
+    "options": [
+      "Boolean attributes always render as disabled=\"true\"",
+      "Booleans are dropped from intrinsic elements",
+      "Only class accepts booleans",
+      "A truthy boolean renders the attribute present and falsy omits it, following HTML boolean attribute semantics"
+    ],
+    "correctIndex": 3,
+    "explanation": "Truthy booleans render boolean attributes present; falsy values omit them.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "How are array children rendered in Hono JSX?",
+    "options": [
+      "Each element of the array is rendered in order, which is how mapped lists produce repeated elements",
+      "Arrays throw unless keyed",
+      "Only the first element renders",
+      "Arrays become comma-joined text"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array children render each element in order, which is how mapped lists are produced.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "What argument does a Hono JSX component function receive?",
+    "options": [
+      "The Context as first argument always",
+      "No arguments; props are globals",
+      "A Response to mutate",
+      "A props object containing its attributes and children"
+    ],
+    "correctIndex": 3,
+    "explanation": "A component function receives a props object with attributes and children.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "context"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Who provides assertions in an app.request-based test?",
+    "options": [
+      "The test framework (for example Vitest/Jest expect) asserting on the returned Response status, headers and body",
+      "Hono assertions built into app.request",
+      "The router, via expect() helpers",
+      "testClient asserts automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Assertions come from the test framework (expect), applied to the returned Response.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "What does passing a fake binding object as the third app.request argument do?",
+    "options": [
+      "It sets request headers",
+      "Handlers read it through c.env, so tests can stub KV/secret bindings without real infrastructure",
+      "It becomes the request body",
+      "It registers extra routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "The third app.request argument becomes c.env, stubbing bindings for handlers.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Why create a fresh app (or fresh state) per test file/test where state is mutable?",
+    "options": [
+      "Hono apps cannot be reused across requests",
+      "app.request mutates route tables",
+      "Shared module state can leak between tests and make order-dependent failures",
+      "Fresh apps are only needed in production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fresh app/state per test prevents mutable module state leaking between tests.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "How can a test stub a KV binding for a handler that calls c.env.KV.get(key)?",
+    "options": [
+      "Mock the router pattern",
+      "Set a Cookie header named KV",
+      "testClient creates KV automatically",
+      "Pass a fake env object whose KV.get returns the canned value via app.request's third argument"
+    ],
+    "correctIndex": 3,
+    "explanation": "A fake env object's KV.get supplies canned values to handlers under test.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "How does a test assert a cookie set by a handler using app.request?",
+    "options": [
+      "It reads the Set-Cookie response header from the returned Response",
+      "It calls getCookie on the test Context",
+      "Cookies are asserted via a real browser jar",
+      "app.request stores cookies automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tests assert cookies by reading the Set-Cookie header on the returned Response.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "cookies"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "How does testClient(app) differ from hand-written app.request calls for typed routes?",
+    "options": [
+      "It starts a real HTTP server on a port",
+      "It exposes typed client-style methods derived from the chained app type",
+      "It skips validators in tests",
+      "It only works for GET routes"
+    ],
+    "correctIndex": 1,
+    "explanation": "testClient reuses RPC-style typed calls against the app without a network server.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Why avoid long real-timer sleeps in app.request tests of streaming handlers?",
+    "options": [
+      "Streaming handlers cannot run under app.request",
+      "Timers are paused by Hono in tests",
+      "Sleep-driven producers make tests slow and flaky; short deterministic writes or fake-timer control keep them reliable",
+      "Sleep duration changes the response body"
+    ],
+    "correctIndex": 2,
+    "explanation": "Real-timer sleeps slow and destabilise streaming tests compared with deterministic short writes.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "streaming"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Why do app.request tests not need a free TCP port?",
+    "options": [
+      "Ports are allocated only above 10000 in tests",
+      "app.request binds an ephemeral port itself",
+      "No network stack is involved in any test",
+      "app.request invokes the fetch handler in-process with a constructed Request, so no listener is created"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.request builds a Request in-process from path/init/env, then calls the fetch handler.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "How can a test pass custom headers with app.request?",
+    "options": [
+      "Through the init argument's headers, as with a normal fetch RequestInit",
+      "Via the third env argument",
+      "By setting them on the app instance",
+      "Only testClient supports headers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Custom headers go in app.request's init headers, exactly like fetch RequestInit.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "What does a testClient call to a removed route produce at runtime?",
+    "options": [
+      "A compile-time-only failure with no runtime response",
+      "A thrown TypeError from the proxy",
+      "An automatic retry on another route",
+      "A 404 Response from the app, because testClient still goes through the fetch handler at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "testClient still executes through the fetch handler, so missing routes return 404 Responses.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Why log inside onError before formatting the error response?",
+    "options": [
+      "Logging first preserves the diagnosis even if the formatting code itself throws",
+      "Logs are only emitted after a successful response",
+      "onError cannot log",
+      "Formatting overwrites the original error object"
+    ],
+    "correctIndex": 0,
+    "explanation": "Logging first ensures the original error is recorded even if response formatting fails.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "testing"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "How can middleware change a downstream HTTPException into a different status?",
+    "options": [
+      "Return c.status() before next()",
+      "Wrap await next() in try/catch, inspect the HTTPException, and return a new response with the replacement status",
+      "HTTPExceptions cannot be caught in middleware",
+      "Only onError may change statuses"
+    ],
+    "correctIndex": 1,
+    "explanation": "Middleware can catch downstream HTTPExceptions around next() and substitute its own response.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "What client-visible body does a thrown HTTPException use by default?",
+    "options": [
+      "Always a JSON {error} envelope",
+      "The original stack trace",
+      "Its message (or a default status text) as the response body with the exception status",
+      "An empty body unless res is set"
+    ],
+    "correctIndex": 2,
+    "explanation": "A thrown HTTPException's default body uses its message at its status.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Does a thrown HTTPException(404) inside a matched handler go through notFound?",
+    "options": [
+      "Yes, notFound formats all 404s",
+      "Both run and notFound wins",
+      "It bypasses error handling entirely",
+      "No, thrown errors go to onError (or default handling); notFound is only for unmatched routes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Thrown 404s flow through onError/default handling; notFound is for unmatched routes only.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "What useful special-casing should a custom onError do first?",
+    "options": [
+      "If err is an HTTPException, return its getResponse() so intentional statuses/bodies survive instead of becoming generic 500s",
+      "Format every error as 500 with err.message",
+      "Re-throw HTTPExceptions to the router",
+      "Log and return c.text('ok')"
+    ],
+    "correctIndex": 0,
+    "explanation": "Special-casing HTTPException preserves intentional statuses/bodies instead of flattening to 500.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "When is throwing HTTPException preferable to returning an error response directly?",
+    "options": [
+      "Always, handlers may never return error responses",
+      "When the error should flow through centralised onError formatting/logging instead of bespoke per-handler bodies",
+      "Only for 500 errors",
+      "HTTPException is required for 404s"
+    ],
+    "correctIndex": 1,
+    "explanation": "Throwing lets one onError format and log all such errors consistently.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "How can an error response include the current request id?",
+    "options": [
+      "Throw the id as the error message only",
+      "Cookies are required for request ids",
+      "Store the id on the Context early, then have onError read it into the error response",
+      "onError cannot access Context variables"
+    ],
+    "correctIndex": 2,
+    "explanation": "A Context-stored request id lets onError correlate error responses with request logs.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "What happens if a custom onError handler itself throws?",
+    "options": [
+      "The original error is always rethrown",
+      "The client receives an empty 200",
+      "The process crashes",
+      "Hono falls back to a default 500 response instead of propagating the formatter's failure"
+    ],
+    "correctIndex": 3,
+    "explanation": "If onError itself throws, Hono falls back to a default 500 response.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "testing"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "What must a custom notFound handler do about the status code?",
+    "options": [
+      "Set 404 explicitly (for example c.json({...}, 404)), because context helpers default to 200",
+      "notFound responses are forced to 404 by Hono",
+      "Any status helper defaults to 404 there",
+      "notFound cannot change the status"
+    ],
+    "correctIndex": 0,
+    "explanation": "Context helpers default to 200, so a custom notFound must set 404 explicitly.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "What is the practical difference between returning c.json({...}, 404) and throwing HTTPException(404) in a handler?",
+    "options": [
+      "They are identical in every app setup",
+      "Throwing bypasses onError entirely",
+      "Returning a response still triggers onError",
+      "Returning answers directly from that handler, while throwing routes the error through centralised onError formatting and logging"
+    ],
+    "correctIndex": 3,
+    "explanation": "Direct returns are local, whereas thrown HTTPExceptions centralise formatting/logging in onError.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "practical",
+    "question": "```\napp.get('/blog/:slug{[a-z-]+}', (c) => c.text(c.req.param('slug')))\n```\nGET /blog/hello-world returns what body?",
+    "options": [
+      "hello",
+      "hello-world",
+      "404, because hyphens are not allowed in params",
+      "{\"slug\":\"hello-world\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lowercase letters and hyphens satisfy [a-z-]+, so the slug parameter captures hello-world.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "practical",
+    "question": "```\napp.get('/n/:id{[0-9]+}', (c) => c.json({ id: c.req.param('id') }))\n```\nGET /n/0042 returns what JSON?",
+    "options": [
+      "{\"id\":42}",
+      "{\"id\":\"42\"}",
+      "{\"id\":\"0042\"} (leading zeros preserved as a string)",
+      "404, leading zeros reject the regex"
+    ],
+    "correctIndex": 2,
+    "explanation": "Regex params capture the matched segment as a string, preserving leading zeros.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "practical",
+    "question": "```\napp.get('/posts/:id?', (c) => c.text(String(c.req.param('id'))))\n```\nGET /posts/9 returns what body?",
+    "options": [
+      "undefined",
+      "404",
+      "posts/9 newline",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "The optional :id? parameter is present here, capturing 9 as a string.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "practical",
+    "question": "```\napp.get('/files/*', (c) => c.text(c.req.param('*')))\n```\nGET /files/a/b/c.txt returns what body?",
+    "options": [
+      "a/b/c.txt",
+      "c.txt only",
+      "files/a/b/c.txt",
+      "\"a/b/c.txt\" with quotes"
+    ],
+    "correctIndex": 0,
+    "explanation": "The trailing wildcard captures the whole remaining suffix including slashes.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "practical",
+    "question": "```\napp.get('/users/:id', byId)\napp.get('/users/new', fresh)\n```\nGET /users/new is served by which handler?",
+    "options": [
+      "byId, because it was registered first",
+      "fresh, the literal segment is more specific",
+      "byId, because parameters beat literals",
+      "Neither; the router conflicts"
+    ],
+    "correctIndex": 1,
+    "explanation": "A literal segment beats a parameter segment regardless of registration order.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "practical",
+    "question": "```\nconst app = new Hono().basePath('/api')\napp.get('/items', (c) => c.text('listed'))\n```\nGET /api/items returns what body?",
+    "options": [
+      "404, items is at the root",
+      "items",
+      "listed",
+      "listed under /api/items/ only"
+    ],
+    "correctIndex": 2,
+    "explanation": "basePath prefixes every route, so /api/items is the registered path.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "practical",
+    "question": "```\napp.get('/files/:name', (c) => c.text(c.req.param('name')))\n```\nGET /files/a%2Fb returns what body?",
+    "options": [
+      "a%2Fb verbatim",
+      "a, then a second segment b",
+      "404, encoded slashes never match",
+      "a/b"
+    ],
+    "correctIndex": 3,
+    "explanation": "%2F stays within one segment during matching and decodes to / in the parameter.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "practical",
+    "question": "```\napp.get('/n/:id{[0-9]+}', (c) => c.text('ok'))\n```\nGET /n/12a returns what status?",
+    "options": [
+      "404, the regex must match the whole segment",
+      "200 with id '12a'",
+      "200 with id '12' and suffix ignored",
+      "400 from the router"
+    ],
+    "correctIndex": 0,
+    "explanation": "The regex must match the entire segment, so 12a fails and no route matches.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "practical",
+    "question": "```\napp.get('/posts/:id?', (c) => c.json({ id: c.req.param('id') }))\n```\nGET /posts returns what JSON body?",
+    "options": [
+      "{\"id\":null}",
+      "{} (an undefined property is dropped by JSON serialisation)",
+      "{\"id\":\"undefined\"}",
+      "{\"id\":\"\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "With no id segment the optional param is undefined, which JSON omits.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "practical",
+    "question": "```\nconst app = new Hono({ router: new SmartRouter({ routers: [new RegExpRouter(), new TrieRouter()] }) })\napp.get('/only-regex/:id{[0-9]+}', (c) => c.text(c.req.param('id')))\n```\nGET /only-regex/77 returns what body on the SmartRouter?",
+    "options": [
+      "404, SmartRouter cannot do regex params",
+      "only-regex",
+      "77",
+      "An error at startup"
+    ],
+    "correctIndex": 2,
+    "explanation": "SmartRouter serves regex params supported by its RegExpRouter backend.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.body('created', 201, { 'X-Made': 'yes' }))\n```\nGET / returns which status and header?",
+    "options": [
+      "200 with X-Made: yes",
+      "201 with X-Made: yes",
+      "201 with no custom header",
+      "200 and body 'created' as header"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.body(body, status, headers) builds the response with exactly those values.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "practical",
+    "question": "```\napp.get('/old', (c) => c.redirect('/new', 301))\n```\nGET /old returns what status and Location?",
+    "options": [
+      "302 with Location: /new",
+      "200 with body /new",
+      "301 with Location: /new",
+      "301 with no Location header"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.redirect(url, 301) produces a permanent redirect to the given Location.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.header('X-Tag', 'one'); c.header('X-Tag', 'two', { append: true }); await next() })\napp.get('/', (c) => c.text('ok'))\n```\nThe response X-Tag header contains what?",
+    "options": [
+      "two only, the first was replaced",
+      "one only, append is ignored",
+      "An error, duplicate headers throw",
+      "one, two (both appended values)"
+    ],
+    "correctIndex": 3,
+    "explanation": "append:true adds a second header value instead of replacing the first.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { c.status(202); return c.body('accepted') })\n```\nGET / returns what status and body?",
+    "options": [
+      "202 with body accepted",
+      "200 with body accepted",
+      "202 with an empty body",
+      "204 with body accepted"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.status() presets the status used by the following c.body() call.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "handlers"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.json({ v: c.get('missing') }))\n```\nGET / returns what JSON body?",
+    "options": [
+      "{\"v\":undefined}",
+      "{} (undefined values are omitted)",
+      "{\"v\":null}",
+      "{\"v\":\"missing\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON serialisation omits properties whose value is undefined.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.json(null))\n```\nGET / returns what body and content type?",
+    "options": [
+      "An empty body",
+      "400, null is not valid JSON data",
+      "The JSON body null with an application/json content type",
+      "text/plain null"
+    ],
+    "correctIndex": 2,
+    "explanation": "null is valid JSON data and serialises to the body null.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.header('X-Request-Id', 'r-1'); await next() })\napp.get('/', (c) => c.json({ ok: true }, 201))\n```\nGET / response includes which headers?",
+    "options": [
+      "Only Content-Type, preset headers are discarded",
+      "Only X-Request-Id, c.json replaces all headers",
+      "Status 200, preset headers reset it",
+      "X-Request-Id: r-1 and a JSON content type with status 201"
+    ],
+    "correctIndex": 3,
+    "explanation": "Preset headers merge into handler responses, alongside c.json's own content type/status.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text('hi', 200, { 'X-A': '1' }))\n```\nGET / returns what header besides the body hi?",
+    "options": [
+      "X-A: 1",
+      "No custom header; text() ignores the third argument",
+      "Content-Type: application/json",
+      "Location: hi"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.text's third argument is a headers object merged into the response.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { await next(); c.res = c.text('wrapped', 201) })\napp.get('/', (c) => c.text('inner'))\n```\nGET / finally returns what body and status?",
+    "options": [
+      "inner with status 201",
+      "wrapped with status 201",
+      "wrappedinner concatenated",
+      "inner with status 200, reassignment is ignored"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reassigning c.res after next() replaces the downstream response entirely.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.newResponse(null, 204))\n```\nGET / returns what status and body?",
+    "options": [
+      "200 with body null",
+      "204 with body 'null'",
+      "204 with an empty body",
+      "500, a body is required for newResponse"
+    ],
+    "correctIndex": 2,
+    "explanation": "newResponse(null, 204) yields an empty 204 response.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "practical",
+    "question": "```\napp.use('/api/*', counter)\napp.get('/api/x', h)\napp.get('/apix', h)\n```\nA GET /apix request increments the counter?",
+    "options": [
+      "Yes, any path starting with the characters /api matches",
+      "No, /api/* is scoped to paths under /api/, not /apix",
+      "Yes, wildcard matching is substring-based",
+      "Only POST /apix increments it"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scoped /api/* middleware runs only under /api/, not for the /apix path.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "practical",
+    "question": "```\nconst limit = bodyLimit({ maxSize: 1024 })\napp.post('/up', limit, (c) => c.text('stored'))\n```\nA POST with a body of exactly 1024 bytes gets what?",
+    "options": [
+      "413, the limit is exclusive",
+      "401 from bodyLimit",
+      "The handler runs and returns stored",
+      "The body is truncated to fit"
+    ],
+    "correctIndex": 2,
+    "explanation": "A body exactly at maxSize is within the limit, so the handler runs.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { await next(); c.res.headers.append('X-Order', c.res.status === 404 ? 'missing' : 'found') })\napp.get('/here', (c) => c.text('ok'))\n```\nGET /here gets X-Order with what value?",
+    "options": [
+      "missing",
+      "No X-Order header",
+      "404",
+      "found"
+    ],
+    "correctIndex": 3,
+    "explanation": "Post-next() code sees the downstream 200 status and marks it found.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "practical",
+    "question": "```\napp.use(a, b)\n// a appends 'a' to X-Chain after next(); b appends 'b' after next()\napp.get('/', h)\n```\nGET / final X-Chain append order is what?",
+    "options": [
+      "b then a on the way out (innermost post-next code runs first)",
+      "a then b on the way out",
+      "a then b in registration order only",
+      "Only b is appended"
+    ],
+    "correctIndex": 0,
+    "explanation": "On the way out, inner middleware post-next code runs before outer code.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { try { await next() } catch { return c.json({ error: 'upstream broke' }, 502) } })\napp.get('/', () => { throw new Error('db') })\n```\nGET / returns what response?",
+    "options": [
+      "500 from the default onError",
+      "502 with the upstream broke JSON body",
+      "200 with an empty body",
+      "The Error object serialised as JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "Catching a downstream throw lets middleware answer with its own 502 response.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "practical",
+    "question": "```\napp.use((c, next) => next())\napp.get('/', (c) => c.text('plain'))\n```\nGET / returns what body?",
+    "options": [
+      "500, middleware must be async",
+      "401, next() without await blocks",
+      "plain (a synchronous pass-through middleware is valid)",
+      "An empty body"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plain synchronous middleware that calls next() is valid and passes through.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "practical",
+    "question": "```\nconst tag = createMiddleware<{ Variables: { role: string } }>(async (c, next) => { c.set('role', 'editor'); await next() })\napp.use(tag)\napp.get('/', (c) => c.text(c.var.role))\n```\nGET / returns what body (and typing came from)?",
+    "options": [
+      "undefined, factories do not type Variables",
+      "500 at compile time",
+      "role as a header value",
+      "editor, typed through createMiddleware's Variables generic"
+    ],
+    "correctIndex": 3,
+    "explanation": "createMiddleware's Variables generic types c.set/c.var across middleware and handler.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { const res = await next(); return c.text('replaced', 200) })\napp.get('/', (c) => c.text('original'))\n```\nGET / client receives what body?",
+    "options": [
+      "replaced",
+      "original",
+      "replacedoriginal",
+      "An empty body, returned responses are ignored"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Response returned after next() replaces the downstream response body.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "practical",
+    "question": "```\napp.use('/admin/*', guard)\napp.get('/admin/panel', (c) => c.text('panel'))\napp.get('/admin', (c) => c.text('admin home'))\n```\nIf guard counts requests, GET /admin (no trailing segment) runs it?",
+    "options": [
+      "Yes, /admin/* also matches bare /admin",
+      "No, '/admin/*' scopes middleware to paths under /admin/, not /admin itself",
+      "Only if guard calls next() itself",
+      "Middleware scope has no effect on bare paths"
+    ],
+    "correctIndex": 1,
+    "explanation": "/admin/* requires a slash and further path, so bare /admin is out of scope.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.header('X-Outer', 'set'); await next() })\napp.use(async (c, next) => c.text('halt', 403))\napp.get('/', (c) => c.text('never'))\n```\nGET / returns what status/body and X-Outer?",
+    "options": [
+      "200 never",
+      "403 halt without X-Outer",
+      "403 halt, with X-Outer: set preset before next()",
+      "500, inner middleware must call next()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Headers preset before next() survive an inner middleware's short-circuit response.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "practical",
+    "question": "```\napp.options('/res', (c) => c.text('options-ok'))\n```\nOPTIONS /res returns what body?",
+    "options": [
+      "404, OPTIONS routes cannot be registered",
+      "options-ok",
+      "pong from a default handler",
+      "405 with no body"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.options registers a handler specifically for OPTIONS requests.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "practical",
+    "question": "```\napp.get('/multi', first, second)\n// first: c.set('who', 'first'); await next()\n// second: return c.text(c.get('who'))\n```\nGET /multi returns what body?",
+    "options": [
+      "second",
+      "firstsecond",
+      "first",
+      "500, handlers cannot be chained"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chained route handlers run in order, sharing Context variables via next().",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "practical",
+    "question": "```\napp.all('/ping2', (c) => c.text(c.req.method))\n```\nDELETE /ping2 returns what body?",
+    "options": [
+      "ping2",
+      "404",
+      "A method-not-allowed error",
+      "DELETE"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.all matches every method, so DELETE reaches the handler and echoes DELETE.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "practical",
+    "question": "```\napp.on('PURGE', '/cache', (c) => c.text('purged'))\n```\na PURGE /cache request returns what?",
+    "options": [
+      "purged",
+      "404, custom methods cannot match",
+      "purged only for GET",
+      "405 method not allowed"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.on accepts custom method strings such as PURGE.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "practical",
+    "question": "```\napp.post('/make', (c) => new Response('made', { status: 202, headers: { 'X-M': '1' } }))\n```\nPOST /make returns what status and header?",
+    "options": [
+      "200 with no custom header",
+      "202 with X-M: 1",
+      "202 without X-M because plain Responses drop headers",
+      "500, handlers must return c.* helpers"
+    ],
+    "correctIndex": 1,
+    "explanation": "A handler may return a directly constructed Response with chosen status/headers.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "practical",
+    "question": "```\nconst inner = (c) => c.json({ via: 'inner' }, 201)\napp.get('/outer', (c) => inner(c))\n```\nGET /outer returns what body and status?",
+    "options": [
+      "200 with an empty body",
+      "500, delegation is not allowed",
+      "{\"via\":\"inner\"} with status 201",
+      "{\"via\":\"outer\"}"
+    ],
+    "correctIndex": 2,
+    "explanation": "Delegating to another handler function returns that handler's Response as the result.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "practical",
+    "question": "```\napp.get('/calc', async (c) => { const v = await Promise.resolve(20 + 1); return c.json({ v }) })\n```\nGET /calc returns what JSON?",
+    "options": [
+      "{\"v\":20}",
+      "{\"v\":\"21\"} as a string",
+      "[object Promise]",
+      "{\"v\":21}"
+    ],
+    "correctIndex": 3,
+    "explanation": "The async handler awaits the value 21 before building its JSON response.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "practical",
+    "question": "```\napp.head('/thing', (c) => c.text('should-not-show'))\napp.get('/thing', (c) => c.text('get-body'))\n```\nHEAD /thing is handled by which registration?",
+    "options": [
+      "The explicit HEAD handler (its body is stripped by HTTP semantics)",
+      "The GET handler, HEAD registrations are ignored",
+      "404, HEAD cannot be registered",
+      "Both handlers run and bodies concatenate"
+    ],
+    "correctIndex": 0,
+    "explanation": "An explicit HEAD registration takes precedence for HEAD requests over the GET route.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "practical",
+    "question": "```\napp.patch('/items/:id', (c) => c.json({ id: c.req.param('id'), patched: true }))\n```\nPATCH /items/p9 returns what JSON?",
+    "options": [
+      "{\"id\":9,\"patched\":true}",
+      "{\"id\":\"p9\",\"patched\":true}",
+      "{\"patched\":true} only",
+      "404, PATCH needs app.on"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.patch registers a PATCH handler and the param arrives as the string p9.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "practical",
+    "question": "```\napp.put('/doc2', (c) => c.text('put-saved'))\n```\nPUT /doc2 returns what body?",
+    "options": [
+      "404, PUT needs app.on",
+      "405 method not allowed",
+      "put-saved",
+      "put-saved only for PATCH"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.put registers a PUT handler directly, without needing app.on.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "practical",
+    "question": "```\napp.post('/join', async (c) => { const b = await c.req.parseBody({ all: true }); return c.json({ tags: b.tags }) })\n// Content-Type: application/x-www-form-urlencoded, body: tags=a&tags=b\n```\nThe handler returns what JSON?",
+    "options": [
+      "{\"tags\":\"a\"}",
+      "{\"tags\":[\"a\",\"b\"]}",
+      "{\"tags\":\"a,b\"}",
+      "{\"tags\":[\"tags=a\",\"tags=b\"]}"
+    ],
+    "correctIndex": 1,
+    "explanation": "parseBody({all:true}) collects repeated fields into arrays under their names.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "practical",
+    "question": "```\napp.get('/q2', (c) => c.json({ q: c.req.query('q') }))\n```\nGET /q2 (no query string) returns what JSON?",
+    "options": [
+      "{\"q\":null}",
+      "{\"q\":\"\"}",
+      "{} (undefined is omitted)",
+      "{\"q\":\"undefined\"}"
+    ],
+    "correctIndex": 2,
+    "explanation": "A missing query value is undefined, which JSON serialisation omits.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "practical",
+    "question": "```\napp.get('/t', (c) => c.text(c.req.query('tag')))\n```\nGET /t?tag=a&tag=b returns what body?",
+    "options": [
+      "a,b",
+      "b",
+      "An array printed as a,b with brackets",
+      "a (query() returns the first value; queries() returns all)"
+    ],
+    "correctIndex": 3,
+    "explanation": "query(name) returns the first repeated value; queries(name) returns all values.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "practical",
+    "question": "```\napp.post('/rev', async (c) => { const t = await c.req.text(); return c.text([...t].reverse().join('')) })\n// body: hono\n```\nThe response body is what?",
+    "options": [
+      "onoh",
+      "hono",
+      "Error: body already used",
+      "{}"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reading the body as text yields the raw string, which the handler reverses.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "practical",
+    "question": "```\napp.post('/arr', async (c) => { const b = await c.req.json(); return c.json({ len: b.length }) })\n// Content-Type: application/json, body: [1,2,3]\n```\nThe response JSON is what?",
+    "options": [
+      "{\"len\":1}",
+      "{\"len\":3}",
+      "500, arrays are not valid JSON bodies",
+      "[1,2,3] echoed"
+    ],
+    "correctIndex": 1,
+    "explanation": "JSON array bodies parse via c.req.json() like objects do.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "practical",
+    "question": "```\napp.get('/where', (c) => c.json({ path: c.req.path, method: c.req.method }))\n```\nGET /where?x=1 returns what JSON?",
+    "options": [
+      "{\"path\":\"/where?x=1\",\"method\":\"GET\"}",
+      "{\"path\":\"where\",\"method\":\"get\"}",
+      "{\"path\":\"/where\",\"method\":\"GET\"}",
+      "{\"url\":\"/where\",\"method\":\"GET\"}"
+    ],
+    "correctIndex": 2,
+    "explanation": "path excludes the query string, and method is the uppercase request method.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "practical",
+    "question": "```\napp.get('/r/:region/c/:city', (c) => c.json(c.req.param()))\n```\nGET /r/eu/c/oslo returns what JSON?",
+    "options": [
+      "{\"region\":\"eu\"} only",
+      "[\"eu\",\"oslo\"]",
+      "{\"0\":\"eu\",\"1\":\"oslo\"}",
+      "{\"region\":\"eu\",\"city\":\"oslo\"}"
+    ],
+    "correctIndex": 3,
+    "explanation": "param() with no argument returns all captured params by name.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "practical",
+    "question": "```\napp.post('/clone2', async (c) => { const raw = c.req.raw.clone(); const text = await raw.text(); const parsed = await c.req.json(); return c.json({ same: text === JSON.stringify(parsed), n: parsed.n }) })\n// body: {\"n\":8} as application/json\n```\nThe response JSON is what?",
+    "options": [
+      "{\"same\":true,\"n\":8}",
+      "{\"same\":false,\"n\":8}",
+      "An error: body already used",
+      "{\"same\":true} without n"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cloning lets both the raw text and parsed JSON be read from one body.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "practical",
+    "question": "```\napp.get('/auth-echo', (c) => c.text(c.req.header('authorization')))\n```\nA request with header `Authorization: Bearer tok` returns what body?",
+    "options": [
+      "undefined, header names are case-sensitive",
+      "Bearer tok",
+      "Authorization",
+      "tok only, scheme stripped"
+    ],
+    "correctIndex": 1,
+    "explanation": "Header lookup is case-insensitive, so authorization reads the Authorization value.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "authentication"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "practical",
+    "question": "```\napp.post('/form2', async (c) => { const b = await c.req.parseBody(); return c.json({ name: b.name }) })\n// multipart form with field name=kiwi\n```\nThe response JSON is what?",
+    "options": [
+      "{\"name\":\"multipart/form-data\"}",
+      "500, parseBody needs a validator",
+      "{\"name\":\"kiwi\"}",
+      "{\"name\":null}"
+    ],
+    "correctIndex": 2,
+    "explanation": "parseBody parses multipart fields into an object available to the handler.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "practical",
+    "question": "```\napp.post('/u', zValidator('json', z.object({ name: z.string() })), (c) => c.json(c.req.valid('json')))\n// body: {\"name\":\"ada\",\"admin\":true}\n```\nThe handler echoes what JSON?",
+    "options": [
+      "{\"name\":\"ada\",\"admin\":true}",
+      "{\"name\":\"ada\"} (unknown keys are stripped)",
+      "400, unknown keys are rejected",
+      "{\"admin\":true}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zod strips unknown keys by default, so only schema fields reach valid('json').",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "practical",
+    "question": "```\napp.get('/s', zValidator('query', z.object({ q: z.string().trim().toLowerCase() })), (c) => c.json(c.req.valid('query')))\n```\nGET /s?q=%20Hi%20 returns what JSON?",
+    "options": [
+      "{\"q\":\" Hi \"}",
+      "{\"q\":\"Hi\"}",
+      "{\"q\":\"hi\"}",
+      "400, trim is query syntax not trimming"
+    ],
+    "correctIndex": 2,
+    "explanation": "trim().toLowerCase() transform the query string during validation, yielding hi.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "practical",
+    "question": "```\nconst hook = (result, c) => !result.success ? c.json({ errors: result.error.issues.map(i => i.path.join('.')) }, 422) : undefined\napp.post('/pw', zValidator('json', z.object({ a: z.string(), b: z.string() }).refine(v => v.a === v.b), hook), (c) => c.text('ok'))\n// body: {\"a\":\"x\",\"b\":\"y\"}\n```\nPOST /pw returns what status and body?",
+    "options": [
+      "400 with default Zod body",
+      "200 ok, refine only runs in handlers",
+      "500 from the hook",
+      "422 with an errors array naming the failing field"
+    ],
+    "correctIndex": 3,
+    "explanation": "The refine hook maps the cross-field failure to a custom 422 errors response.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "practical",
+    "question": "```\napp.get('/hdr', validator('header', (v, c) => v['x-token'] ? v : c.json({ error: 'no token' }, 401)), (c) => c.text('in'))\n```\nGET /hdr with header `X-Token: abc` returns what?",
+    "options": [
+      "in (header keys are read case-insensitively)",
+      "401 no token",
+      "400 missing id",
+      "500, X-Token is not a valid header key"
+    ],
+    "correctIndex": 0,
+    "explanation": "Header targets read case-insensitively, so X-Token satisfies the x-token schema field.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "practical",
+    "question": "```\napp.post('/opt', zValidator('json', z.object({ nick: z.string().optional() })), (c) => c.json(c.req.valid('json')))\n// body: {}\n```\nThe handler echoes what JSON?",
+    "options": [
+      "{\"nick\":null}",
+      "{}",
+      "400, nick is required",
+      "{\"nick\":\"undefined\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "An optional field may be absent; the parsed object simply omits it.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "practical",
+    "question": "```\napp.get('/col', zValidator('cookie', z.object({ theme: z.enum(['light','dark']).catch('light') })), (c) => c.text(c.req.valid('cookie').theme))\n```\nA request with Cookie: theme=neon returns what body?",
+    "options": [
+      "neon",
+      "400 validation error",
+      "light (the catch fallback replaces the invalid enum value)",
+      "dark"
+    ],
+    "correctIndex": 2,
+    "explanation": "Catch() replaces an invalid enum cookie value with the fallback light.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "cookies"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "practical",
+    "question": "```\napp.get('/item/:id', zValidator('param', z.object({ id: z.string().uuid() })), (c) => c.text(c.req.valid('param').id))\n```\nGET /item/not-a-uuid returns what status?",
+    "options": [
+      "200 with not-a-uuid",
+      "404 from the router",
+      "500",
+      "400 (default validator failure)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The uuid param schema rejects not-a-uuid with the default 400 failure.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "routing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "practical",
+    "question": "```\napp.post('/up2', zValidator('form', z.object({ title: z.string(), file: z.instanceof(File) })), (c) => c.text(c.req.valid('form').title))\n// multipart with title=t and a file part\n```\nThe handler returns what body?",
+    "options": [
+      "t",
+      "multipart",
+      "400, form validators cannot take files",
+      "The File object stringified"
+    ],
+    "correctIndex": 0,
+    "explanation": "A form schema validates title and File parts, then valid('form') exposes title.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "practical",
+    "question": "```\napp.get('/tags', zValidator('query', z.object({ tag: z.array(z.string()) })), (c) => c.json(c.req.valid('query')))\n```\nGET /tags?tag=a&tag=b returns what JSON?",
+    "options": [
+      "{\"tag\":\"a\"}",
+      "{\"tag\":[\"a\",\"b\"]}",
+      "400, repeated keys are invalid",
+      "{\"tag\":\"a,b\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Repeated query keys validate against an array schema as [a, b].",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "practical",
+    "question": "```\napp.post('/num', zValidator('json', z.object({ code: z.string().transform(s => s.length) })), (c) => c.json(c.req.valid('json')))\n// body: {\"code\":\"abcd\"}\n```\nThe handler echoes what JSON?",
+    "options": [
+      "{\"code\":\"abcd\"}",
+      "{\"code\":\"4\"}",
+      "{\"code\":4}",
+      "400, transforms are not allowed in schemas"
+    ],
+    "correctIndex": 2,
+    "explanation": "transform() converts the string in the schema output, so code arrives as length 4.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://api.test')\nawait client.items[':id'].$patch({ param: { id: '8' }, json: { name: 'new' } })\n```\nWhich request is sent?",
+    "options": [
+      "POST /items/8 with query name=new",
+      "PATCH /items/8 with a JSON body {name:'new'}",
+      "PATCH /items with id in the body",
+      "GET /items/8"
+    ],
+    "correctIndex": 1,
+    "explanation": "$patch sends PATCH with path param substitution and the json body to /items/8.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "handlers"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "practical",
+    "question": "```\nconst url = client.search.$url({ query: { q: 'a b', page: 2 } })\n```\nWhat is url and was anything fetched?",
+    "options": [
+      "A fetched Response for /search",
+      "Only the base URL, query is ignored by $url()",
+      "A URL for /search with q and page in the query string, and no fetch was performed",
+      "A path without query encoding"
+    ],
+    "correctIndex": 2,
+    "explanation": "$url only constructs the URL (with query encoding) and performs no fetch.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing",
+      "testing"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "practical",
+    "question": "```\nconst fetch = async () => { throw new TypeError('down') }\nconst client = hc<AppType>('http://h', { fetch })\nawait client.ping.$get()\n```\nThe awaited call does what?",
+    "options": [
+      "Resolves to a 503 Response",
+      "Resolves to {ok:false}",
+      "Retries with the global fetch",
+      "Rejects with TypeError: down"
+    ],
+    "correctIndex": 3,
+    "explanation": "A custom fetch that throws makes the underlying request reject, failing the hc promise.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://h/api')\nawait client.$get()\n```\nFor a server root route GET /, which URL is requested?",
+    "options": [
+      "http://h/api/ (the base URL itself, root of the mounted client)",
+      "http://h/api/$get",
+      "http://h/ with no path",
+      "It throws, root routes need a segment"
+    ],
+    "correctIndex": 0,
+    "explanation": "Root routes are called as client.$get() at the client's base URL.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "practical",
+    "question": "```\nconst res = await client.audit[':id'].events.$get({ param: { id: '42' } })\n```\nWhich URL is requested?",
+    "options": [
+      "/audit/events/42",
+      "/audit/42/events on the client base",
+      "/42/audit/events",
+      "/audit/:id/events literal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nested client properties mirror path segments: /audit/42/events.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "practical",
+    "question": "```\nawait client.list.$get({ query: { tag: ['a', 'b'] } })\n```\nThe query string sent is what?",
+    "options": [
+      "?tag=a,b",
+      "?tag=%5B%22a%22%2C%22b%22%5D",
+      "?tag=a&tag=b",
+      "?tag=a&tag=b&tag="
+    ],
+    "correctIndex": 2,
+    "explanation": "Array query values serialise as repeated keys ?tag=a&tag=b.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "practical",
+    "question": "```\nconst res = await client.me.$get()\n// server responds 401 { error: 'expired' }\nif (!res.ok) { const e = await res.json(); return e.error }\n```\nThe branch value is what?",
+    "options": [
+      "me",
+      "401",
+      "Nothing: hc throws on non-2xx",
+      "expired"
+    ],
+    "correctIndex": 3,
+    "explanation": "Param, query and json inputs combine in a single hc call argument.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "authentication"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://h', { headers: { 'X-App': 'billing' } })\nawait client.invoices.$get()\n```\nThe request goes to /invoices with which header?",
+    "options": [
+      "X-App: billing",
+      "Authorization: billing",
+      "X-App: invoices",
+      "No headers, hc options are type-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Construction headers are sent on every request made by that client.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "practical",
+    "question": "```\nexport const route = new Hono().post('/profile', zValidator('json', schema), h).get('/profile', h2)\nexport type Route = typeof route\nconst res = await hc<Route>('http://h').profile.$post({ json: { name: 'x' } })\n```\nres is what kind of value?",
+    "options": [
+      "The handler's return object directly",
+      "A standard Response for the POST, with res.ok reflecting its status",
+      "A string URL",
+      "undefined until res.json() is typed by the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "hc returns a standard Response whose ok/status reflect the POST result.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "handlers"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://h', { fetch: async (input, init) => app.request(input, init) })\nconst res = await client.ping.$get()\n```\nWhere does the ping request end up?",
+    "options": [
+      "On a real TCP connection to h",
+      "Nowhere: custom fetch disables routing",
+      "In the in-process app's fetch handling, without real network",
+      "In a 404 from the global fetch"
+    ],
+    "correctIndex": 2,
+    "explanation": "A custom fetch delegating to app.request keeps calls in-process without network.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "practical",
+    "question": "```\nconst app = new Hono<{ Variables: { userId: string } }>()\napp.get('/', (c) => c.text(c.var.userName))\n```\nWhat happens when this file is type-checked?",
+    "options": [
+      "It compiles and returns 'undefined' at runtime",
+      "A compile error: userName is not a declared Variable",
+      "Variables allows any property access",
+      "c.var falls back to c.get('userName') typing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accessing an undeclared Variables property is a compile-time error in typed handlers.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "practical",
+    "question": "```\nconst app = new Hono<{ Bindings: { KV?: KVNamespace } }>()\napp.get('/', async (c) => { const v = await c.env.KV?.get('k'); return c.text(v ?? 'none') })\n```\nGET / with no KV binding passed returns what body?",
+    "options": [
+      "k",
+      "500, optional bindings cannot be accessed",
+      "none",
+      "undefined as the body text"
+    ],
+    "correctIndex": 2,
+    "explanation": "Optional Bindings require narrowing; with KV absent the ?? fallback yields none.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "practical",
+    "question": "```\nimport type { Context } from 'hono'\ntype E = { Variables: { traceId: string } }\nconst handler = (c: Context<E>) => c.text(c.var.traceId)\napp.get('/t', handler)\n```\nWhat does the Context<E> annotation provide?",
+    "options": [
+      "A runtime Context instance",
+      "Route registration",
+      "Automatic middleware ordering",
+      "Typed c.var.traceId for a handler defined outside the app instance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Context<E> annotates standalone handlers so c.var is typed from E.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context",
+      "handlers"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "practical",
+    "question": "```\napp.get('/list', zValidator('query', z.object({ page: z.coerce.number() })), (c) => c.json({ page: c.req.valid('query').page, type: typeof c.req.valid('query').page }))\n```\nGET /list?page=3 returns what JSON?",
+    "options": [
+      "{\"page\":3,\"type\":\"number\"}",
+      "{\"page\":\"3\",\"type\":\"string\"}",
+      "{\"page\":3,\"type\":\"string\"}",
+      "400, query numbers need manual parsing"
+    ],
+    "correctIndex": 0,
+    "explanation": "z.coerce.number() makes valid('query').page a number at runtime and in types.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "validators"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "practical",
+    "question": "```\napp.get('/shops/:shopId', (c) => c.text(c.req.param('shopName')))\n```\nWhat happens at type-check time?",
+    "options": [
+      "It compiles; unknown params return undefined typed string",
+      "A compile error: shopName is not a parameter of this route pattern",
+      "It returns the shopId value at runtime",
+      "A runtime 500 instead of a type error"
+    ],
+    "correctIndex": 1,
+    "explanation": "Param names are inferred from the route pattern literal, so shopName errors.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "practical",
+    "question": "```\nconst mw = createMiddleware<{ Variables: { n: number } }>(async (c, next) => { c.set('n', 41); await next() })\napp.use(mw)\napp.get('/', (c) => c.json({ n: c.var.n + 1 }))\n```\nGET / returns what JSON (and why does it type-check)?",
+    "options": [
+      "{\"n\":42} but only with an any cast",
+      "A compile error on c.var.n",
+      "{\"n\":42}, because the factory's Variables generic types both set and var access",
+      "{\"n\":NaN}, n is untyped"
+    ],
+    "correctIndex": 2,
+    "explanation": "createMiddleware<E> types c.set in middleware and c.var in downstream handlers.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "practical",
+    "question": "```\nconst app = new Hono<{ Bindings: { SECRET: string } }>()\napp.get('/', (c) => c.text(String(c.env.SECRET.length)))\nconst res = await app.request('/', {}, { SECRET: 'abcd' })\n```\nThe response body is what?",
+    "options": [
+      "abcd",
+      "undefined",
+      "A compile error: app.request cannot pass Bindings",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "The third app.request argument supplies Bindings, here SECRET of length 4.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "practical",
+    "question": "```\nconst route = new Hono().get('/healthz', (c) => c.json({ ok: true }, 200))\nexport type Route = typeof route\nconst call = hc<Route>('http://h').healthz.$get()\n```\nThe $get call is typed against what?",
+    "options": [
+      "GET /healthz returning a 200 {ok:true} output in the client type",
+      "Any route on any app",
+      "Only routes added after the export",
+      "A 404 type, healthz is not chained"
+    ],
+    "correctIndex": 0,
+    "explanation": "typeof the chained route types hc calls, including GET /healthz 200 output.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "practical",
+    "question": "```\nconst { createHandlers } = createFactory<{ Variables: { user: string } }>()\nconst handlers = createHandlers((c) => c.text(c.var.user))\napp.get('/who', ...handlers)\n```\nThe handler's c.var.user is typed how?",
+    "options": [
+      "As any",
+      "As string, from the factory Env generic",
+      "As a required compile error",
+      "Only at runtime"
+    ],
+    "correctIndex": 1,
+    "explanation": "createFactory<E> handlers get Contexts typed by E, including Variables.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "practical",
+    "question": "```\napp.post('/x', zValidator('json', z.object({ n: z.number() })), (c) => c.json({ n: c.req.valid('json').n }))\n```\nCalling an hc client with { json: { n: 's' } } is caught how?",
+    "options": [
+      "Only at server runtime as a 400",
+      "Not at all, hc sends any JSON",
+      "At compile time in the client, because AppType carries the validated JSON input type",
+      "By the router rejecting the body"
+    ],
+    "correctIndex": 2,
+    "explanation": "AppType carries the validated JSON input type into hc call arguments.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "practical",
+    "question": "```\napp.use('/vault/*', basicAuth({ verify: (u, p) => u === 'root' && p === 'p:a:ss' }))\napp.get('/vault/item', (c) => c.text('opened'))\n```\nGET /vault/item with Basic base64('root:p:a:ss') returns what?",
+    "options": [
+      "401, passwords cannot contain colons",
+      "opened (the password keeps its colons; split is on the first colon)",
+      "401, username would be root:p",
+      "400 malformed credentials"
+    ],
+    "correctIndex": 1,
+    "explanation": "Basic splits on the first colon, leaving p:a:ss intact as the password.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: async (t) => { await sleep(1); return t === 'tok-1' } }))\napp.get('/', (c) => c.text('secret'))\n```\nGET / with Authorization: Bearer tok-1 returns what?",
+    "options": [
+      "401, verifyToken must be synchronous",
+      "500, promises are not accepted",
+      "secret (async verifyToken results are awaited)",
+      "secret only after a second request"
+    ],
+    "correctIndex": 2,
+    "explanation": "verifyToken may be async; bearerAuth awaits its boolean result.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "practical",
+    "question": "```\napp.use('/admin/*', bearerAuth({ verifyToken: (t) => t === 'adm' }))\napp.get('/admin/home', (c) => c.text('admin'))\napp.get('/home', (c) => c.text('public'))\n```\nGET /home with no Authorization header returns what?",
+    "options": [
+      "401, bearerAuth is global once registered",
+      "403 forbidden",
+      "public only with a token",
+      "public (auth middleware is scoped to /admin/*)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scoped bearerAuth only guards /admin/*, leaving /home public.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: (t) => t === 'good' }))\napp.get('/', (c) => c.text('secret'))\n```\nGET / with no Authorization header returns what status and challenge?",
+    "options": [
+      "401 with a WWW-Authenticate: Bearer challenge",
+      "403 with no challenge header",
+      "200 secret",
+      "302 to /login"
+    ],
+    "correctIndex": 0,
+    "explanation": "Missing Authorization fails bearerAuth with 401 and a Bearer challenge.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "practical",
+    "question": "```\napp.use(basicAuth({ verify: (u, p) => u === 'ada' && p === 'pw' }))\napp.get('/', (c) => c.text('in'))\n```\nGET / with header Authorization: Basic !!!not-base64!!! returns what?",
+    "options": [
+      "in, undecodable credentials are ignored",
+      "401 (malformed Basic credentials do not pass verification)",
+      "500 from base64 decoding",
+      "400 from the router"
+    ],
+    "correctIndex": 1,
+    "explanation": "Undecodable Basic credentials cannot verify, so the request is rejected 401.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: (t) => t === 'u1' }))\napp.use('/edit/*', (c, next) => c.get('userRole') === 'editor' ? next() : c.text('forbidden', 403))\n```\nIn this sketch the role middleware reads userRole that nothing set. A request with a valid token hitting /edit/x gets what from the role check?",
+    "options": [
+      "200, bearerAuth sets userRole automatically",
+      "401, the token check failed",
+      "403 forbidden, because userRole was never populated and does not equal 'editor'",
+      "500, c.get throws for unset keys"
+    ],
+    "correctIndex": 2,
+    "explanation": "An unset role variable reads undefined, which fails the editor check with 403.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "practical",
+    "question": "```\napp.use('/me', bearerAuth({ verifyToken: (t) => t.startsWith('live_') }))\napp.get('/me', (c) => c.text('me'))\n```\nGET /me?token=live_abc (token only in the query) returns what?",
+    "options": [
+      "200 me, any token location is accepted",
+      "200 me, query tokens are preferred",
+      "400 bad token parameter",
+      "401, bearerAuth reads the Authorization header by default, not the query"
+    ],
+    "correctIndex": 3,
+    "explanation": "bearerAuth reads Authorization by default, so a query-only token is ignored (401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: async (t) => t === 'fresh' }))\napp.get('/', (c) => c.text('ok'))\n```\nGET / with Authorization: Bearer stale returns what?",
+    "options": [
+      "401, and the handler does not run",
+      "200 ok with an error flag",
+      "403 from bearerAuth",
+      "500, async verify errors are unhandled"
+    ],
+    "correctIndex": 0,
+    "explanation": "A false async verifyToken result rejects the request with 401.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "practical",
+    "question": "```\napp.use('/staff/*', basicAuth({ verify: async (u, p) => u === 'sam' && p === 'pw1' }))\napp.get('/staff/desk', (c) => c.text('desk'))\n```\nGET /staff/desk with Basic sam:pw1 returns what?",
+    "options": [
+      "401, password check must be synchronous",
+      "desk (async basicAuth verify is awaited)",
+      "desk only on retry",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Async basicAuth verify callbacks are awaited before deciding.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "practical",
+    "question": "```\nconst requireEditor = async (c, next) => { if (c.get('role') !== 'editor') return c.text('no', 403); await next() }\napp.use(setRoleFromToken) // sets role='editor' for token 'tok-e'\napp.use('/docs/*', requireEditor)\napp.get('/docs/a', (c) => c.text('doc'))\n```\nGET /docs/a with token tok-e returns what?",
+    "options": [
+      "403 no, role checks run before auth",
+      "401 invalid token",
+      "doc (role was populated by earlier middleware, then the check passes)",
+      "500, c.get('role') is untyped at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "Earlier middleware populated role='editor', so the later role check passes.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 's1', alg: 'HS256' }))\napp.get('/', (c) => c.text(c.get('jwtPayload').sub))\n// token sub='user-9', exp in the future, signed HS256 with s1\n```\nGET / with that token returns what body?",
+    "options": [
+      "401, sub is not a standard claim",
+      "user-9",
+      "{\"sub\":\"user-9\"}",
+      "true"
+    ],
+    "correctIndex": 1,
+    "explanation": "A correctly signed, unexpired token passes and exposes sub from jwtPayload.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 's1', alg: 'HS256' }))\napp.get('/', (c) => c.text('ok'))\n```\nGET / with Authorization: Bearer abc.def (only two segments) returns what?",
+    "options": [
+      "200 ok, segments are counted loosely",
+      "500 from the decoder",
+      "401, malformed JWTs fail verification",
+      "400 from the router"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tokens must have three segments; two-segment inputs fail verification (401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "practical",
+    "question": "```\n// header {\"alg\":\"none\"}, payload {\"sub\":\"root\"}, empty signature segment\napp.use(jwt({ secret: 's1', alg: 'HS256' }))\n```\nA request bearing that token gets what?",
+    "options": [
+      "200 with sub root",
+      "403 forbidden",
+      "Valid if the payload parses",
+      "401, unsigned alg=none tokens never satisfy HS256 verification"
+    ],
+    "correctIndex": 3,
+    "explanation": "alg=none tokens cannot satisfy HS256 verification with a server secret.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "practical",
+    "question": "```\nconst token = await sign({ sub: '7', roles: ['a', 'b'] }, 'k', 'HS384')\napp.use(jwt({ secret: 'k', alg: 'HS384' }))\napp.get('/', (c) => c.json({ roles: c.get('jwtPayload').roles }))\n```\nGET / with that token returns what JSON?",
+    "options": [
+      "{\"roles\":[\"a\",\"b\"]}",
+      "{\"roles\":\"a,b\"}",
+      "401, HS384 needs an RS256 key",
+      "{\"roles\":\"ab\"}"
+    ],
+    "correctIndex": 0,
+    "explanation": "HS384 signing/verification succeeds with matching secret+alg, preserving array claims.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'k', cookie: 'session_token' }))\napp.get('/', (c) => c.text(c.get('jwtPayload').sub))\n```\nA request with Cookie: session_token=<valid HS256 token, sub=42> returns what?",
+    "options": [
+      "401, cookie tokens need bearerAuth too",
+      "42",
+      "{\"sub\":42}",
+      "session_token"
+    ],
+    "correctIndex": 1,
+    "explanation": "The cookie option reads token from that cookie, exposing sub=42.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "practical",
+    "question": "```\nimport { decode } from 'hono/jwt'\nconst payload = decode(validToken)\n```\nWhat has decode guaranteed here?",
+    "options": [
+      "The token's signature is valid",
+      "The token has not expired",
+      "Only that the token parses into header/payload claims; signature and expiry were not verified",
+      "The secret matches the server"
+    ],
+    "correctIndex": 2,
+    "explanation": "decode() parses claims without verifying signature or expiry.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'real-secret', alg: 'HS256' }))\napp.get('/p', (c) => c.text('p'))\n```\nA token signed HS256 with secret 'wrong-secret' gets what?",
+    "options": [
+      "200 p, any well-formed token passes",
+      "403 forbidden",
+      "p with a warning header",
+      "401"
+    ],
+    "correctIndex": 3,
+    "explanation": "A token signed with the wrong secret fails signature verification (401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'k', alg: 'HS256' }))\n// token: sub=5, nbf five minutes in the future, correctly signed\n```\nA request with that token gets what?",
+    "options": [
+      "401, the token is not valid yet (nbf fails verification)",
+      "200 with sub 5",
+      "403 forbidden",
+      "Valid after the first retry automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "A future nbf means the token is not yet valid, so verification fails.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'k', alg: 'HS256' }))\napp.get('/', (c) => c.text('ok'))\n```\nA request with a correctly signed token carrying no sub claim at all gets what?",
+    "options": [
+      "401, sub is mandatory",
+      "200 ok, verification checks signature/expiry, not required custom claims",
+      "500, handler payload access throws",
+      "400 missing sub"
+    ],
+    "correctIndex": 1,
+    "explanation": "Verification checks signature/expiry, not the presence of any particular claim.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "practical",
+    "question": "```\nconst t = await sign({ sub: 'u2', exp: Math.floor(Date.now()/1000) + 3600 }, 'server-key', 'HS256')\napp.use(jwt({ secret: 'server-key', alg: 'HS256' }))\napp.get('/', (c) => c.text(c.get('jwtPayload').sub))\n```\nGET / with Bearer t returns what body?",
+    "options": [
+      "401, exp must be a Date object",
+      "{\"sub\":\"u2\"}",
+      "u2",
+      "t itself"
+    ],
+    "correctIndex": 2,
+    "explanation": "A signed token with a future exp verifies and exposes sub u2.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: (o) => o?.endsWith('.example.com') ? o : undefined }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nA cross-origin GET from https://shop.example.com gets Access-Control-Allow-Origin of what?",
+    "options": [
+      "undefined, function origins never reflect",
+      "https://shop.example.com (reflected by the origin callback)",
+      "*",
+      "https://example.com bare domain"
+    ],
+    "correctIndex": 1,
+    "explanation": "An origin callback returning the request origin reflects it in Allow-Origin.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: '*', credentials: false }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nA cross-origin GET from any origin gets Access-Control-Allow-Origin of what?",
+    "options": [
+      "The exact request Origin reflected",
+      "No allow-origin header",
+      "*",
+      "401"
+    ],
+    "correctIndex": 2,
+    "explanation": "Wildcard origin config (credentials off) answers with Access-Control-Allow-Origin: *.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "practical",
+    "question": "```\napp.use(cors({ maxAge: 600 }))\n```\nA successful preflight response includes Access-Control-Max-Age of what?",
+    "options": [
+      "60",
+      "0, maxAge is only a TS option",
+      "86400 by conversion",
+      "600"
+    ],
+    "correctIndex": 3,
+    "explanation": "The maxAge option is emitted verbatim as Access-Control-Max-Age on preflight.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: 'https://app.example', credentials: true }))\napp.get('/me', (c) => c.json({ name: 'ada' }))\n```\nA credentialed cross-origin GET from https://app.example gets which two headers?",
+    "options": [
+      "Allow-Origin: https://app.example and Allow-Credentials: true",
+      "Allow-Origin: * and Allow-Credentials: true",
+      "Allow-Origin: https://app.example and no credentials header",
+      "Vary only"
+    ],
+    "correctIndex": 0,
+    "explanation": "credentials:true adds Allow-Credentials: true alongside the specific allowed origin.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "practical",
+    "question": "```\napp.use(cors({ allowMethods: ['GET', 'PUT'] }))\n```\nA preflight for PUT from an allowed origin gets Access-Control-Allow-Methods containing what?",
+    "options": [
+      "Only GET, PUT needs an app.put route to preflight",
+      "PUT",
+      "DELETE",
+      "An empty allow-methods value"
+    ],
+    "correctIndex": 1,
+    "explanation": "allowMethods lists permitted methods, so a PUT preflight is answered allowing PUT.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "handlers"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "practical",
+    "question": "```\napp.use(cors({ exposeHeaders: ['X-Page-Count'] }))\napp.get('/list', (c) => { c.header('X-Page-Count', '3'); return c.json([]) })\n```\nCross-origin script in the browser can read which header?",
+    "options": [
+      "Content-Type only",
+      "No custom headers are ever readable",
+      "X-Page-Count",
+      "X-Page-Count only without credentials"
+    ],
+    "correctIndex": 2,
+    "explanation": "exposeHeaders makes X-Page-Count readable to cross-origin browser script.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: ['https://one.example', 'https://two.example'] }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nA simple cross-origin GET from https://one.example gets Allow-Origin of what?",
+    "options": [
+      "https://two.example",
+      "*",
+      "https://one.example, https://two.example joined",
+      "https://one.example"
+    ],
+    "correctIndex": 3,
+    "explanation": "Listed origins are echoed individually when the request Origin matches one.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "practical",
+    "question": "```\napp.use(cors())\napp.get('/d', (c) => c.json({ ok: true }))\n```\nA server-side curl request (no Origin header) to /d gets what?",
+    "options": [
+      "The handler response; CORS does not block non-browser clients",
+      "401 from cors middleware",
+      "403 forbidden origin",
+      "A preflight redirect"
+    ],
+    "correctIndex": 0,
+    "explanation": "CORS headers do not block non-browser clients; curl ignores the policy.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "authentication"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: 'https://good.example' }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nA preflight from https://evil.example receives an Allow-Origin matching evil.example?",
+    "options": [
+      "Yes, cors reflects any preflight origin",
+      "No; the response does not allow that origin, so the browser blocks the follow-up request",
+      "Yes, but only for GET",
+      "Preflight always succeeds"
+    ],
+    "correctIndex": 1,
+    "explanation": "A disallowed preflight origin gets no matching Allow-Origin, so browsers block it.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "practical",
+    "question": "```\napp.use(secureHeaders())\napp.get('/', (c) => c.text('ok'))\n```\nGET / response includes which protective header set?",
+    "options": [
+      "Only CORS allow headers",
+      "A Set-Cookie session header",
+      "Headers such as X-Content-Type-Options: nosniff (and related defaults)",
+      "No extra headers, secureHeaders sets cookies"
+    ],
+    "correctIndex": 2,
+    "explanation": "secureHeaders adds protective defaults such as X-Content-Type-Options: nosniff.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "middleware"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.json(getCookies(c)))\n```\nA request with Cookie: a=1; b=2 returns what JSON?",
+    "options": [
+      "{\"a\":\"1\"} only",
+      "{\"a\":\"1\",\"b\":\"2\"}",
+      "a=1; b=2 as a string",
+      "500, getCookies needs a validator"
+    ],
+    "correctIndex": 1,
+    "explanation": "getCookies(c) returns every parsed cookie as a name/value object.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'a', '1', { path: '/' }); setCookie(c, 'b', '2', { path: '/' }); return c.text('set') })\n```\nThe response carries how many Set-Cookie headers?",
+    "options": [
+      "One merged Set-Cookie header",
+      "Only the second cookie",
+      "Two, one for each setCookie call",
+      "Zero, text() drops cookies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each setCookie call appends its own Set-Cookie header to the response.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'tok', 'v9', { secure: true, httpOnly: true, path: '/' }); return c.text('ok') })\n```\nAn HTTPS response to this handler includes a Set-Cookie with what attributes?",
+    "options": [
+      "tok=v9 with SameSite=Strict forced",
+      "A session cookie without attributes",
+      "tok=v9 encrypted with the app secret",
+      "tok=v9 with Secure and HttpOnly attributes"
+    ],
+    "correctIndex": 3,
+    "explanation": "secure+httpOnly options are emitted as Secure and HttpOnly Set-Cookie attributes.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'ext', '1', { sameSite: 'None', secure: true }); return c.text('ok') })\n```\nThe Set-Cookie header includes what pair?",
+    "options": [
+      "SameSite=None together with Secure",
+      "SameSite=None alone is emitted unchanged",
+      "SameSite=Lax replaced automatically",
+      "HttpOnly forced by SameSite=None"
+    ],
+    "correctIndex": 0,
+    "explanation": "SameSite=None is emitted together with Secure, as browsers require for None.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "practical",
+    "question": "```\n// cookie set with { path: '/admin' }\n// browser then requests GET /public/data\n```\nDoes the browser send that cookie to /public/data?",
+    "options": [
+      "Yes, Path only affects setting, not sending",
+      "No, it is scoped to paths under /admin",
+      "Only on POST",
+      "Only if SameSite lets it"
+    ],
+    "correctIndex": 1,
+    "explanation": "Browsers send a cookie only to paths under its Path attribute.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "routing"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "practical",
+    "question": "```\napp.get('/out', (c) => { deleteCookie(c, 'sid', { path: '/app' }); return c.text('bye') })\n// the sid cookie was originally set with path: '/app'\n```\nThe response Set-Cookie for sid does what?",
+    "options": [
+      "Sets sid to 'bye'",
+      "Deletes every cookie in the browser",
+      "Expires sid at path /app, matching the original scope",
+      "Expires sid at path / by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "deleteCookie with the original path expires that cookie at that scope.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'flash', 'hi', { maxAge: 0 }); return c.text('ok') })\n```\nThe emitted cookie lifetime is what?",
+    "options": [
+      "One day by default",
+      "Session-length despite maxAge",
+      "Rejected entirely by the browser",
+      "Immediately expired (Max-Age=0)"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxAge:0 emits an immediately expiring cookie.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text(getCookie(c, 'data') ?? 'none'))\n```\nA request with Cookie: data=abc== returns what body?",
+    "options": [
+      "abc== (values may contain = padding)",
+      "abc",
+      "none, '=' values are truncated",
+      "abc%3D%3D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cookie values may contain '=' characters (e.g. base64 padding), preserved by getCookie.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text(getCookie(c, 'session') ?? 'anon'))\n```\nA request with Cookie: theme=dark; session=s-77; cart=2 returns what?",
+    "options": [
+      "theme=dark",
+      "s-77",
+      "anon",
+      "cart"
+    ],
+    "correctIndex": 1,
+    "explanation": "getCookie picks the named cookie out of several sent by the client.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text(getCookie(c, 'theme') ?? 'light'))\n```\nA request with Cookie: theme=dark returns what body?",
+    "options": [
+      "light",
+      "none",
+      "dark",
+      "theme=dark"
+    ],
+    "correctIndex": 2,
+    "explanation": "getCookie returns the theme cookie's value dark when present.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "practical",
+    "question": "```\napp.get('/t', (c) => streamText(c, async (s) => { await s.write('one-'); await s.write('two') }))\n```\nGET /t reads what body?",
+    "options": [
+      "one- only, first write wins",
+      "one-two",
+      "\"one-two\" quoted",
+      "A 500: streamText needs SSE"
+    ],
+    "correctIndex": 1,
+    "explanation": "streamText writes string chunks sequentially into one text body.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "practical",
+    "question": "```\napp.get('/sse', (c) => streamSSE(c, async (s) => { await s.writeSSE({ id: '7', event: 'tick', data: 'boom' }) }))\n```\nThe client receives an event whose lines include what?",
+    "options": [
+      "Only data: boom with no id/event",
+      "A JSON object {id:7,...}",
+      "id: 7, event: tick and data: boom fields",
+      "id=7&event=tick query style"
+    ],
+    "correctIndex": 2,
+    "explanation": "writeSSE emits id/event/data lines in SSE wire format.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "practical",
+    "question": "```\napp.get('/lines', (c) => stream(c, async (s) => { await s.writeln('a'); await s.writeln('b') }))\n```\nGET /lines body is what?",
+    "options": [
+      "ab with no newlines",
+      "a,b comma joined",
+      "400, stream has no writeln method",
+      "a\\nb\\n (each writeln adds a newline)"
+    ],
+    "correctIndex": 3,
+    "explanation": "writeln appends a newline after each written chunk.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "practical",
+    "question": "```\nlet cleaned = false\napp.get('/sse2', (c) => streamSSE(c, async (s) => { s.onAbort(() => { cleaned = true }); await sleep(10000) }))\n```\nThe client disconnects mid-stream. What happens to cleaned?",
+    "options": [
+      "It becomes true via onAbort, so the handler can stop work",
+      "It stays false until process exit",
+      "The handler throws to onError",
+      "cleaned is sent to the client"
+    ],
+    "correctIndex": 0,
+    "explanation": "onAbort fires on client disconnect, signalling the handler to clean up.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "practical",
+    "question": "```\napp.get('/multi', (c) => streamSSE(c, async (s) => { await s.writeSSE({ data: 'line1\\nline2' }) }))\n```\nOn the wire the data is sent as what?",
+    "options": [
+      "One data: line containing a literal newline byte sequence",
+      "Two data: lines, one per line of the payload",
+      "A JSON string with \\\\n escaped",
+      "An error: multiline data is invalid SSE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiline SSE data is sent as one data: line per payload line.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "practical",
+    "question": "```\nconst up = await fetch('https://files.example/report')\nreturn c.newResponse(up.body, { status: 201 })\n```\nA downstream client receives what status and body?",
+    "options": [
+      "Upstream status copied automatically",
+      "201 with an empty body",
+      "Status 201 with the upstream body streamed through",
+      "Upstream body buffered as JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "newResponse(up.body, {status}) streams the body under the chosen status.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "practical",
+    "question": "```\napp.get('/up', async (c) => { const up = await fetch('https://x.example/big'); return new Response(up.body) })\n```\nWhat upstream metadata does the client NOT automatically get?",
+    "options": [
+      "The upstream Content-Type always",
+      "The upstream status always",
+      "Nothing is ever lost when piping",
+      "Upstream status and headers, unless the handler copies them"
+    ],
+    "correctIndex": 3,
+    "explanation": "Piping a fetch body alone does not copy upstream status/headers to the client.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "practical",
+    "question": "```\napp.get('/seq', (c) => stream(c, async (s) => { for (const part of ['a', 'b', 'c']) await s.write(part) }))\n```\nThe client body reads in what order?",
+    "options": [
+      "abc",
+      "cba",
+      "a only, awaited writes overwrite",
+      "An interleaved error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Awaited writes preserve chunk order a, b, c in the streamed body.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "practical",
+    "question": "```\n// SSE producer replays events with ids 1..5; reconnect sends Last-Event-ID: 3\n```\nA server honouring Last-Event-ID should resume by sending which events?",
+    "options": [
+      "All events 1..5 again always",
+      "Events after id 3 (ids 4 and 5), avoiding duplicates already seen",
+      "Only id 3 again",
+      "Nothing until a new event occurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Last-Event-ID resumes after the last seen id, sending only newer events.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "practical",
+    "question": "```\nconst sub = subscribe(topic)\napp.get('/feed', (c) => streamSSE(c, async (s) => { s.onAbort(() => sub.unsubscribe()); for await (const m of sub) await s.writeSSE({ data: m }) }))\n```\nWhen the client disconnects, what does onAbort do here?",
+    "options": [
+      "Sends a goodbye SSE event",
+      "Restarts the stream",
+      "Unsubscribes the topic subscription so the producer loop's source is released",
+      "Deletes the topic for all clients"
+    ],
+    "correctIndex": 2,
+    "explanation": "onAbort unsubscribes the producer's source when the client goes away.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "practical",
+    "question": "```\nimport { serve } from '@hono/node-server'\nserve({ fetch: app.fetch, port: Number(process.env.PORT) })\n// PORT=4567 in the environment\n```\nThe Node server listens on which port?",
+    "options": [
+      "3000 always",
+      "4567",
+      "80 requires root",
+      "A random ephemeral port"
+    ],
+    "correctIndex": 1,
+    "explanation": "process.env.PORT is 4567 here, and serve() listens on the given port.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "practical",
+    "question": "```\nexport default { fetch: app.fetch }\n```\nOn Cloudflare Workers, who calls fetch on incoming requests?",
+    "options": [
+      "app.listen inside the module",
+      "The router polls a socket",
+      "The Workers runtime invokes the exported fetch handler per request",
+      "A Node http server created by Hono"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workers invokes the exported {fetch} handler for each incoming request.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "practical",
+    "question": "```\nDeno.serve({ hostname: '0.0.0.0', port: 9000, handler: app.fetch })\n```\nA request to port 9000 on that host is delivered to what?",
+    "options": [
+      "A Node request listener",
+      "Deno's middleware chain only",
+      "serveStatic automatically",
+      "app.fetch as a standard Request, answered with its Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno.serve delivers matching requests to handler app.fetch as standard Requests.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "practical",
+    "question": "```\nBun.serve({ fetch: app.fetch, port: 8080 })\n```\nAn HTTP request to port 8080 reaches the Hono app because Bun calls what?",
+    "options": [
+      "app.fetch with the incoming standard Request",
+      "getRequestListener(app)",
+      "A Deno adapter shim",
+      "app.listen(8080)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.serve calls the provided fetch (app.fetch) for incoming HTTP requests.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "practical",
+    "question": "```\nimport { handle } from 'hono/vercel'\nexport default handle(app)\n```\nOn Vercel, an incoming request is delivered to the app via what?",
+    "options": [
+      "A Node http server started by handle()",
+      "The exported default handler, which adapts the platform request to app.fetch",
+      "app.listen(3000) called by the adapter",
+      "A Workers-style fetch export only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vercel's handle() default-exports a handler that bridges platform requests to app.fetch.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "practical",
+    "question": "```\n// Workers handler reads a secret binding\napp.get('/', (c) => c.text(c.env.API_KEY))\n```\nWhere does API_KEY come from at runtime on Workers?",
+    "options": [
+      "process.env.API_KEY",
+      "A cookie sent by the client",
+      "The Worker's bindings/secrets configuration surfaced as c.env",
+      "routes.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workers secrets/bindings are surfaced to handlers through c.env.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "practical",
+    "question": "```\nimport { serveStatic } from '@hono/node-server/serve-static'\napp.use('/static/*', serveStatic({ root: './public' }))\n```\nGET /static/logo.png is served from which file?",
+    "options": [
+      "./static/logo.png",
+      "The Hono router's built-in disk table",
+      "A Cloudflare assets binding",
+      "./public/logo.png via the Node adapter's static helper"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node serveStatic serves ./public/logo.png under the /static/* mount.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "practical",
+    "question": "```\n// Lambda adapter wraps app.fetch for an API Gateway proxy event\nconst res = await handler(event, context)\n```\nWhat does the adapter return to API Gateway?",
+    "options": [
+      "A response object built from the Hono Response (status, headers, body)",
+      "A listening server handle",
+      "The raw Hono app",
+      "A redirect Response always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lambda adapters translate between API Gateway events and fetch Request/Response.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "practical",
+    "question": "```\napp.get('/hello', (c) => c.text('hi'))\nimport { serve } from '@hono/node-server'\nserve({ fetch: app.fetch, port: 3000 })\n```\nGET http://localhost:3000/hello returns what?",
+    "options": [
+      "404, serve() ignores GET routes",
+      "hi",
+      "hi only via app.request",
+      "An empty 200 from the adapter"
+    ],
+    "correctIndex": 1,
+    "explanation": "@hono/node-server serve() exposes app.fetch over HTTP on the chosen port.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "practical",
+    "question": "```\nconst app2 = new Hono()\napp2.get('/ping', (c) => c.text('pong'))\nexport default app2\n```\nOn Workers, GET /ping runs which code?",
+    "options": [
+      "Nothing until listen() is called",
+      "Only middleware, handlers need serve()",
+      "The /ping handler through the default-exported app's fetch",
+      "A Deno-style serve call"
+    ],
+    "correctIndex": 2,
+    "explanation": "A default-exported Workers app serves its routes via its fetch handler.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "practical",
+    "question": "```\napp.use(csrf())\napp.post('/transfer', (c) => c.text('done'))\n```\nA POST /transfer with Origin https://evil.example (Host is api.example) gets what?",
+    "options": [
+      "200 done",
+      "403 from the CSRF middleware",
+      "401 unauthorized",
+      "A CORS preflight response"
+    ],
+    "correctIndex": 1,
+    "explanation": "csrf() rejects cross-origin unsafe requests whose Origin mismatches the Host (403).",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "cors"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "practical",
+    "question": "```\napp.use(prettyJSON({ space: 4 }))\napp.get('/', (c) => c.json({ a: 1 }))\n```\nGET / body is indented with how many spaces?",
+    "options": [
+      "2 spaces always",
+      "Tabs",
+      "4 spaces per level",
+      "No indentation, prettyJSON only validates"
+    ],
+    "correctIndex": 2,
+    "explanation": "prettyJSON({space:4}) indents JSON bodies with four spaces per level.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "practical",
+    "question": "```\napp.use(logger())\napp.use(cors())\napp.get('/', (c) => c.text('ok'))\n```\nGET / response includes CORS headers and the logger does what?",
+    "options": [
+      "Logger replaces CORS headers",
+      "CORS is skipped after logger",
+      "500 from middleware ordering",
+      "Logs the request line to the console; CORS headers still apply"
+    ],
+    "correctIndex": 3,
+    "explanation": "Logger logs the request while downstream cors() still adds its headers.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "middleware",
+      "cors"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "practical",
+    "question": "```\napp.post('/relay', async (c) => proxy('https://upstream.example/echo', { method: 'POST', body: await c.req.text() }))\n```\nPOST /relay returns what?",
+    "options": [
+      "The upstream response for that POSTed body",
+      "A local 'done' text",
+      "A redirect to the upstream URL",
+      "404, proxy helpers cannot forward bodies"
+    ],
+    "correctIndex": 0,
+    "explanation": "proxy() forwards method/body to the upstream and returns its response.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "practical",
+    "question": "```\napp.use(languageDetector())\napp.get('/', (c) => c.text(c.get('language') ?? 'en'))\n```\nA request with Accept-Language: fr-FR gets what body?",
+    "options": [
+      "en always",
+      "fr (or fr-FR normalised by the detector), not the default en",
+      "A 406 response",
+      "fr-FR,en;q=0.9 verbatim as body"
+    ],
+    "correctIndex": 1,
+    "explanation": "Language detection reads Accept-Language, yielding fr for this request.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "practical",
+    "question": "```\nconst app = new OpenAPIHono()\n// routes registered with zod-openapi schemas\napp.doc('/spec', { openapi: '3.0.0', info: { title: 'API', version: '1' } })\n```\nGET /spec returns what?",
+    "options": [
+      "The routes.json file from disk",
+      "A Swagger UI with no spec",
+      "An OpenAPI JSON document describing the registered routes",
+      "404 until schemas are compiled"
+    ],
+    "correctIndex": 2,
+    "explanation": "OpenAPI helpers generate a spec document at the configured /spec route.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "practical",
+    "question": "```\napp.use(cors())\napp.use(etag())\napp.get('/d', (c) => c.text('payload'))\n```\nGET /d response carries what combination?",
+    "options": [
+      "ETag only, cors replaces it",
+      "Neither, both are dev-only",
+      "A Server-Timing header instead",
+      "CORS headers plus an ETag header"
+    ],
+    "correctIndex": 3,
+    "explanation": "cors() and etag() compose: both policy and validator headers are present.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "cors",
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "practical",
+    "question": "```\napp.post('/jobs', async (c) => { const job = await queue.publish(await c.req.json()); return c.json({ id: job.id }, 202) })\n```\nPOST /jobs with valid JSON returns what?",
+    "options": [
+      "202 with the queued job id from the plain async library call",
+      "500, queues need Hono core support",
+      "200 with the whole queue object",
+      "A redirect to the worker"
+    ],
+    "correctIndex": 0,
+    "explanation": "Handlers call plain async library functions (queue.publish) and answer 202.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "practical",
+    "question": "```\nimport { Hono } from 'hono/tiny'\nconst app = new Hono()\napp.get('/', (c) => c.text('tiny'))\n```\nGET / on the tiny preset app returns what?",
+    "options": [
+      "500, tiny has no handlers",
+      "tiny (routes work the same; the preset trims footprint)",
+      "A frontend bundle",
+      "undefined until middleware is added"
+    ],
+    "correctIndex": 1,
+    "explanation": "The tiny preset still serves routes normally with a smaller footprint.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "middleware"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "practical",
+    "question": "```\napp.use(timing())\napp.get('/', (c) => c.text('timed'))\n```\nGET / response includes what debugging header?",
+    "options": [
+      "X-Timing-Id cookie",
+      "Content-Timing JSON body",
+      "A Server-Timing header with timing entries",
+      "Nothing, timing is server-log only"
+    ],
+    "correctIndex": 2,
+    "explanation": "timing() adds a Server-Timing header describing request timings.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "testing"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "practical",
+    "question": "```\nconst leaf = new Hono().get('/leaf/node', (c) => c.text('leaf-node'))\nconst app = new Hono().route('/base', leaf)\n```\nGET /base/leaf/node returns what body?",
+    "options": [
+      "404, nested sub paths need their own mount",
+      "leaf-node",
+      "leaf only",
+      "base/leaf/node"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mounting prepends the root prefix to the sub-app's full internal path.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "practical",
+    "question": "```\nconst cart = new Hono().post('/add', (c) => c.text('added'))\nconst app = new Hono().route('/shop', cart)\n```\nPOST /shop/add returns what body?",
+    "options": [
+      "404, cart routes stay at /add",
+      "added only for GET /shop/add",
+      "added",
+      "shop/add"
+    ],
+    "correctIndex": 2,
+    "explanation": "route('/shop', cart) serves cart's /add at /shop/add.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "practical",
+    "question": "```\nconst sub = new Hono().basePath('/admin').get('/panel', (c) => c.text('panel-ok'))\nconst app = new Hono().route('/console', sub)\n```\nGET /console/admin/panel returns what body?",
+    "options": [
+      "404, basePath must be removed before mounting",
+      "panel-ok only at /panel",
+      "500 duplicate prefix error",
+      "panel-ok"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mount prefix, basePath and route path compose in order: /console/admin/panel.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "practical",
+    "question": "```\nconst only = new Hono().get('/x', (c) => c.text('x-here'))\nconst app = new Hono().route('/only', only)\n```\nGET /only/x returns what body?",
+    "options": [
+      "x-here",
+      "x",
+      "404, chained route() needs two mounts",
+      "only/x"
+    ],
+    "correctIndex": 0,
+    "explanation": "The mounted sub route /x is served under the /only prefix.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "practical",
+    "question": "```\nconst sub = new Hono()\nsub.use(async (c, next) => { c.header('X-Sub', 'yes'); await next() })\nsub.get('/a', (c) => c.text('a'))\nconst app = new Hono().route('/m', sub)\napp.get('/outside', (c) => c.text('out'))\n```\nGET /outside includes X-Sub?",
+    "options": [
+      "Yes, sub middleware becomes global",
+      "No, the sub-app middleware only applies to its mounted routes",
+      "Only on error responses",
+      "Yes if registered before route()"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sub-app middleware scopes to its mounted routes, not root-defined routes.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "middleware"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.set('trace', 't-9'); await next() })\nconst sub = new Hono().get('/who', (c) => c.text(c.get('trace')))\napp.route('/s', sub)\n```\nGET /s/who returns what body?",
+    "options": [
+      "undefined",
+      "404, sub-apps get a fresh Context without root vars",
+      "t-9 (root Context variables reach mounted handlers)",
+      "s/who"
+    ],
+    "correctIndex": 2,
+    "explanation": "Root and sub handlers share one Context, so c.set/c.get crosses the mount.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "practical",
+    "question": "```\nconst sub = new Hono().get('/ping', (c) => c.text('pong'))\nconst res = await sub.request('/ping')\n```\nBefore any mounting, res body is what?",
+    "options": [
+      "404, unmounted sub-apps cannot be called",
+      "A Response with no body",
+      "Mounting is required first",
+      "pong"
+    ],
+    "correctIndex": 3,
+    "explanation": "A sub-app is a standalone Hono app and answers app.request('/ping') directly.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "testing"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "practical",
+    "question": "```\nconst v1 = new Hono().get('/items', (c) => c.text('v1-items'))\nconst v2 = new Hono().get('/items', (c) => c.text('v2-items'))\nconst app = new Hono().route('/v1', v1).route('/v2', v2)\n```\nGET /v2/items returns what body?",
+    "options": [
+      "v2-items",
+      "v1-items, mounts overwrite",
+      "404, /items is already taken",
+      "items"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each mounted instance serves its own handlers under its own prefix.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "practical",
+    "question": "```\nconst api = new Hono().get('/known', (c) => c.text('known'))\nconst app = new Hono().route('/api', api)\napp.notFound((c) => c.json({ error: 'gone' }, 404))\n```\nGET /api/unknown returns what body?",
+    "options": [
+      "known",
+      "{\"error\":\"gone\"} with status 404",
+      "404 Not Found plain text",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unmatched sub-app paths fall through to the root notFound handler.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "practical",
+    "question": "```\nconst docs = new Hono().get('/', (c) => c.text('docs-home'))\nconst app = new Hono().route('/docs', docs)\n```\nGET /docs returns what body?",
+    "options": [
+      "404, '/' in a sub-app needs a trailing segment",
+      "docs",
+      "docs-home",
+      "Redirect to /docs/"
+    ],
+    "correctIndex": 2,
+    "explanation": "A sub-app '/' route serves the mount prefix path itself.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "practical",
+    "question": "```\napp.use(etag())\napp.get('/data2', (c) => c.text('version-two'))\n```\nA repeat GET with If-None-Match carrying the current ETag returns what?",
+    "options": [
+      "200 with version-two always",
+      "304 with an empty body",
+      "200 with an empty body",
+      "206 partial content"
+    ],
+    "correctIndex": 1,
+    "explanation": "A matching If-None-Match yields 304 with no body from etag().",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "practical",
+    "question": "```\nlet n = 0\napp.use(etag())\napp.get('/count', (c) => c.text('v' + (++n)))\n```\nA second GET with the first response's ETag in If-None-Match returns what?",
+    "options": [
+      "304, etag caches by URL only",
+      "200 with body v1 cached",
+      "200 with body v2 and a new ETag",
+      "v2 with the old ETag"
+    ],
+    "correctIndex": 2,
+    "explanation": "A changed body produces a new ETag, so the conditional request gets 200 v2.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "practical",
+    "question": "```\napp.use(compress())\napp.get('/txt', (c) => c.text('compressible text body'))\n```\nA GET with Accept-Encoding: gzip gets what Content-Encoding?",
+    "options": [
+      "identity always",
+      "br forced",
+      "No Content-Encoding, compress is inert",
+      "gzip (the body is compressed on the wire)"
+    ],
+    "correctIndex": 3,
+    "explanation": "compress() negotiates gzip from Accept-Encoding and sets Content-Encoding: gzip.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "practical",
+    "question": "```\nlet hits = 0\napp.use('/feed2/*', cache({ cacheControl: 'max-age=30' }))\napp.get('/feed2/news', (c) => { hits++; return c.text('news-' + hits) })\napp.get('/other', (c) => c.text('other'))\n```\nTwo identical GETs to /other run their handler how many times?",
+    "options": [
+      "Twice (the cache scope only covers /feed2/*)",
+      "Once, cache() applies everywhere",
+      "Zero after the first",
+      "Alternating hits"
+    ],
+    "correctIndex": 0,
+    "explanation": "The cache is scoped to /feed2/*, so /other handlers run on every request.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "middleware",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "practical",
+    "question": "```\nlet hits = 0\napp.use(cache({ cacheControl: 'max-age=0' }))\napp.get('/live', (c) => { hits++; return c.text('hit-' + hits) })\n```\nTwo immediate identical GETs return bodies hit-1 then what?",
+    "options": [
+      "hit-1 again from cache",
+      "hit-2 (max-age=0 stores nothing reusable)",
+      "live twice",
+      "304 Not Modified"
+    ],
+    "correctIndex": 1,
+    "explanation": "max-age=0 permits no reuse, so the handler runs again immediately.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "practical",
+    "question": "```\napp.use(etag({ weak: true }))\napp.get('/w', (c) => c.text('weak-body'))\n```\nThe ETag header value starts with what?",
+    "options": [
+      "\"strong-",
+      "Wbody-",
+      "W/\" (weak validator prefix)",
+      "No ETag, weak option disables etag"
+    ],
+    "correctIndex": 2,
+    "explanation": "etag({weak:true}) prefixes validator values with W/.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "practical",
+    "question": "```\napp.use(cache({ cacheControl: 'public, max-age=60' }))\napp.get('/pub', (c) => c.text('public-data'))\n```\nThe cached response's Cache-Control header is what?",
+    "options": [
+      "private, no-store forced",
+      "max-age=60 only by conversion",
+      "No Cache-Control on cached responses",
+      "public, max-age=60"
+    ],
+    "correctIndex": 3,
+    "explanation": "The cacheControl option is written as the response Cache-Control header.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "practical",
+    "question": "```\napp.use(compress())\napp.get('/big', (c) => c.text('x'.repeat(5000)))\n```\nA GET with Accept-Encoding: identity returns what encoding?",
+    "options": [
+      "identity (uncompressed body)",
+      "gzip forced",
+      "br",
+      "406 Not Acceptable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without gzip/br acceptance, compress() leaves the body identity-encoded.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "practical",
+    "question": "```\napp.use(etag())\napp.use(compress())\napp.get('/both', (c) => c.text('repeatable'))\n```\nA repeat GET with a matching If-None-Match returns what status?",
+    "options": [
+      "200 with the full compressed body",
+      "304",
+      "500 from middleware conflict",
+      "206"
+    ],
+    "correctIndex": 1,
+    "explanation": "When both run, a matching conditional request still short-circuits to 304.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "middleware"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "practical",
+    "question": "```\napp.get('/priv', (c) => { c.header('Cache-Control', 'no-store'); return c.text('secret') })\n```\nWhat does no-store on this response instruct caches to do?",
+    "options": [
+      "Store it for 60 seconds",
+      "Revalidate with ETag next time",
+      "Not store it at all",
+      "Compress before storing"
+    ],
+    "correctIndex": 2,
+    "explanation": "no-store instructs caches not to store the response at all.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "practical",
+    "question": "```\nimport { raw } from 'hono/html'\nconst page = c.html(<div>{raw('<b>bold</b>')}</div>)\n```\nThe rendered output contains what?",
+    "options": [
+      "<div>&lt;b&gt;bold&lt;/b&gt;</div>",
+      "<div><b>bold</b></div> (raw markup is not escaped)",
+      "<div>bold</div> with tags stripped",
+      "An error: raw() is client-only"
+    ],
+    "correctIndex": 1,
+    "explanation": "raw() inserts trusted markup without escaping it.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "practical",
+    "question": "```\nconst Item = ({ label }) => <li>{label}</li>\nconst out = c.html(<ul><Item label=\"Pen\" /></ul>)\n```\nThe output contains what markup?",
+    "options": [
+      "<ul><Item label=\"Pen\"></Item></ul>",
+      "<ul>Pen</ul> without li",
+      "<ul><li>Pen</li></ul>",
+      "An error: components need class syntax"
+    ],
+    "correctIndex": 2,
+    "explanation": "A capitalised component renders its returned <li> with the label prop.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<button disabled={true}>Save</button>)\n```\nThe rendered button markup includes what?",
+    "options": [
+      "disabled=\"false\"",
+      "disabled={true} literally",
+      "No button, booleans throw",
+      "disabled attribute present"
+    ],
+    "correctIndex": 3,
+    "explanation": "disabled={true} renders the boolean attribute present.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<button disabled={false}>Save</button>)\n```\nThe rendered button markup includes what?",
+    "options": [
+      "No disabled attribute",
+      "disabled present",
+      "disabled=\"false\"",
+      "An error"
+    ],
+    "correctIndex": 0,
+    "explanation": "disabled={false} omits the boolean attribute entirely.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<p>{42}</p>)\n```\nThe output body is what?",
+    "options": [
+      "<p></p>, numbers are dropped",
+      "<p>42</p>",
+      "<p>{42}</p> literal",
+      "500, children must be strings"
+    ],
+    "correctIndex": 1,
+    "explanation": "Numeric children are stringified into the markup output.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "practical",
+    "question": "```\nconst Row = ({ children }) => <tr><td>{children}</td></tr>\nconst out = c.html(<table>{[<Row>a</Row>, <Row>b</Row>]}</table>)\n```\nThe output contains what cells?",
+    "options": [
+      "a,b as one text node",
+      "Only the first row, arrays take element 0",
+      "<td>a</td> and <td>b</td> inside table rows",
+      "An error: arrays need map()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Array children render each element in order inside the table.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<a title={quote}>x</a>)\n// quote = 'say \"hi\"'\n```\nThe title attribute is emitted how?",
+    "options": [
+      "Verbatim, breaking the attribute",
+      "Dropped entirely",
+      "Percent-encoded as %22 always",
+      "Escaped so the embedded double quotes cannot break out of the attribute"
+    ],
+    "correctIndex": 3,
+    "explanation": "Attribute values are escaped so embedded quotes cannot break out.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "practical",
+    "question": "```\nconst Badge = (props) => <span {...props}>hi</span>\nconst out = c.html(<Badge id=\"b1\" />)\n```\nThe span carries which attribute?",
+    "options": [
+      "id=\"b1\" from the spread props",
+      "No attributes, spread is ignored on components",
+      "children=\"b1\"",
+      "class=\"b1\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Spreading props onto an intrinsic element copies them as attributes.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<><p>one</p><p>two</p></>)\n```\nThe output is what?",
+    "options": [
+      "<><p>one</p><p>two</p></>",
+      "<p>one</p><p>two</p> with no wrapper element",
+      "<div><p>one</p><p>two</p></div>",
+      "one,two text only"
+    ],
+    "correctIndex": 1,
+    "explanation": "A fragment renders its children with no wrapper element.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "practical",
+    "question": "```\nimport { html } from 'hono/html'\nconst out = c.html(html`<p>${'<script>x</script>'}</p>`)\n```\nThe output paragraph contains what?",
+    "options": [
+      "<script>x</script> as a real element",
+      "An empty paragraph, scripts are stripped",
+      "&lt;script&gt;x&lt;/script&gt; escaped text",
+      "x only"
+    ],
+    "correctIndex": 2,
+    "explanation": "html`` escapes interpolated values, neutralising the script markup as text.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "practical",
+    "question": "```\napp.get('/hdr2', (c) => c.text(c.req.header('x-mode') ?? 'unset'))\nconst req = new Request('http://test/hdr2', { headers: { 'x-mode': 'ci' } })\nconst res = await app.request(req)\n```\nawait res.text() is what?",
+    "options": [
+      "unset",
+      "ci",
+      "http://test/hdr2",
+      "500, Request objects need a URL string"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.request accepts a Request object, whose headers reach the handler.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "practical",
+    "question": "```\napp.get('/kv', async (c) => c.text(await c.env.KV.get('color') ?? 'none'))\nconst fakeKV = { get: async () => 'blue' }\nconst res = await app.request('/kv', {}, { KV: fakeKV })\n```\nThe response body is what?",
+    "options": [
+      "none, env args cannot carry objects",
+      "500, KV must be a real namespace",
+      "blue",
+      "color"
+    ],
+    "correctIndex": 2,
+    "explanation": "The third argument supplies c.env; the fake KV.get returns blue.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "practical",
+    "question": "```\napp.post('/f', zValidator('form', z.object({ a: z.string() })), (c) => c.text(c.req.valid('form').a))\nconst body = new URLSearchParams({ a: 'from-params' })\nconst res = await app.request('/f', { method: 'POST', body })\n```\nThe response body is what?",
+    "options": [
+      "400, URLSearchParams cannot be a body",
+      "{}",
+      "The raw query string",
+      "from-params"
+    ],
+    "correctIndex": 3,
+    "explanation": "URLSearchParams bodies are sent as form data that form validators parse.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "validators"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "practical",
+    "question": "```\nconst route = new Hono().get('/things', (c) => c.json({ q: c.req.query('q') }))\nconst client = testClient(route)\nconst res = await client.things.$get({ query: { q: 'zzz' } })\n```\nThe handler observes q as what?",
+    "options": [
+      "zzz",
+      "undefined, testClient drops query args",
+      "\"[object Object]\"",
+      "A real HTTP query over a port"
+    ],
+    "correctIndex": 0,
+    "explanation": "testClient maps the typed $get query argument onto the request query.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "practical",
+    "question": "```\napp.post('/make2', (c) => c.json({ id: 5 }, 201))\nconst res = await app.request('/make2', { method: 'POST' })\nres.status === 201 && (await res.json()).id === 5\n```\nThe assertion expression evaluates to what?",
+    "options": [
+      "false, status is 200 by default for c.json with 201",
+      "true",
+      "Throws: status cannot be read",
+      "false, json() needs Content-Type set by the test"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.json(data, 201) sets status 201, and the body parses to id 5.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "practical",
+    "question": "```\napp.post('/needs-json', zValidator('json', z.object({ n: z.number() })), (c) => c.text('ok'))\nconst res = await app.request('/needs-json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{bad json' })\n```\nres.status is what?",
+    "options": [
+      "200 ok",
+      "500 unhandled",
+      "400 (validator failure on malformed JSON)",
+      "201"
+    ],
+    "correctIndex": 2,
+    "explanation": "Malformed JSON fails the json validator with its default 400 response.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "practical",
+    "question": "```\nconst ctrl = new AbortController()\nconst res = await app.request('/fast', { signal: ctrl.signal })\nconst body = await res.text()\n```\nWith a non-aborted signal, the fast handler's body is what?",
+    "options": [
+      "Empty: any signal cancels the request",
+      "AbortError thrown synchronously",
+      "404",
+      "The normal handler body (signal only matters if aborted)"
+    ],
+    "correctIndex": 3,
+    "explanation": "A non-aborted signal does not affect a normally completing handler.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "streaming"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "practical",
+    "question": "```\napp.get('/me2', (c) => c.json({ name: 'kim', age: 30 }))\nconst res = await app.request('/me2')\nconst data = await res.json()\nconst ok = data.name === 'kim' && data.age === 30\n```\nok evaluates to what?",
+    "options": [
+      "true",
+      "false: age arrives as a string",
+      "Throws: json() was already consumed",
+      "undefined: app.request returns no body"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reading res.json() once yields the parsed object for assertions.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "practical",
+    "question": "```\napp.get('/env2', (c) => c.text(c.env.MODE))\nconst res = await app.request('/env2', {}, { MODE: 'staging' })\n```\nThe response body is what?",
+    "options": [
+      "test",
+      "staging",
+      "undefined",
+      "{}"
+    ],
+    "correctIndex": 1,
+    "explanation": "The third app.request argument becomes c.env.MODE for the handler.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "practical",
+    "question": "```\napp.get('/streamed', (c) => streamText(c, async (s) => { await s.write('chunk') }))\nconst res = await app.request('/streamed')\nconst body = await res.text()\n```\nbody is what?",
+    "options": [
+      "Empty: streams need a real server",
+      "A ReadableStream object",
+      "chunk (app.request collects the streamed body)",
+      "500 from streamText in tests"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.request collects streamed bodies, so res.text() returns the chunk text.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "streaming"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => err instanceof HTTPException ? err.getResponse() : c.text('boom', 500))\napp.get('/', () => { throw new HTTPException(401, { message: 'login first' }) })\n```\nGET / returns what status and body?",
+    "options": [
+      "500 boom",
+      "401 with body login first",
+      "401 with an empty body",
+      "200 with login first"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTTPException.getResponse() preserves the 401 status and message in onError.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "practical",
+    "question": "```\napp.notFound((c) => c.html('<h1>Missing page</h1>', 404))\n```\nGET /nope returns what Content-Type and status?",
+    "options": [
+      "application/json with status 404",
+      "text/plain 404",
+      "text/html with status 404",
+      "text/html with status 200"
+    ],
+    "correctIndex": 2,
+    "explanation": "notFound may return HTML; here explicitly with status 404.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "jsx-and-html",
+      "context"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "practical",
+    "question": "```\napp.get('/conflict', () => { throw new HTTPException(409, { message: 'already exists' }) })\n```\nWith no custom onError, GET /conflict returns what?",
+    "options": [
+      "500 Internal Server Error",
+      "409 with an empty body",
+      "404 not found",
+      "409 with body already exists"
+    ],
+    "correctIndex": 3,
+    "explanation": "Default handling turns HTTPException(409) into a 409 with its message body.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => c.json({ error: 'hidden detail' }, 500))\napp.get('/', () => { throw new Error('db password leaked') })\n```\nThe client body contains what about the thrown message?",
+    "options": [
+      "Nothing of it: the client sees only hidden detail",
+      "db password leaked in error",
+      "The stack trace",
+      "error: db password leaked"
+    ],
+    "correctIndex": 0,
+    "explanation": "A custom onError decides the client body, here hiding the thrown detail.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { throw new Error('middleware down') })\napp.onError((err, c) => c.text('caught: ' + err.message, 503))\napp.get('/', (c) => c.text('never'))\n```\nGET / returns what?",
+    "options": [
+      "never",
+      "503 with body caught: middleware down",
+      "500 default text",
+      "404"
+    ],
+    "correctIndex": 1,
+    "explanation": "Middleware throws are routed to onError like handler throws.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "practical",
+    "question": "```\napp.get('/only-get2', (c) => c.text('got'))\n```\nPUT /only-get2 (no PUT route, no notFound) returns what status?",
+    "options": [
+      "405 Method Not Allowed",
+      "501",
+      "404",
+      "200 got"
+    ],
+    "correctIndex": 2,
+    "explanation": "With no matching method route, the request is unmatched and gets 404.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => err instanceof HTTPException ? err.getResponse() : c.text('generic', 500))\napp.get('/a', () => { throw new HTTPException(418, { message: 'teapot' }) })\napp.get('/b', () => { throw new Error('x') })\n```\nGET /a and GET /b return what respectively?",
+    "options": [
+      "500 generic for both",
+      "418 for both",
+      "teapot as a 200 body for /a",
+      "418 teapot, then 500 generic"
+    ],
+    "correctIndex": 3,
+    "explanation": "HTTPExceptions surface their status/message while generic errors become 500.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "practical",
+    "question": "```\napp.get('/custom', (c) => { throw new HTTPException(400, { res: c.json({ field: 'email' }, 400) }) })\n```\nGET /custom (default handling) returns what body?",
+    "options": [
+      "{\"field\":\"email\"} with status 400",
+      "400 with an empty body",
+      "{\"field\":\"email\"} only via onError",
+      "500"
+    ],
+    "correctIndex": 0,
+    "explanation": "An HTTPException res option supplies the exact custom Response body.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => { console.error(err); return c.json({ error: 'oops' }, 500) })\napp.get('/', () => { throw new Error('secret cause') })\n```\nThe client JSON body is what?",
+    "options": [
+      "{\"error\":\"secret cause\"}",
+      "{\"error\":\"oops\"} (the cause is only logged)",
+      "{\"error\":\"oops\",\"cause\":\"secret cause\"}",
+      "An empty 500 body"
+    ],
+    "correctIndex": 1,
+    "explanation": "onError formats the client response while logging the real error server-side.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "testing"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "practical",
+    "question": "```\napp.get('/gone', () => { throw new HTTPException(404, { message: 'user missing' }) })\napp.notFound((c) => c.text('custom missing', 404))\n```\nGET /gone returns what body?",
+    "options": [
+      "custom missing",
+      "404 Not Found default",
+      "user missing (thrown errors use onError/default, not notFound)",
+      "500"
+    ],
+    "correctIndex": 2,
+    "explanation": "A thrown HTTPException bypasses notFound, which only handles unmatched routes.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
   }
 ];

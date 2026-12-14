@@ -8766,6 +8766,7261 @@ export const questions = [
       "validators",
       "request-and-response"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "Что позволяет выбрать передача пользовательского роутера в `new Hono({ router })`?",
+    "options": [
+      "Какая реализация роутера сопоставляет шаблоны для этого приложения, вместо того чтобы всегда использовать выбор роутера по умолчанию",
+      "Статическая папка для приложения",
+      "Кодировка тела JSON",
+      "Имя cookie сессии"
+    ],
+    "correctIndex": 0,
+    "explanation": "new Hono({router}) выбирает механизм сопоставления для приложения, вместо того чтобы полагаться на выбор роутера по умолчанию.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "В чём различие между идеями RegExpRouter и TrieRouter в семействе роутеров Hono?",
+    "options": [
+      "TrieRouter компилирует каждый маршрут в одно регулярное выражение, а RegExpRouter хранит маршруты в trie",
+      "RegExpRouter компилирует маршруты в регулярные выражения для быстрого сопоставления, а TrieRouter обходит дерево сегментов",
+      "RegExpRouter обрабатывает только строки запроса",
+      "TrieRouter требует поиска в базе данных для каждого запроса"
+    ],
+    "correctIndex": 1,
+    "explanation": "RegExpRouter предварительно компилирует шаблоны в регулярные выражения для скорости; TrieRouter обходит сегменты, что помогает с шаблонами, которые регулярные выражения обрабатывают плохо.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "Как SmartRouter выбирает, как обслуживать запросы?",
+    "options": [
+      "Он случайно выбирает роутер для каждого запроса",
+      "Он объединяет маршруты в один статический файл",
+      "Он сначала пробует RegExpRouter и возвращается к другому роутеру, когда RegExpRouter не поддерживает шаблон",
+      "Он делегирует сопоставление браузеру"
+    ],
+    "correctIndex": 2,
+    "explanation": "SmartRouter пробует RegExpRouter и другие бэкенды по порядку и возвращается к следующему, когда первый не может обработать шаблон.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Чувствительны ли пути маршрутов Hono к регистру для литеральных сегментов?",
+    "options": [
+      "Нет, все литеральные сегменты перед сопоставлением приводятся к нижнему регистру",
+      "Сопоставляются только сегменты в верхнем регистре",
+      "Регистр имеет значение только для значений запроса",
+      "Да, литеральные сегменты, такие как /Users и /users, — это разные пути"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пути сопоставляются буквально, поэтому литеральные сегменты с разным регистром — это разные маршруты.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "Участвует ли строка запроса в сопоставлении маршрута?",
+    "options": [
+      "Нет, маршруты сопоставляются с pathname, а строка запроса читается отдельно через c.req.query()",
+      "Да, для /items?x=1 в шаблоне нужен суффикс ?x=1",
+      "Строка запроса становится параметром '*'",
+      "Значения запроса должны точно совпадать с литеральными сегментами"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сопоставление использует только pathname; значения запроса доступны отдельно через c.req.query().",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "Какая форма шаблона ограничивает параметр регулярным выражением?",
+    "options": [
+      "Квадратные скобки, добавленные к литеральному пути",
+      "Шаблон в фигурных скобках, такой как /posts/:slug{[a-z-]+}, на роутере, поддерживающем параметры с регулярными выражениями",
+      "Флаг запроса с именем regex",
+      "Отдельная запись в routes.json для каждого шаблона"
+    ],
+    "correctIndex": 1,
+    "explanation": "Параметры, ограниченные регулярным выражением, используют синтаксис :name{pattern} на роутерах, поддерживающих параметры с регулярными выражениями.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "Когда запросу /static/logo.png могли бы подойти и /static/logo.png, и /static/*, какой шаблон более конкретный?",
+    "options": [
+      "Подстановочный, потому что * проверяется первым",
+      "Зарегистрированный вторым, независимо от шаблона",
+      "Литеральный шаблон /static/logo.png, потому что конкретный сегмент лучше подстановочного",
+      "Ни один, Hono сообщает о конфликте маршрутизации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Литеральный сегмент конкретнее подстановочного, поэтому он выигрывает независимо от порядка регистрации.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "Можно ли повторно использовать одну функцию обработчика для нескольких маршрутов, зарегистрировав её по нескольким путям?",
+    "options": [
+      "Нет, каждый обработчик можно зарегистрировать в приложении только один раз",
+      "Повторное использование разрешает только app.all",
+      "Для повторного использования нужно копировать исходный код функции",
+      "Да, один и тот же обработчик можно передать в несколько регистраций app.get/app.post"
+    ],
+    "correctIndex": 3,
+    "explanation": "Одну и ту же функцию обработчика можно зарегистрировать для многих пар метод+путь.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "Чего даёт регистрация универсального шаблона, такого как app.all('*', handler)?",
+    "options": [
+      "Обработчик, сопоставляющий любой путь, часто используемый как SPA или запасной вариант в конце",
+      "Обработчик только для корневого пути",
+      "Маршрут, сопоставляющий только числовые идентификаторы",
+      "Шаблон, отключающий все остальные маршруты"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.all('*', handler) сопоставляет каждый путь, обеспечивая отдачу SPA или запасной вариант на крайний случай.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Как обрабатывается закодированная косая черта (%2F) внутри сегмента пути?",
+    "options": [
+      "Она всегда разделяет путь на два сегмента",
+      "Из-за неё маршрут не может совпасть",
+      "Она добавляется к строке запроса",
+      "Она остаётся внутри одного сегмента при сопоставлении и декодируется в / в захваченном параметре"
+    ],
+    "correctIndex": 3,
+    "explanation": "%2F не разделяет сегменты при сопоставлении; захваченное значение после этого декодируется по процентам (percent-decoded).",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "Значение какого вида возвращает `c.json(data, status)`?",
+    "options": [
+      "Response по веб-стандартам с телом JSON, типом содержимого JSON и заданным статусом",
+      "Обычный объект JavaScript, который рантайм сериализует позже",
+      "Значение cookie",
+      "Promise, который middleware должен разрешить вручную"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.json собирает Response с JSON, типом содержимого application/json и запрошенным статусом.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "Что `c.text(body, status)` устанавливает в собираемом им ответе?",
+    "options": [
+      "Тип содержимого application/json",
+      "Текст тела с типом содержимого text/plain и выбранным статусом",
+      "Заголовок перенаправления Location",
+      "Вообще никакого типа содержимого"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.text собирает Response с text/plain и запрошенным статусом.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "Как middleware может добавить заголовок, который должен появиться, даже когда обработчик позже вернёт собственный ответ?",
+    "options": [
+      "Записав его в тело запроса",
+      "Вернув строку из middleware",
+      "Установить его через c.header() до next(), чтобы заданные заранее заголовки объединились с ответом обработчика",
+      "Заголовки могут устанавливать только обработчики"
+    ],
+    "correctIndex": 2,
+    "explanation": "Заголовки, заданные через c.header() до next(), объединяются с ответом нижестоящего обработчика.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "Для чего предназначен `c.res` в Context?",
+    "options": [
+      "Он хранит значения запроса из строки запроса",
+      "Это подключение к базе данных",
+      "Он перечисляет зарегистрированные маршруты",
+      "Он открывает текущий ответ, чтобы middleware могло проверить или заменить его после next()"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.res открывает проходящий ответ, чтобы middleware могло проверить статус/заголовки или заменить его.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Что делает присвоение `c.res = newResponse` до next() для нижестоящего обработчика, который возвращает собственный ответ?",
+    "options": [
+      "Возвращённый обработчиком ответ заменяет заранее заданный, если middleware после этого не переназначит c.res",
+      "Заранее заданный ответ всегда выигрывает, и обработчик пропускается",
+      "Он добавляет заранее заданное тело к телу обработчика",
+      "Он выбрасывает исключение, потому что c.res доступен только для чтения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ответ, возвращённый обработчиком, вытесняет ранее заданный c.res, если middleware не переназначит его после next().",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Как `c.status(code)` взаимодействует со следующим вызовом `c.json(...)` без указания статуса?",
+    "options": [
+      "c.json() всегда сбрасывает статус в 200",
+      "Ранее установленный статус используется для ответа, собираемого c.json()",
+      "c.status() работает только в middleware",
+      "Статус сохраняется как cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.status() записывает статус, который будет использовать следующий помощник ответа, вызванный без статуса.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "handlers"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "Что делает или выбрасывает `c.executionCtx` при обращении вне рантайма Cloudflare Workers?",
+    "options": [
+      "Он возвращает process.env",
+      "Он создаёт поддельный таймер",
+      "Он выбрасывает исключение, потому что в этом рантайме нет контекста выполнения",
+      "Он возвращает тело запроса"
+    ],
+    "correctIndex": 2,
+    "explanation": "executionCtx работает только в Workers; обращение к нему в другом месте выбрасывает исключение, потому что контекста выполнения нет.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Как обычно объявляются типизированные переменные в Context для c.set и c.get?",
+    "options": [
+      "Добавлением полей в topics.json",
+      "Аннотированием типа возвращаемого значения обработчика",
+      "Переменные всегда имеют тип `any`, и возможности типизации нет",
+      "Через generic Variables у приложения или фабрики, например new Hono<{ Variables: { userId: string } }>()"
+    ],
+    "correctIndex": 3,
+    "explanation": "Типизация Variables<E> заставляет ключи и типы значений c.set/c.get проверяться во время компиляции.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "typescript"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Что даёт `c.newResponse(body, init)` обработчику такого, чего сам по себе c.json() выразить не может?",
+    "options": [
+      "Полностью пользовательский Response, собранный из тела и объекта init со статусом и заголовками",
+      "Транзакцию базы данных",
+      "Автоматическое согласование содержимого",
+      "Апгрейд до websocket"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.newResponse позволяет вызывающему коду задавать произвольные тело/статус/заголовки вместо форм, фиксированных помощниками.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "Как middleware может добавить второе значение в заголовок ответа, а не заменить его?",
+    "options": [
+      "Вызвав c.header дважды с одинаковым значением, что всегда добавляет значение",
+      "Установив заголовок на c.req",
+      "Режим добавления доступен только обработчикам",
+      "Передав { append: true } в качестве аргумента опций в c.header(name, value, { append: true })"
+    ],
+    "correctIndex": 3,
+    "explanation": "Опция append у c.header добавляет значение, а не перезаписывает существующий заголовок.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "Что возвращает фабрика middleware, такая как logger()?",
+    "options": [
+      "Функцию middleware, настроенную этими опциями и готовую к регистрации через app.use()",
+      "Экземпляр HTTP-сервера",
+      "Обработчик маршрута, завершающий каждый запрос",
+      "Схему JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Фабрики, такие как logger(), возвращают настроенную функцию middleware, готовую для app.use().",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "В луковичной (onion) модели в каком порядке выполняется код после next() относительно обработчика?",
+    "options": [
+      "Всегда до обработчика",
+      "Код после next() выполняется после обработчика, от самого внутреннего middleware наружу",
+      "Только когда обработчик выбрасывает исключение",
+      "Только в порядке регистрации на пути внутрь"
+    ],
+    "correctIndex": 1,
+    "explanation": "Код после next() выполняется на пути обратно наружу, начиная с самого внутреннего, после завершения нижестоящего кода.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "Что должно делать middleware с ответом, который оно хочет использовать для короткого замыкания?",
+    "options": [
+      "Вызывать next() дважды",
+      "Выбрасывать обычную ошибку Error",
+      "Вернуть Response (например, c.text('blocked', 401)), не вызывая next()",
+      "Установить cookie и вернуть undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Возврат Response без next() замыкает цепочку: нижестоящие обработчики никогда не запускаются.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "Чем типичное использование createMiddleware из hono/factory отличается от обычной встроенной функции?",
+    "options": [
+      "Оно компилирует middleware в WebAssembly",
+      "Оно автоматически регистрирует middleware глобально",
+      "Оно полностью заменяет необходимость в next()",
+      "Оно создаёт повторно используемое middleware, чей Context и окружение типизируются заданным вами generic"
+    ],
+    "correctIndex": 3,
+    "explanation": "createMiddleware<E>() собирает повторно используемое middleware, чей Context и окружение (env) типизируются через E.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "typescript"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "Почему auth-middleware обычно должно выполняться раньше обработчиков, читающих аутентифицированного пользователя из c.get()?",
+    "options": [
+      "Потому что middleware, устанавливающее значение пользователя в Context, должно выполниться до того, как обработчик его прочитает",
+      "Обработчики вообще не могут читать переменные Context",
+      "Чтобы работать, auth-middleware должно быть последним",
+      "Порядок в Hono никогда не имеет значения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Middleware выполняется в порядке регистрации, поэтому задающее значение middleware должно выполниться раньше читающего обработчика.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "Что происходит, если middleware вызывает `await next()`, а затем возвращает совершенно новый Response вместо изменения c.res?",
+    "options": [
+      "Оба ответа отправляются объединёнными",
+      "Возвращённый ответ заменяет для клиента нижестоящий ответ",
+      "Нижестоящий ответ всегда выигрывает",
+      "Hono автоматически объединяет их тела"
+    ],
+    "correctIndex": 1,
+    "explanation": "Response, возвращённый после await next(), полностью заменяет нижестоящий ответ.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "Чем регистрация middleware, ограниченная путём, через app.use('/api/*', mw), отличается от app.use(mw)?",
+    "options": [
+      "Ограниченное middleware выполняется только после обработчиков",
+      "Неограниченное middleware выполняется только для POST",
+      "Ограниченная форма выполняется только для запросов под /api/, а неограниченная форма — для каждого запроса",
+      "Ограничение изменяет путь URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.use('/api/*', mw) ограничивает mw этим префиксом; app.use(mw) выполняется для всех запросов.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "Когда код, изменяющий ответ, помещают после `await next()`, а не перед ним?",
+    "options": [
+      "Только для журналирования имён пользователей",
+      "Когда обработчик ещё не зарегистрирован",
+      "Никогда, код после next() игнорируется",
+      "Когда ему нужно проверить или изменить финальный статус, заголовки или тело, созданные нижестоящим кодом"
+    ],
+    "correctIndex": 3,
+    "explanation": "После next() в c.res лежит финальный ответ, поэтому там можно подправить статус и заголовки.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "Каков эффект регистрации middleware через app.use(a, b, c) в одном вызове?",
+    "options": [
+      "Middleware выполняются в перечисленном порядке как одна составленная цепочка",
+      "Они выполняются параллельно и гоняются друг с другом",
+      "Регистрируется только первое из них",
+      "Они сортируются по алфавиту"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.use(a, b, c) компонует их в этом порядке в одну цепочку middleware.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Может ли middleware быть синхронной функцией, если оно ничего не ожидает (await)?",
+    "options": [
+      "Нет, middleware всегда должно быть async-функцией",
+      "Синхронное middleware не может устанавливать переменные Context",
+      "Синхронное middleware работает только в тестах",
+      "Да, обычное синхронное middleware, которое вызывает next() или возвращает Response, допустимо"
+    ],
+    "correctIndex": 3,
+    "explanation": "Middleware может быть синхронным; async нужен только когда оно что-то ожидает.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "Что обязан сделать завершающий обработчик такого, чего не требуется делать мидлвару?",
+    "options": [
+      "Вернуть Response, который завершает запрос; мидлвар вместо этого может вызвать next() и ничего не возвращать",
+      "Всегда вызывать next(), чтобы дойти до обработчиков",
+      "Вернуть обычный объект, который Hono превратит в JSON",
+      "Завершающие обработчики не могут быть async"
+    ],
+    "correctIndex": 0,
+    "explanation": "Завершающий обработчик формирует итоговый Response; мидлвар может передать управление через next() и завершиться без результата.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Какой метод регистрации назначает обработчик на путь для любого HTTP-метода?",
+    "options": [
+      "app.any(path, handler)",
+      "app.all(path, handler)",
+      "app.use(path, handler) — для завершающей обработки",
+      "app.on('*', path, handler)"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.all назначает обработчик на путь для любого HTTP-метода.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Зачем назначать один обработчик сразу на PUT и PATCH через app.on?",
+    "options": [
+      "У PUT и PATCH всегда должны быть отдельные обработчики",
+      "app.on объединяет тела двух запросов",
+      "Оба метода обычно заменяют или обновляют один и тот же ресурс, поэтому общую логику обновления можно реализовать в одном обработчике",
+      "Один метод затенял бы другой"
+    ],
+    "correctIndex": 2,
+    "explanation": "У PUT и PATCH часто совпадает смысл обновления, поэтому один обработчик в app.on избавляет от дублирования.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "Можно ли в одной регистрации маршрута задать несколько обработчиков, цепочкой вызывающих next()?",
+    "options": [
+      "Нет, лишние обработчики вызывают ошибку при регистрации",
+      "Цепочкой можно связывать только мидлвары",
+      "Связанные обработчики автоматически используют общее тело ответа",
+      "Да, переданные вместе обработчики выполняются по порядку, и каждый может вызвать next()"
+    ],
+    "correctIndex": 3,
+    "explanation": "Несколько обработчиков одного маршрута выполняются по порядку; каждый из них может дождаться next(), чтобы продолжить цепочку.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "Что означает возвращённое обработчиком значение undefined, если мидлвар не задал c.res заранее?",
+    "options": [
+      "Этот обработчик не даёт завершающего ответа — в отличие от ситуации, когда он возвращает Response",
+      "Hono синтезирует тело JSON {ok:true}",
+      "Это автоматически трактуется как статус 204",
+      "Hono всегда переходит к следующему маршруту"
+    ],
+    "correctIndex": 0,
+    "explanation": "Возврат undefined означает, что этот обработчик не даёт завершающего ответа (в отличие от возврата Response).",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "Почему маршруты GET в Hono обычно отвечают и на запросы HEAD?",
+    "options": [
+      "Маршрутизатор переписывает HEAD в POST",
+      "По HTTP предполагается, что HEAD ведёт себя как GET, но без тела, и Hono по умолчанию обслуживает запросы HEAD обработчиком GET",
+      "Браузеры никогда не отправляют HEAD в API",
+      "app.get явно регистрирует HEAD в коде"
+    ],
+    "correctIndex": 1,
+    "explanation": "HEAD ведёт себя как GET без тела; по умолчанию Hono обслуживает HEAD теми же маршрутами GET.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Может ли обработчик вернуть обычный веб-ответ Response вместо результата c.json() или c.text()?",
+    "options": [
+      "Нет, обработчики обязаны использовать вспомогательные методы ответа контекста",
+      "Обычные Response разрешены только в мидлварах",
+      "Да, вернуть напрямую new Response(body, init) — допустимый результат обработчика",
+      "Возврат Response вызовет ошибку, если обработчик не async"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обработчик может вернуть любой Response, в том числе созданный напрямую через new Response().",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Что принимает и что возвращает fetch-обработчик app.fetch?",
+    "options": [
+      "Только объект Node IncomingMessage",
+      "Номер порта и обратный вызов",
+      "Ничего — он сам начинает слушать порт",
+      "Стандартный Request на входе и Promise со стандартным Response на выходе"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.fetch — это стандартный fetch-обработчик: на входе Request, на выходе Promise<Response>.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Когда app.on с пользовательской строкой метода полезнее, чем app.all?",
+    "options": [
+      "Когда обработчик должен получать запросы только с одним конкретным, возможно нестандартным методом",
+      "Когда подходить должны все методы",
+      "Когда нужно зарегистрировать глобальный мидлвар",
+      "Когда путь — только универсальный шаблон перехвата всего"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.on('<METHOD>', ...) нацелен на один (возможно, пользовательский) метод — в отличие от app.all.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Может ли обработчик делегировать работу, вернув Response, полученный от вызова другой функции-обработчика?",
+    "options": [
+      "Нет, обработчики могут возвращать только результаты c.json()",
+      "Делегирование возможно только через app.route",
+      "Возвращённый ответ никуда не используется",
+      "Да, возврат Response этого обработчика делает его ответом для текущего маршрута"
+    ],
+    "correctIndex": 3,
+    "explanation": "Возврат Response другого обработчика передаёт ему формирование ответа для текущего маршрута.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "Что предоставляет c.req помимо сырого Request?",
+    "options": [
+      "Вспомогательные методы HonoRequest — param(), query(), header() и valid(), — дополняющие стандартный API",
+      "Только методы потоков Node.js",
+      "Построитель запросов SQL",
+      "Таблицу маршрутов"
+    ],
+    "correctIndex": 0,
+    "explanation": "HonoRequest добавляет к стандартному API Request методы param, query, header и valid.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Что вернёт c.req.header(name), если клиент отправит этот заголовок дважды?",
+    "options": [
+      "Только последнее значение",
+      "Объединённое значение заголовка одной строкой — по семантике Fetch Headers",
+      "Массив значений",
+      "undefined — повтор заголовка недопустим"
+    ],
+    "correctIndex": 1,
+    "explanation": "Метод Headers.get() из Fetch объединяет повторяющиеся заголовки в одну строку через запятую.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Как обработчик может при необходимости разобрать значения строки запроса напрямую из полного URL?",
+    "options": [
+      "Доступен только c.req.raw.query()",
+      "Строка запроса вырезается из c.req.url",
+      "Через new URL(c.req.url).searchParams — наряду с вспомогательными методами c.req.query()",
+      "Для разбора URL нужен маршрутизатор"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.req.url — полный URL запроса, поэтому URLSearchParams может прочитать его строку запроса напрямую.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "Как задать тип телу JSON, которое читается без проверки валидатором?",
+    "options": [
+      "Типизировать тела можно только валидаторами",
+      "Обязательно приведение через unknown",
+      "json() принимает аргумент-схему",
+      "Вызвать c.req.json<YourType>(), и разобранное значение получит этот тип"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.req.json<T>() — это общий запасной вариант для типизированных тел без валидатора.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "Что произойдёт, если обработчик дождётся c.req.json() при пустом теле?",
+    "options": [
+      "Разбор JSON выбросит ошибку, которая попадёт в onError (как правило, статус 400/500), если обработчик сам её не перехватит",
+      "Автоматически вернётся {}",
+      "Вернётся null",
+      "Маршрутизатор вернёт 411 ещё до обработчика"
+    ],
+    "correctIndex": 0,
+    "explanation": "Пустое тело не является допустимым JSON, поэтому c.req.json() выбрасывает ошибку в обработчик ошибок.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "Что обрабатывает c.req.parseBody(), чего не умеет c.req.json()?",
+    "options": [
+      "Массивы JSON с числовыми идентификаторами",
+      "Тела форм multipart и urlencoded, разбирая их на поля формы",
+      "Заголовки ответа",
+      "Параметры пути"
+    ],
+    "correctIndex": 1,
+    "explanation": "parseBody разбирает поля форм multipart и urlencoded, с которыми json() не справляется.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Почему тело можно прочитать через стандартный поток Request только один раз?",
+    "options": [
+      "Hono удаляет тела после маршрутизации",
+      "Валидаторы кэшируют каждое тело навсегда",
+      "Тело Fetch — это поток однократного чтения, если его не клонировать до потребления",
+      "Тела истекают после первого обработчика по замыслу маршрутизатора"
+    ],
+    "correctIndex": 2,
+    "explanation": "Поток тела Fetch потребляется один раз; прежде чем читать дважды, сделайте клон.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "middleware"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "Может ли обработчик вызвать c.req.text(), а затем c.req.json() для одного и того же неклонированного запроса?",
+    "options": [
+      "Да, Hono автоматически кэширует разобранные тела",
+      "Только если между ними работает валидатор",
+      "Чтение текста по замыслу можно повторять",
+      "Нет, поток тела однократного чтения уже потреблён, поэтому второе чтение завершится ошибкой, если запрос заранее не клонировали"
+    ],
+    "correctIndex": 3,
+    "explanation": "Тела — это потоки однократного чтения; для второго чтения нужен клон, сделанный до потребления.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "middleware"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "Как ведёт себя c.req.header(name) для заголовка, который клиент не отправлял?",
+    "options": [
+      "Возвращает undefined",
+      "Всегда возвращает пустую строку",
+      "Выбрасывает TypeError",
+      "Возвращает само имя заголовка"
+    ],
+    "correctIndex": 0,
+    "explanation": "Отсутствующие заголовки читаются как undefined, поэтому вызывающему коду нужно явно учитывать их отсутствие.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "Что возвращает c.req.path по сравнению с c.req.url?",
+    "options": [
+      "Полный URL со строкой запроса",
+      "Только строку запроса",
+      "Метод запроса",
+      "Только часть pathname, тогда как url — полный URL запроса"
+    ],
+    "correctIndex": 3,
+    "explanation": "c.req.path — это только pathname; c.req.url включает схему, хост и строку запроса.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "Помимо тела JSON, какие части запроса могут проверять валидаторы Hono?",
+    "options": [
+      "Строку запроса, параметры пути, заголовки, cookies, данные формы и JSON",
+      "Только JSON и строку запроса",
+      "Только заголовок Authorization",
+      "Только файлы multipart"
+    ],
+    "correctIndex": 0,
+    "explanation": "Валидаторы охватывают не только JSON, но и цели json, query, param, header, cookie и form.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "Что содержит аргумент `valid()`, передаваемый в функцию проверки валидатора для цели json?",
+    "options": [
+      "Итоговый Response",
+      "Разобранное значение тела JSON до проверки схемой или вручную",
+      "Объект параметров маршрута",
+      "Сырые заголовки запроса"
+    ],
+    "correctIndex": 1,
+    "explanation": "Функция проверки валидатора для json получает разобранное значение тела, чтобы проверить его или преобразовать.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "Почему читать проверенное значение через c.req.valid('json') лучше, чем заново разбирать тело через await c.req.json() в обработчике?",
+    "options": [
+      "valid() читает поток второй раз",
+      "json() нельзя вызывать в обработчиках",
+      "Валидатор уже считал и преобразовал поток тела, а valid() возвращает этот сохранённый типизированный результат",
+      "Валидаторы кэшируют тело в глобальной переменной"
+    ],
+    "correctIndex": 2,
+    "explanation": "valid() возвращает сохранённый результат валидатора; повторное чтение потока нарушило бы его или завершилось ошибкой.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "Как представлены имена заголовков в проверенном объекте цели 'header'?",
+    "options": [
+      "Имена заголовков сохраняют регистр, в котором их прислал клиент",
+      "Заголовки проверяются из тела JSON",
+      "Для проверки заголовков нужен доступ к c.req.raw",
+      "Ключи заголовков приводятся к нижнему регистру, поэтому поле схемы x-token читает заголовок запроса X-Token"
+    ],
+    "correctIndex": 3,
+    "explanation": "Проверка заголовков читает нормализованные ключи в нижнем регистре — в соответствии с нечувствительностью имён заголовков к регистру в Fetch.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "Как разбор объектов в Zod по умолчанию обращается с неизвестными ключами JSON, отсутствующими в схеме?",
+    "options": [
+      "Они вырезаются из разобранного результата, возвращаемого valid()",
+      "Они автоматически вызывают ответ 400",
+      "Они копируются без изменений",
+      "Они становятся параметрами пути"
+    ],
+    "correctIndex": 0,
+    "explanation": "Объекты Zod по умолчанию отбрасывают неизвестные ключи, поэтому в вывод valid() они не попадают.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "Что меняет z.coerce.number() для значения строки запроса вида ?page=2?",
+    "options": [
+      "Отклоняет числовые строки",
+      "Строка '2' из запроса приводится к числу 2 ещё до завершения проверки",
+      "Оставляет значение строкой",
+      "Работает только с телами JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "z.coerce.number() преобразует строку запроса '2' в число 2 во время проверки.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "Какой дополнительный ответ при неудаче может вернуть хук zValidator по сравнению с поведением по умолчанию?",
+    "options": [
+      "Апгрейд до websocket",
+      "Перенаправление на страницу входа",
+      "Пользовательский Response, например тело JSON со статусом 422 и списком ошибок полей",
+      "Ничего — поведение по умолчанию изменить нельзя"
+    ],
+    "correctIndex": 2,
+    "explanation": "Хук может вернуть любой Response (например, 422 с ошибками полей) вместо ответа по умолчанию.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "Почему одну и ту же схему валидатора можно использовать и для серверной проверки, и для типов RPC-клиента?",
+    "options": [
+      "Схемы преобразуются в routes.json",
+      "Клиент повторно выполняет серверный код проверки",
+      "TypeScript полностью стирает типы схем во время компиляции",
+      "Выведенные типы входа и выхода из одного определения схемы попадают в типы обработчиков Hono и клиента hc"
+    ],
+    "correctIndex": 3,
+    "explanation": "Одна схема задаёт и проверку во время выполнения, и выведенные типы, используемые обработчиками и hc.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "Что, помимо схем Zod, позволяет адаптер Standard Schema принимать валидатору?",
+    "options": [
+      "Схемы библиотек, таких как Valibot или ArkType, реализующих спецификацию Standard Schema",
+      "Только написанные вручную функции",
+      "Определения таблиц SQL",
+      "Документы OpenAPI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Адаптеры Standard Schema позволяют подключать схемы Valibot и ArkType к валидаторам Hono наравне с Zod.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "Что возвращает c.req.valid('form') после работы валидатора формы?",
+    "options": [
+      "Стандартный экземпляр FormData",
+      "Сырой поток байтов multipart",
+      "Только поля файлов",
+      "Разобранные поля формы в виде объекта (файлы — как были переданы), а не сырой FormData"
+    ],
+    "correctIndex": 3,
+    "explanation": "valid('form') возвращает разобранные поля формы в виде объекта, при этом файлы сохраняются как есть.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "Как через клиент hc вызывается корневой маршрут сервера `GET /`?",
+    "options": [
+      "Через client.$get() прямо на клиенте, поскольку у корня нет свойства-сегмента пути",
+      "Через client.root.$get()",
+      "Корневые маршруты нельзя вызывать через hc",
+      "Через client.index.$post()"
+    ],
+    "correctIndex": 0,
+    "explanation": "У корневого маршрута нет свойства-сегмента, поэтому hc предоставляет его как сам client.$get().",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "Как вызов client.posts[':id'].$get({ param: { id: '7' } }) превращается в HTTP-запрос?",
+    "options": [
+      "Он отправляет POST /posts, поместив id в тело",
+      "Он собирает GET /posts/7 на базовом URL клиента и отправляет запрос",
+      "При $get он только строит URL, но не выполняет fetch",
+      "Он подставляет :id в строку запроса"
+    ],
+    "correctIndex": 1,
+    "explanation": "hc строит путь по дереву маршрутов и подставляет значения сегментов-параметров в квадратных скобках.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "Как путь в базовом URL hc влияет на вызовы?",
+    "options": [
+      "Базовый путь игнорируется и используется только хост",
+      "Базовый путь заменяет сегменты пути маршрута",
+      "Базовый путь ставится перед каждым путём маршрута, поэтому hc<...>('http://h/api').items.$get() запрашивает /api/items",
+      "Базовые пути работают только для вызовов $url()"
+    ],
+    "correctIndex": 2,
+    "explanation": "hc подставляет путь базового URL перед путём каждого маршрута при формировании URL запросов.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "Почему маршруты нужно связывать в цепочку (или экспортировать тип приложения), чтобы вывод типов hc<AppType> видел их все?",
+    "options": [
+      "hc обходит файловую систему сервера",
+      "Цепочка меняет только маршрутизацию во время выполнения",
+      "TypeScript вместо этого читает routes.json",
+      "hc выводит типы из типа приложения; регистрации на голом new Hono() без цепочки не входят в экспортируемый тип маршрутов, если тип цепочки не сохранён"
+    ],
+    "correctIndex": 3,
+    "explanation": "Маршруты попадают в AppType через цепочку; экспортированный typeof захватывает всё дерево маршрутов.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "Какой суффикс метода hc отправляет HTTP DELETE с параметром пути?",
+    "options": [
+      "client.items[':id'].$delete({ param: { id: '9' } }) отправляет DELETE /items/9",
+      "client.items.$remove({ param: { id: '9' } })",
+      "client.items[':id'].$get({ param: { id: '9' } })",
+      "client.items[':id'].$post({ param: { id: '9' } })"
+    ],
+    "correctIndex": 0,
+    "explanation": "Суффиксы DELETE и PATCH отправляют соответствующие глаголы; цепочка свойств повторяет сегменты пути.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Как hc отправляет массивное значение строки запроса, например { tag: ['a', 'b'] }?",
+    "options": [
+      "Отправляет tag=a,b одним значением через запятую",
+      "Повторяет ключ несколько раз, получая в запросе ?tag=a&tag=b",
+      "Массивы в строке запроса отклоняются",
+      "Преобразует массив в JSON и отправляет одним значением"
+    ],
+    "correctIndex": 1,
+    "explanation": "Массивные значения строки запроса сериализуются повторяющимися ключами — по соглашениям URLSearchParams.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Может ли один вызов hc объединить входные данные param, query и json?",
+    "options": [
+      "Нет, каждый вызов принимает ровно один вид входных данных",
+      "Объединять их может только fetch()",
+      "Да, один объект аргумента может нести ключи param, query и json для маршрутов, принимающих все три",
+      "Для объединения входных данных нужен сырой fetch"
+    ],
+    "correctIndex": 2,
+    "explanation": "Один аргумент hc может одновременно нести ключи param, query и json.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "Какую форму входных данных использует вызов POST в hc для тела JSON?",
+    "options": [
+      "{ body: 'raw string' } — всегда",
+      "{ query: {...} } для тел JSON",
+      "Объект входных данных не принимается",
+      "{ json: {...} } — в соответствии с проверенным JSON-входом на сервере"
+    ],
+    "correctIndex": 3,
+    "explanation": "Вызовы POST в hc передают тело JSON под ключом json — в соответствии с проверенным входом на сервере.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Что код клиента должен сделать сам после успешной отработки вызова hc?",
+    "options": [
+      "Проверить res.ok и статус и разобрать тело (например, await res.json()), поскольку hc возвращает Response",
+      "Ничего — hc сам разбирает и проверяет тело",
+      "hc выбрасывает ошибку при любом статусе не 2xx",
+      "hc напрямую возвращает обычный объект обработчика"
+    ],
+    "correctIndex": 0,
+    "explanation": "hc разрешается в Response; разбор тела и ветвление по ошибкам остаются на вызывающем коде.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "handlers"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Что происходит, если лежащий в основе вызова hc fetch отклоняет промис (например, сервер недоступен)?",
+    "options": [
+      "Вызов разрешается в синтезированный Response со статусом 404",
+      "Вызов разрешается в Response со статусом 500 от Hono",
+      "hc молча повторяет запрос бесконечно",
+      "Промис вызова hc отклоняется с этой сетевой ошибкой, а не разрешается в Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "Отклонённый fetch (сетевая ошибка) отклоняет промис hc, а не даёт Response.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Какие две составляющие обычно объявляет дженерик Env в new Hono<E>()?",
+    "options": [
+      "Bindings для значений окружения и Variables для значений контекста по отдельному запросу",
+      "Только маршруты и мидлвары",
+      "Заголовки и строки запроса",
+      "Схемы и вложенные приложения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Env<E> делится на Bindings (окружение) и Variables (значения контекста по отдельному запросу).",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "Как следует объявлять в Env необязательную привязку, например пространство ключей KV?",
+    "options": [
+      "Привязки всегда обязательны на этапе компиляции",
+      "Как необязательное свойство Bindings, например Bindings: { KV?: KVNamespace }, чтобы обработчики перед использованием проверяли его наличие",
+      "Необязательные привязки объявить нельзя",
+      "Свойства Env неявно являются необязательными числами"
+    ],
+    "correctIndex": 1,
+    "explanation": "Необязательные свойства Bindings моделируют привязки, которых может не быть, и заставляют перед использованием проверить их наличие.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "Откуда берутся типы разрешённых имён для c.req.param('id')?",
+    "options": [
+      "Только из вручную объявленного интерфейса",
+      "Из схемы JSON",
+      "Из литерала шаблона маршрута, поэтому имена параметров выводятся для каждого маршрута отдельно",
+      "Имена параметров всегда являются ключами `string` без вывода типов"
+    ],
+    "correctIndex": 2,
+    "explanation": "Литералы шаблонов маршрутов задают типы имён параметров, доступных через c.req.param().",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "Что представляет дженерик-параметр шаблона пути у контекста маршрута?",
+    "options": [
+      "Тип порта сервера",
+      "Тип схемы JSON",
+      "Индекс порядка мидлваров",
+      "Литерал пути маршрута (например, '/users/:id'), который ограничивает имена для param() в этом обработчике"
+    ],
+    "correctIndex": 3,
+    "explanation": "Дженерик шаблона в Context связывает типизацию param() с конкретным литералом пути маршрута.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "routing",
+      "context"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "Как отдельная функция-обработчик может получить типизированный Context без экземпляра приложения?",
+    "options": [
+      "Аннотировав её параметр типом Context для дженерика Env этого приложения",
+      "Отдельные обработчики всегда имеют тип any",
+      "Context нужно импортировать из маршрутизатора",
+      "Так можно типизировать только мидлвары"
+    ],
+    "correctIndex": 0,
+    "explanation": "Аннотация параметра Context<E> у отдельного обработчика даёт полностью типизированные c.env и c.var.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "Как можно типизировать Input обработчика для данных строки запроса из валидатора?",
+    "options": [
+      "Приведя результат c.req.query() к any",
+      "Через типы валидатора и схемы, передаваемые в c.req.valid('query')",
+      "Типы входа существуют только во время выполнения",
+      "Типизировать можно только тела JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "valid() типизируется из схемы, поэтому обработчики получают тип разобранного результата напрямую.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "validators"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "Почему не стоит объявлять Bindings как Record<string, any> в дженерике Env?",
+    "options": [
+      "Record<string, any> обязателен для привязок Workers",
+      "Конкретные типы Env не могут включать секреты",
+      "Это теряет проверку имён и типов свойств c.env и позволяет обработчикам молча читать привязки с опечатками или небезопасные привязки",
+      "Любые привязки работают быстрее во время выполнения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Конкретные типы Bindings сохраняют проверку обращений к c.env вместо молчаливого any.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "Что захватывает экспорт `type AppType = typeof route` от приложения, собранного цепочкой вызовов?",
+    "options": [
+      "Только последний зарегистрированный маршрут",
+      "Конфигурацию порта сервера",
+      "Функции обработчиков во время выполнения",
+      "Полное выведенное дерево маршрутов, используемое hc<AppType> для полностью типизированных вызовов"
+    ],
+    "correctIndex": 3,
+    "explanation": "typeof собранного цепочкой маршрута захватывает каждую регистрацию цепочки в экспортированном клиентском типе.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Как Bindings в дженерике Env влияют на доступ к c.env в обработчиках?",
+    "options": [
+      "Объявленные имена и типы привязок становятся свойствами c.env с проверкой",
+      "Привязки автоматически читаются из process.env",
+      "c.env игнорирует объявленные типы на этапе компиляции",
+      "Привязки применяются только к тестам"
+    ],
+    "correctIndex": 0,
+    "explanation": "Объявленные Bindings становятся типизированными свойствами c.env с проверкой на этапе компиляции.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "Что даёт вызову клиента hc выведенный тип входа схемы валидатора?",
+    "options": [
+      "hc принимает любой объект JSON независимо от схемы",
+      "Типы входа доступны только на сервере",
+      "Клиент должен вручную дублировать типы",
+      "Форма аргументов $post и $get проверяется на этапе компиляции по входному типу схемы"
+    ],
+    "correctIndex": 3,
+    "explanation": "Выведенный вход схемы попадает в аргументы вызовов hc, поэтому данные не того типа не скомпилируются.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "Почему мидлвар аутентификации лучше ограничивать защищёнными префиксами, а не регистрировать глобально?",
+    "options": [
+      "Ограничение защищает только маршруты, которым нужна личность пользователя, а публичные маршруты остаются доступны без учётных данных",
+      "Глобальная аутентификация обязательна, чтобы работали bearer-токены",
+      "Ограниченный мидлвар никогда не работает для вложенных путей",
+      "Публичные маршруты не могут соседствовать с мидлваром аутентификации"
+    ],
+    "correctIndex": 0,
+    "explanation": "Аутентификация, ограниченная префиксом, охраняет защищённые маршруты и оставляет публичные маршруты без требования учётных данных.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Какую схему ожидает bearerAuth в заголовке Authorization?",
+    "options": [
+      "Учётные данные Basic в base64",
+      "Bearer-токен, отправляемый как `Authorization: Bearer <token>`",
+      "API-ключ в пользовательском заголовке по умолчанию",
+      "Только сессионный cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "bearerAuth ожидает схему Bearer: Authorization: Bearer <token>.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "Когда для защищённого маршрута Hono правилен статус 401, а когда 403?",
+    "options": [
+      "401 — при отказах в правах, а 403 — при плохих токенах",
+      "Оба статуса означают одно и то же",
+      "401 — когда личность отсутствует или недействительна, 403 — когда аутентифицированной личности не хватает прав",
+      "403 предназначен для отсутствующих заголовков Authorization"
+    ],
+    "correctIndex": 2,
+    "explanation": "Неаутентифицированные запросы получают 401; аутентифицированные, но запрещённые запросы получают 403.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "Какого рода работу может выполнять verifyToken из bearerAuth перед вынесением решения?",
+    "options": [
+      "По правилам он только синхронно сравнивает строку токена",
+      "Он обязан декодировать полезную нагрузку JWT",
+      "Он может напрямую задавать тело ответа",
+      "Он может асинхронно искать токен (база данных, хранилище сессий или удалённая проверка) и вернуть решение о принятии"
+    ],
+    "correctIndex": 3,
+    "explanation": "verifyToken может асинхронно искать токен (в базе данных или хранилище сессий), прежде чем вернуть решение о принятии.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "С чем колбэк проверки basicAuth должен сравнивать предоставленный пароль?",
+    "options": [
+      "С сохранённым хешем или дайджестом пароля этого пользователя, а не с открытым паролем в коде",
+      "С самой строкой имени пользователя",
+      "Дословно с заголовком Authorization",
+      "С подписью JWT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Проверки учётных данных должны сравнивать с сохранёнными хешами, а не с открытыми паролями в коде.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "Что будет, если verifyToken выбросит ошибку вместо возврата false для плохого токена?",
+    "options": [
+      "Это будет расценено точно так же, как возврат false (401)",
+      "Ошибка распространится в обработчик ошибок (как правило, 500), вместо аккуратного отклонения с 401",
+      "Hono автоматически превратит её в 403",
+      "Обработчик всё равно запустится"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ошибка, выброшенная в колбэках проверки, приводит к 500 и обходит задуманное отклонение с 401.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "Зачем хранить в cookie только случайный идентификатор сессии, а не сами данные сессии?",
+    "options": [
+      "Данные сессии в cookie по умолчанию шифруются",
+      "Содержимое cookie не может прочитать клиент",
+      "Состояние сессии на сервере можно аннулировать, и его нельзя подделать правкой содержимого cookie",
+      "Идентификаторы сессии автоматически истекают"
+    ],
+    "correctIndex": 2,
+    "explanation": "Непрозрачные идентификаторы сессий на сервере допускают отзыв и устойчивы к клиентской подделке данных сессии.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "cookies"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "Как проверенный идентификатор пользователя обычно попадает из мидлвара аутентификации в обработчик?",
+    "options": [
+      "Через глобальную переменную currentUser",
+      "Повторным чтением сырого заголовка Authorization в каждом обработчике",
+      "Через параметры шаблона маршрута",
+      "Через типизированные переменные контекста, установленные мидлваром и прочитанные в обработчике через c.get и c.var"
+    ],
+    "correctIndex": 3,
+    "explanation": "Типизированные переменные контекста передают проверенную личность от мидлвара к обработчикам в рамках отдельного запроса.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Как разделяются учётные данные Basic, когда сам пароль содержит двоеточия?",
+    "options": [
+      "Только по первому двоеточию, поэтому пароль может содержать двоеточия, а имя пользователя — нет",
+      "По последнему двоеточию, поэтому имена пользователей могут содержать двоеточия",
+      "Учётные данные Basic разделяются по точкам",
+      "Двоеточия в пароле делают Basic недействительным"
+    ],
+    "correctIndex": 0,
+    "explanation": "Basic разделяет учётные данные по первому двоеточию, поэтому пароль сам может содержать двоеточия.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "Почему bearer-токену без состояния нужна история срока действия или отзыва?",
+    "options": [
+      "Bearer-токены автоматически истекают за один запрос",
+      "Отзыв обрабатывает маршрутизатор",
+      "Токены по умолчанию привязаны к одному IP",
+      "Скопированный токен остаётся действительным, пока не истечёт или не будет отозван, поэтому срок его жизни нужно ограничивать"
+    ],
+    "correctIndex": 3,
+    "explanation": "Токенам без состояния нужны ограниченные сроки жизни, потому что скопированный токен работает до истечения или отзыва.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "Что поля alg, typ и kid в заголовке JWT сообщают проверяющему?",
+    "options": [
+      "alg называет алгоритм подписи, typ — тип токена, а kid может указать, каким ключом нужно проверять",
+      "kid несёт подпись полезной нагрузки",
+      "typ шифрует полезную нагрузку",
+      "alg выбирает сервер после проверки"
+    ],
+    "correctIndex": 0,
+    "explanation": "Поля заголовка объявляют алгоритм и тип токена и могут идентифицировать ключ проверки.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "Какие утверждения обычно встречаются в полезной нагрузке JWT в Hono?",
+    "options": [
+      "Только имя пользователя",
+      "Стандартные утверждения, такие как sub, exp, iat и iss, вместе с прикладными утверждениями",
+      "Сырое тело запроса",
+      "Шаблоны маршрутов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Полезные нагрузки обычно несут стандартные утверждения (sub, exp, iat, iss) и прикладные утверждения.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "В чём практическая разница между схемами подписи HS256 и RS256?",
+    "options": [
+      "HS256 асимметричен, а RS256 симметричен",
+      "Оба используют только общий секрет",
+      "HS256 подписывает и проверяет одним общим секретом, а RS256 подписывает приватным ключом и проверяет публичным",
+      "Алгоритм никогда не меняет работу с ключами"
+    ],
+    "correctIndex": 2,
+    "explanation": "HS256 использует один секрет для подписи и проверки; RS256 подписывает приватным ключом, а проверяет публичным.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "Какой гарантии безопасности decode() для JWT НЕ даёт?",
+    "options": [
+      "Полной проверки алгоритма",
+      "Проверки секрета",
+      "Отклонения истёкших токенов",
+      "Он не проверяет ни подпись, ни срок действия — только разбирает токен"
+    ],
+    "correctIndex": 3,
+    "explanation": "decode() только разбирает утверждения; он не выполняет проверку ни подписи, ни срока действия.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Почему при проверке нужно фиксировать ожидаемый алгоритм, а не доверять полю alg в заголовке токена?",
+    "options": [
+      "Злоумышленник может выбрать alg в неподписанном или подделанном заголовке, поэтому сервер должен требовать заданные у него алгоритм и секрет",
+      "Полю alg в заголовке всегда можно доверять",
+      "Алгоритмы не влияют на безопасность",
+      "Hono читает секрет из токена"
+    ],
+    "correctIndex": 0,
+    "explanation": "Фиксация alg и секрета на сервере предотвращает путаницу алгоритмов и атаки с подделанным заголовком.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Как указать jwt-мидлвару читать токен из cookie, а не из заголовка?",
+    "options": [
+      "Задав любой cookie",
+      "Настроив его опцию cookie с именем этого cookie",
+      "Через флаг credentials в CORS",
+      "Cookies читаются автоматически в первую очередь"
+    ],
+    "correctIndex": 1,
+    "explanation": "Опция cookie у jwt называет cookie, из которого нужно читать токен вместо заголовка.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "Почему секреты никогда нельзя помещать в полезную нагрузку JWT?",
+    "options": [
+      "Полезные нагрузки шифруются секретом подписи",
+      "Секреты из полезных нагрузок вырезает мидлвар",
+      "Полезная нагрузка кодируется в base64url, а не шифруется, поэтому любой владелец токена может прочитать его утверждения",
+      "Разобрать полезные нагрузки может только сервер"
+    ],
+    "correctIndex": 2,
+    "explanation": "Полезные нагрузки JWT кодируются в base64url и не шифруются, поэтому помещать в них секреты нельзя.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "Что происходит с токеном, у которого утверждение exp уже в прошлом, на защищённом маршруте?",
+    "options": [
+      "Hono автоматически обновляет токен",
+      "Полезной нагрузке по-прежнему доверяют",
+      "Дальше по цепочке только записывается предупреждение",
+      "Проверка завершается неудачей, и запрос отклоняется — как правило, со статусом 401"
+    ],
+    "correctIndex": 3,
+    "explanation": "Истёкший exp приводит к неудачной проверке, поэтому защищённые маршруты отклоняют запрос (как правило, 401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Что подписывается в JWT: только полезная нагрузка или что-то большее?",
+    "options": [
+      "Закодированные заголовок и полезная нагрузка, поэтому подделка любого из них ломает подпись",
+      "Только секретный ключ",
+      "Только утверждение exp в полезной нагрузке",
+      "Весь HTTP-запрос"
+    ],
+    "correctIndex": 0,
+    "explanation": "Подпись покрывает закодированные заголовок и полезную нагрузку, поэтому подделка любого из них будет обнаружена.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "Зачем централизовать проверку JWT в мидлваре, а не проверять в каждом обработчике?",
+    "options": [
+      "Обработчики вообще не могут вызывать verify",
+      "Мидлвар продлевает срок действия токенов",
+      "Проверки в каждом обработчике пропускают срок действия",
+      "Одна настроенная проверка единообразно защищает все маршруты с подключённым мидлваром и один раз заполняет jwtPayload"
+    ],
+    "correctIndex": 3,
+    "explanation": "Централизованный мидлвар проверяет один раз и единообразно заполняет jwtPayload для всех подключённых маршрутов.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "middleware",
+      "authentication"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "Какой межсайтовый запрос заставляет браузер выполнить предварительный запрос CORS?",
+    "options": [
+      "Непростой запрос, например с пользовательским заголовком, непростым методом или типом содержимого JSON",
+      "Каждый межсайтовый запрос GET",
+      "Любой запрос без cookies",
+      "Запросы от curl или серверного fetch"
+    ],
+    "correctIndex": 0,
+    "explanation": "Предварительные запросы запускают непростые запросы: пользовательские заголовки, непростые методы или типы содержимого.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "Кто обеспечивает соблюдение CORS: браузер или сервер, принимающий запрос?",
+    "options": [
+      "Маршрутизатор Hono отклоняет запрещённые источники ещё до обработчиков",
+      "Браузер обеспечивает это при показе ответа JavaScript страницы; серверы отправляют только заголовки политики",
+      "Клиенты вне браузера блокирует мидлвар CORS",
+      "CORS заменяет аутентификацию на сервере"
+    ],
+    "correctIndex": 1,
+    "explanation": "CORS обеспечивается браузерами, читающими заголовки политики; серверы лишь отправляют эти заголовки.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "authentication"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "Применяется ли CORS к запросу того же источника со своей страницы приложения?",
+    "options": [
+      "Да, каждый запрос нуждается в записи в списке разрешённых Origin",
+      "Запросы POST того же источника всегда проходят предварительную проверку",
+      "Для запросов того же источника не нужны ни предварительный запрос, ни проверка CORS, хотя мидлвар всё равно может добавить заголовки",
+      "Мидлвар CORS блокирует вызовы того же источника"
+    ],
+    "correctIndex": 2,
+    "explanation": "Запросы того же источника не являются межсайтовыми, поэтому браузеры отправляют их без предварительной проверки.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "routing"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "На какой факт о заголовке Origin может положиться колбэк origin у cors?",
+    "options": [
+      "Клиенты могут посылать любой заголовок Origin через параметры fetch",
+      "Origin устанавливает только мидлвар Hono",
+      "curl всегда отправляет браузерный Origin",
+      "Браузеры ставят Origin на запросах CORS (и на многих POST), а скрипт страницы не может подменить другое значение Origin"
+    ],
+    "correctIndex": 3,
+    "explanation": "Браузеры сами ставят Origin, и скрипт страницы не может подделать другое значение Origin.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "Что требует от конфигурации cors() наличие в ответе заголовка Access-Control-Allow-Credentials: true?",
+    "options": [
+      "Он отправляется, когда настроено credentials: true, и тогда разрешённый источник должен быть конкретным, а не *",
+      "Он отправляется всякий раз, когда присутствует заголовок Origin",
+      "Режим с учётными данными работает с подстановочным источником в браузерах",
+      "Его устанавливает secureHeaders()"
+    ],
+    "correctIndex": 0,
+    "explanation": "credentials:true отправляет Allow-Credentials, и тогда браузеры требуют конкретный источник (не *).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "cookies"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Почему браузерный скрипт в одном приложении может прочитать пользовательский заголовок ответа, а в другом — нет?",
+    "options": [
+      "Маршрутизатор вырезает пользовательские заголовки",
+      "Межсайтовый скрипт может читать только заголовки, безопасные для CORS, если exposeHeaders не откроет пользовательский заголовок",
+      "Все заголовки ответа всегда можно читать межсайтово",
+      "Читаемые заголовки определяются параметрами fetch у клиента"
+    ],
+    "correctIndex": 1,
+    "explanation": "Межсайтовый скрипт читает только безопасные заголовки, если exposeHeaders не откроет пользовательский заголовок.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "Что возвращает в ответ конфигурация cors с подстановочным источником?",
+    "options": [
+      "Точный Origin запроса, отражённый всегда",
+      "Вообще никаких заголовков CORS",
+      "Access-Control-Allow-Origin: *, когда опция origin разрешает любой источник при выключенных учётных данных",
+      "Ответ со статусом 401"
+    ],
+    "correctIndex": 2,
+    "explanation": "Конфигурация с подстановочным источником отвечает Access-Control-Allow-Origin: *, когда учётные данные выключены.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "Как мидлвар cors обращается с успешным предварительным запросом OPTIONS?",
+    "options": [
+      "Передаёт предварительный запрос подходящему обработчику app.get",
+      "Для работы требует явного маршрута app.options",
+      "Возвращает 204 без заголовков CORS",
+      "Сам отвечает на предварительный запрос настроенными заголовками и методами, не вызывая стоящие дальше обработчики"
+    ],
+    "correctIndex": 3,
+    "explanation": "Мидлвар cors сам отвечает на предварительные запросы OPTIONS заголовками настроенной политики.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "handlers"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Какова роль Access-Control-Max-Age при повторяющихся предварительных запросах?",
+    "options": [
+      "Сообщает браузеру, как долго тот может кэшировать результат предварительной проверки, прежде чем спрашивать снова",
+      "Задаёт срок действия JWT для запросов CORS",
+      "Это опция maxAge, превращённая в cookie",
+      "Ограничивает размер тела запроса"
+    ],
+    "correctIndex": 0,
+    "explanation": "Max-Age ограничивает срок, в течение которого браузер может повторно использовать кэшированный результат предварительной проверки.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "cookies"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Почему CORS не заменяет аутентификацию и авторизацию?",
+    "options": [
+      "CORS проверяет токены на сервере",
+      "Запрещённые источники вообще не доходят до обработчиков",
+      "CORS шифрует тело запроса",
+      "CORS только управляет показом ответов браузеру; клиенты вне браузера его игнорируют, а учётным данным по-прежнему нужны проверки аутентификации"
+    ],
+    "correctIndex": 3,
+    "explanation": "CORS управляет только показом ответов браузеру; на сервере по-прежнему нужны аутентификация и авторизация.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "authentication"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "Что возвращает getCookies(c) из hono/cookie?",
+    "options": [
+      "Объект, где каждое имя cookie, отправленного клиентом, отображается на его значение",
+      "Только сессионный cookie",
+      "Одну сырую строку заголовка Cookie",
+      "Заголовок ответа Set-Cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "getCookies возвращает объект всех пар «имя — значение» cookie из запроса.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "Что значит сессионный cookie, когда setCookie вызван без maxAge и expires?",
+    "options": [
+      "Он истекает через 24 часа по умолчанию",
+      "У него нет постоянного срока действия, и браузер отбрасывает его по окончании сессии просмотра",
+      "Он навсегда хранится на сервере",
+      "Он автоматически становится cookie с httpOnly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Без maxAge и expires cookie является сессионным и отбрасывается в конце сессии браузера.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Как атрибут Path у setCookie влияет на последующие запросы?",
+    "options": [
+      "Path — только декоративные метаданные ответа",
+      "Path должен совпадать с маршрутом, установившим cookie, иначе cookie не сохранится",
+      "Браузер отправляет этот cookie только на пути запросов под настроенным путём",
+      "Cookies игнорируют путь в запросах POST"
+    ],
+    "correctIndex": 2,
+    "explanation": "Браузеры отправляют cookie только на пути под его атрибутом Path.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "Что отправляет deleteCookie(c, name, options)?",
+    "options": [
+      "Запрос браузеру удалить его хранилище cookies",
+      "Идентичный cookie с далёким сроком действия",
+      "Тело JSON, говорящее клиенту выйти из системы",
+      "Set-Cookie, очищающий значение и сразу истекающий cookie, с областью действия из заданных опций, например path"
+    ],
+    "correctIndex": 3,
+    "explanation": "deleteCookie отправляет истёкший очищенный Set-Cookie с областью действия из заданных опций.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Когда для cookie допустимо значение SameSite=None?",
+    "options": [
+      "Только вместе с Secure, чтобы cookie путешествовал исключительно по HTTPS",
+      "Для любого cookie по HTTP без прочих атрибутов",
+      "SameSite=None отключает хранение cookies",
+      "None — значение по умолчанию, когда ничего не указано"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cookie с SameSite=None должны также иметь Secure, чтобы путешествовать только по HTTPS.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "Как браузер объединяет несколько cookies, установленных одним ответом Hono?",
+    "options": [
+      "Все cookies сливаются в один заголовок Cookie ответа",
+      "Каждый вызов setCookie добавляет свой заголовок Set-Cookie, а не сливает их в одну строку заголовка",
+      "Выживает только последний вызов setCookie",
+      "Cookies соединяются запятыми в один заголовок"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждый вызов setCookie добавляет свой заголовок Set-Cookie, а не сливает заголовки в один.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Что атрибут Secure у cookie, отправленного через setCookie, требует для доставки?",
+    "options": [
+      "Cookie с Secure Hono шифрует сквозным шифрованием",
+      "Secure влияет только на cookies с SameSite=Lax",
+      "Браузер отправляет его только по защищённым (HTTPS) соединениям, а localhost браузеры считают защищённым",
+      "Без Secure cookies не могут быть httpOnly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cookie с Secure отправляются только по HTTPS (localhost браузеры считают защищённым).",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "Почему getCookie возвращает undefined для отсутствующего cookie, а не выбрасывает ошибку?",
+    "options": [
+      "Отсутствующие cookies всегда означают ошибку клиента",
+      "getCookie выбрасывает ошибку только в строгом режиме",
+      "undefined особым образом сигнализирует о битом заголовке Cookie",
+      "Отсутствие cookies — обычный случай, поэтому обработчики могут через ?? подставить значение по умолчанию"
+    ],
+    "correctIndex": 3,
+    "explanation": "Отсутствующие cookies возвращают undefined, чтобы обработчики могли подставить значение через ??, а не ловить ошибку.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "В чём разница между чтением cookies и ручным чтением заголовка Cookie в обработчике?",
+    "options": [
+      "getCookie разбирает значения (в том числе обрабатывая соседние cookies) вместо ошибочного ручного разбиения",
+      "Ручное разбиение обязательно для помощников Hono",
+      "getCookie читает заголовки ответа Set-Cookie",
+      "Заголовок Cookie существует только в ответах"
+    ],
+    "correctIndex": 0,
+    "explanation": "getCookie надёжно разбирает заголовок Cookie вместо хрупкого ручного разбиения.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "Что обработчик выхода из системы обычно должен сделать помимо deleteCookie?",
+    "options": [
+      "Больше никогда ничего не нужно",
+      "Только перенаправить на /login",
+      "Установить тот же cookie со случайным значением",
+      "Заодно аннулировать серверное состояние сессии или токена, поскольку удаление cookie в браузере само по себе не отзывает скопированный токен"
+    ],
+    "correctIndex": 3,
+    "explanation": "Выход из системы должен заодно аннулировать серверное состояние сессии или токена, а не только удалять cookie.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "Какие ресурсы получает исполнитель потокового помощника Hono?",
+    "options": [
+      "Объект потока с методами в стиле write и writeln для отправки частей клиенту",
+      "Сокет ответа Node",
+      "Курсор базы данных",
+      "Пару веб-сокетов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Исполнитель потоковой обработки получает писатель потока для отправки закодированных частей клиенту.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "Какой тип содержимого несёт ответ SSE от streamSSE?",
+    "options": [
+      "application/json",
+      "text/event-stream, сигнализирующий клиенту поток EventSource",
+      "text/plain только с charset",
+      "application/octet-stream"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ответы SSE используют text/event-stream, чтобы EventSource трактовал их как поток событий.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Почему браузерный EventSource не может отправить пользовательский заголовок Authorization?",
+    "options": [
+      "EventSource автоматически добавляет Bearer-токены",
+      "Hono вырезает пользовательские заголовки из запросов SSE",
+      "EventSource следует браузерному API EventSource: только GET, без пользовательских заголовков запроса, поэтому аутентификация опирается на cookies или обработку строки запроса",
+      "EventSource поддерживает только POST с заголовками"
+    ],
+    "correctIndex": 2,
+    "explanation": "Браузерный EventSource работает только с GET и без пользовательских заголовков, что ограничивает аутентификацию в SSE.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "authentication"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "Что теряется, когда обработчик возвращает `new Response(upstream.body)`, проксируя результат fetch?",
+    "options": [
+      "Ничего — Response автоматически копирует метаданные верхнего уровня",
+      "Соединение с верхним уровнем остаётся открытым к клиенту",
+      "Проксирование превращает тело в JSON",
+      "Статус и заголовки верхнего уровня не копируются; новый Response получает свои значения по умолчанию, если их не передать явно"
+    ],
+    "correctIndex": 3,
+    "explanation": "new Response(upstream.body) не копирует статус и заголовки верхнего уровня, если их не передать явно.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Как длительно работающий производитель потока может заметить отключившегося клиента?",
+    "options": [
+      "Проверяя состояние прерывания и обрабатывая колбэк onAbort помощника, а затем остановив работу",
+      "Клиент отправляет прощальную часть",
+      "Hono бесконечно пишет без сигнала",
+      "Заметить это может только балансировщик нагрузки"
+    ],
+    "correctIndex": 0,
+    "explanation": "Проверки onAbort и прерывания позволяют производителям остановить работу при отключении клиента.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "Зачем дожидаться stream.write(), а не запускать много записей без ожидания?",
+    "options": [
+      "Записи синхронны, и их нельзя ожидать",
+      "Ожидание применяет обратное давление, поэтому быстрый производитель не будет безгранично буферизовать части для медленного клиента",
+      "Неожиданные записи всегда отбрасываются",
+      "Обратное давление важно только для файлов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ожидание write() применяет обратное давление вместо безграничной буферизации для медленных клиентов.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Что streamText добавляет поверх низкоуровневого потокового помощника?",
+    "options": [
+      "Преобразует JSON",
+      "Задаёт поля событий SSE",
+      "Кодирует каждую записанную строку в текстовые части для обычного текстового потокового ответа",
+      "Буферизует до возврата обработчика"
+    ],
+    "correctIndex": 2,
+    "explanation": "streamText кодирует записанные строки в текстовые части для обычной текстовой потоковой передачи.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Как ведут себя в потоке EventSource строки комментариев SSE, начинающиеся с ':'?",
+    "options": [
+      "Они доставляются как события без данных",
+      "Они закрывают поток",
+      "Они задают идентификатор события",
+      "Клиент их игнорирует, и их обычно используют как keep-alive heartbeat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Комментарии SSE с префиксом в виде двоеточия EventSource игнорирует; они служат heartbeat.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Когда потоковый обработчик должен убирать подписки и таймеры?",
+    "options": [
+      "Когда исполнитель завершается или клиент прерывает соединение, желательно через onAbort, чтобы работа останавливалась вместе с соединением",
+      "Только при завершении процесса",
+      "После прихода следующего запроса",
+      "Никогда — потоки убирают себя сами"
+    ],
+    "correctIndex": 0,
+    "explanation": "Уборка при завершении или прерывании (через onAbort) останавливает таймеры и подписки вместе с соединением.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "Что происходит с мидлваром, который добавляет заголовки после next() для потокового ответа?",
+    "options": [
+      "Мидлвар не может работать для потоковых ответов",
+      "Заголовки после next() добавляются к последней части",
+      "Потоковая передача обходит весь мидлвар",
+      "Правки заголовков, внесённые до начала потоковой передачи, по-прежнему применяются, поскольку заголовки ответа отправляются раньше частей тела"
+    ],
+    "correctIndex": 3,
+    "explanation": "Заголовки отправляются раньше частей тела, поэтому правки заголовков мидлвара до потоковой передачи по-прежнему применяются.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "middleware"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "Чем отличается доступ к окружению между Node.js и Cloudflare Workers в приложении Hono?",
+    "options": [
+      "Привязки в стиле Workers берутся из c.env, а код на Node обычно читает process.env вне контекста",
+      "Оба всегда используют process.env внутри обработчиков",
+      "c.env предназначен только для тестов",
+      "Workers заполняет process.env привязками"
+    ],
+    "correctIndex": 0,
+    "explanation": "Привязки Workers видны через c.env; код на Node читает process.env вне контекста.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "context",
+      "testing"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "Почему граничные рантаймы ограничивают, какие API Node.js может использовать приложение Hono?",
+    "options": [
+      "Hono одинаково запрещает все API рантайма",
+      "Рантаймы в стиле Workers реализуют API веб-стандартов и опускают многие встроенные модули Node, такие как fs и сетевые серверы",
+      "Граничные рантаймы запускают немодифицированные серверы Node",
+      "Ограничен только маршрутизатор"
+    ],
+    "correctIndex": 1,
+    "explanation": "Граничные рантаймы предоставляют API веб-стандартов и опускают многие встроенные модули Node, такие как fs и net.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Что адаптер в стиле Lambda делает с событием API Gateway?",
+    "options": [
+      "Стартует долгоживущий HTTP-сервер на каждое событие",
+      "Записывает маршруты в файл routes.json",
+      "Преобразует событие в стандартный Request, вызывает app.fetch и преобразует Response обратно",
+      "Требует, чтобы обработчик читал S3 напрямую"
+    ],
+    "correctIndex": 2,
+    "explanation": "Адаптеры Lambda преобразуют события API Gateway в Request, а Response — обратно в события.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Что всегда должно быть верно о значении, которое адаптер передаёт обработке запроса в Hono?",
+    "options": [
+      "Само должно открывать TCP-слушатель",
+      "Должно регистрировать маршруты в приложении",
+      "Сначала должно разбирать тело в объекты",
+      "В итоге должно вызвать стандартный fetch-обработчик (app.fetch) с Request и дождаться Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "Адаптеры в итоге должны вызвать app.fetch(Request) и дождаться его Response.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "Чем serveStatic от адаптера отличается от рантайма к рантайму?",
+    "options": [
+      "Каждый адаптер рантайма предоставляет собственную раздачу статических файлов на основе хранилища файлов или ассетов этого рантайма",
+      "Одна общая реализация везде читает локальный диск",
+      "Статические файлы раздаёт автоматически маршрутизатор",
+      "serveStatic работает без импорта из адаптера"
+    ],
+    "correctIndex": 0,
+    "explanation": "Раздачу статики предоставляет адаптер конкретного рантайма на основе хранилища этого рантайма.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "Почему в точке входа Hono для Cloudflare Workers нет вызова `app.listen()`?",
+    "options": [
+      "Приложения Workers должны вызывать listen в мидлваре",
+      "Платформа вызывает экспортированный fetch-обработчик на каждый запрос, а не держит управляемый пользователем слушающий сервер",
+      "Hono начинает слушать при регистрации маршрутов",
+      "listen на Workers — только помощник для типов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Платформы Workers вызывают экспортированный fetch на каждый запрос; слушающего сервера под управлением пользователя нет.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Что serve() из @hono/node-server добавляет вокруг app.fetch в Node.js?",
+    "options": [
+      "Компилирует маршруты TypeScript при старте",
+      "Заменяет потребность в app.fetch",
+      "Создаёт HTTP-сервер Node и слушает в нём, преобразуя запросы и ответы туда и обратно в fetch-форму",
+      "Запускает приложение в браузере"
+    ],
+    "correctIndex": 2,
+    "explanation": "serve() из @hono/node-server соединяет HTTP-сервер Node со стандартным fetch-обработчиком.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "Какую ещё форму экспорта может использовать точка входа Workers помимо `export default app`?",
+    "options": [
+      "Только именованную функцию listen",
+      "Экспорт массива маршрутов",
+      "module.exports в ESM всегда",
+      "Объект со свойством fetch, например export default { fetch: app.fetch }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Точки входа Workers могут экспортировать объект с fetch, а не только приложение по умолчанию.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Почему один и тот же код обработчика может работать на Bun и Deno без адаптера Node?",
+    "options": [
+      "Оба изначально обслуживают стандартные fetch-обработчики, поэтому app.fetch можно напрямую передать их API обслуживания",
+      "Bun и Deno внутри эмулируют HTTP-серверы Node для Hono",
+      "Hono транспилирует обработчики под каждый рантайм",
+      "Обработчики нужно переписывать под каждый рантайм"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun и Deno изначально обслуживают стандартные fetch-обработчики, поэтому app.fetch подключается напрямую.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "Для чего нужен getRequestListener(app) из @hono/node-server?",
+    "options": [
+      "Сразу стартовать сервер на порте 8000",
+      "Преобразовывать ответы в веб-сокеты",
+      "Регистрировать маршруты без обработчиков",
+      "Адаптировать app.fetch в слушатель HTTP-запросов Node для сервера, который вы создаёте и настраиваете сами"
+    ],
+    "correctIndex": 3,
+    "explanation": "getRequestListener адаптирует app.fetch к слушателю Node для самостоятельно управляемого HTTP-сервера.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "Что мидлвар CSRF из экосистемы проверяет на небезопасных запросах?",
+    "options": [
+      "Сравнивает Origin (или запасной Referer) с Host для методов, меняющих состояние",
+      "Проверяет подпись JWT",
+      "Хеширует пароли перед хранением",
+      "Задаёт заголовки разрешения CORS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Мидлвар CSRF сравнивает Origin и Referer с Host на небезопасных методах, меняющих состояние.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "cors"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "Почему встроенные мидлвары импортируются из отдельных точек входа hono/*?",
+    "options": [
+      "Отдельные точки входа — только примеры в документации",
+      "Чтобы приложения подтягивали только используемые ими мидлвары (logger, cors, etag и подобные), а не монолитный бандл фреймворка целиком",
+      "Каждая точка входа запускает собственный сервер",
+      "Импорты из hono/* во время выполнения заменяются плагинами"
+    ],
+    "correctIndex": 1,
+    "explanation": "Отдельные точки входа hono/* позволяют приложениям импортировать только те мидлвары, которые они действительно используют.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "Что мидлвар timing показывает отладочным клиентам?",
+    "options": [
+      "Тело JSON со стеками вызовов",
+      "Cookie timing в Set-Cookie",
+      "Записи Server-Timing с описанием длительности частей запроса",
+      "Параметр запроса с именем timing"
+    ],
+    "correctIndex": 2,
+    "explanation": "timing() добавляет записи Server-Timing с длительностями этапов обработки запроса.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "testing"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "Как prettyJSON меняет ответ c.json при разработке?",
+    "options": [
+      "Проверяет JSON по схеме",
+      "Сжимает тело через gzip",
+      "Добавляет заголовок timing",
+      "Выводит тело JSON с отступами вместо компактного JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "prettyJSON добавляет отступы телам JSON, чтобы ответы при разработке было удобно читать.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "Какие источники языка может учитывать помощник определения языка?",
+    "options": [
+      "Сигналы, такие как заголовок Accept-Language, а также выбранные приложением cookie или значения строки запроса, если они настроены",
+      "Только локаль ОС сервера",
+      "Утверждение iss из JWT",
+      "Только языковой сегмент шаблона маршрута"
+    ],
+    "correctIndex": 0,
+    "explanation": "Помощники языка учитывают Accept-Language и настроенные приложением сигналы из cookie и строки запроса.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Какая осторожность требуется помощнику проксирования при пересылке запросов?",
+    "options": [
+      "Прокси-помощники автоматически аутентифицируются на верхнем уровне",
+      "Нужно сознательно пересылать метод, заголовки и тело, поскольку проксирование меняет цель и границу доверия",
+      "Для пересылки решений по заголовкам не нужно",
+      "Проксирование тождественно подключению через app.route"
+    ],
+    "correctIndex": 1,
+    "explanation": "Проксирование пересылает метод, заголовки и тело на другой источник, пересекая границу доверия.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Почему помощникам генерации OpenAPI нужны схемы во время выполнения, а не только типы TypeScript?",
+    "options": [
+      "Типы TypeScript отдаются клиентам во время выполнения",
+      "Спецификации OpenAPI строятся из файлов routes.json",
+      "Документ OpenAPI создаётся во время выполнения, поэтому схемы должны существовать как значения, которые сервер может проверить при генерации спецификации",
+      "Схемы во время выполнения меняют сопоставление маршрутов"
+    ],
+    "correctIndex": 2,
+    "explanation": "Схемы во время выполнения нужны потому, что документы OpenAPI генерируются во время выполнения.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "Что значит, что ORM или очередь интегрируются с Hono без изменений ядра?",
+    "options": [
+      "Библиотека патчит внутренности маршрутизатора",
+      "Hono поставляет в ядре мидлвар под конкретную ORM",
+      "Интеграция требует форка Hono",
+      "Обработчики вызывают её обычные async-функции и возвращают ответы, поскольку Hono нужны лишь полученные данные"
+    ],
+    "correctIndex": 3,
+    "explanation": "Внешние библиотеки интегрируются обычными async-вызовами из обработчиков, без изменений ядра Hono.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Как обработчик Hono на Node может прочитать удалённый адрес клиента?",
+    "options": [
+      "Через getConnInfo(c) из @hono/node-server/conninfo, возвращающий сведения о соединении",
+      "Через c.req.header('X-Remote-Addr'), установленный Hono",
+      "Адаптер заполняет c.env.REMOTE_ADDR",
+      "На Node удалённые адреса недоступны"
+    ],
+    "correctIndex": 0,
+    "explanation": "Адаптеры предоставляют платформенные детали соединения через помощники вроде getConnInfo, а не через c.env.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "Почему переносимость на веб-стандарты важна для мидлваров экосистемы?",
+    "options": [
+      "Мидлвары нужно переписывать под каждый рантайм",
+      "Стандартные API предназначены только для браузеров",
+      "Адаптеры преобразуют каждый вызов мидлвара",
+      "Мидлвар, написанный на Request, Response и fetch, работает в разных рантаймах и адаптерах без переписывания под каждый рантайм"
+    ],
+    "correctIndex": 3,
+    "explanation": "Мидлвар на веб-стандартах работает без изменений в разных рантаймах и их адаптерах.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "middleware"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Как один модуль вложенного приложения можно подключать под разными префиксами в тестах и в продакшене?",
+    "options": [
+      "Корень задаёт префикс в момент подключения, поэтому один модуль обслуживает /test-api в тестах и /api в продакшене",
+      "Префиксы жёстко зашиты в маршруты каждого вложенного приложения",
+      "Для каждого префикса модуль нужно копировать",
+      "Префикс может быть только один"
+    ],
+    "correctIndex": 0,
+    "explanation": "Префиксы подключения задаёт корень, поэтому один модуль может обслуживать разные префиксы.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "testing",
+      "routing"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "Можно ли проверить вложенное приложение само по себе до его подключения?",
+    "options": [
+      "Нет, перед работой любого маршрута нужно подключение",
+      "Да, вложенное приложение — обычное приложение Hono с маршрутами, которые app.request может вызвать напрямую",
+      "Вложенные приложения работают только внутри родителя",
+      "app.request поддерживают только корневые приложения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Вложенное приложение — полноценное приложение Hono, поэтому app.request может проверить его до подключения.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "testing"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "Что будет, если один экземпляр вложенного приложения подключить под двумя префиксами?",
+    "options": [
+      "Второе подключение будет отклонено",
+      "Маршруты скопируются и затем заморозятся",
+      "Оба префикса будут обслуживать его маршруты, поскольку подключение регистрирует его обработчики под каждым префиксом",
+      "Доступен останется только первый префикс"
+    ],
+    "correctIndex": 2,
+    "explanation": "Подключение регистрирует обработчики вложенного приложения под каждым префиксом, делая их доступными под обоими.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "Как взаимодействуют мидлвары корневого приложения и маршруты подключённого вложенного приложения?",
+    "options": [
+      "Подключённые маршруты обходят весь корневой мидлвар",
+      "Корневой мидлвар применяется только к маршрутам, определённым в корне",
+      "Маршруты вложенного приложения идут по отдельному конвейеру запросов",
+      "Мидлвары, зарегистрированные в корне, применяются и к подключённым маршрутам — в порядке регистрации в корне"
+    ],
+    "correctIndex": 3,
+    "explanation": "Мидлвар, зарегистрированный в корне, оборачивает подключённые маршруты, поскольку они становятся частью корневого приложения.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "middleware"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Почему стоит экспортировать из модуля вложенного приложения его собственный тип маршрутов?",
+    "options": [
+      "Чтобы клиенты и тесты могли типизироваться по маршрутам этого модуля и собирать их в корневой AppType",
+      "Чтобы отдельно запустить сервер вложенного приложения",
+      "Чтобы дважды зарегистрировать его маршруты",
+      "Типы нужны для подключения во время выполнения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Экспорт типа вложенного приложения позволяет клиентам и тестам собрать его в корневой AppType.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "rpc-client",
+      "typescript"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "Как вложенные подключения составляют пути?",
+    "options": [
+      "Применяется только самый внутренний префикс",
+      "Префиксы сцепляются снаружи внутрь, поэтому root.route('/api', sub), где sub подключает inner на '/v1', обслуживает маршруты inner под /api/v1/...",
+      "Префиксы подключения заменяют друг друга",
+      "Вложенные подключения должны иметь один префикс"
+    ],
+    "correctIndex": 1,
+    "explanation": "Префиксы подключения компонуются снаружи внутрь через вложенные вызовы route().",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "Как две версии API могут повторно использовать похожие модули через app.route?",
+    "options": [
+      "Только клонируя корневое приложение под каждую версию",
+      "Версии требуют отдельных развёртываний",
+      "Подключить вложенные приложения под конкретные версии (или их экземпляры) под префиксы /v1 и /v2 в одно корневое приложение",
+      "Префикс нужно добавлять внутри каждого обработчика"
+    ],
+    "correctIndex": 2,
+    "explanation": "Подключённые под /v1 и /v2 вложенные приложения версий обслуживают параллельные версии API.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Что стоит проверить команде, когда два подключённых вложенных приложения определяют пересекающиеся пути?",
+    "options": [
+      "Ничего — пересечения всегда сливают тела",
+      "Hono случайно выбирает одно подключение",
+      "Пересечения требуют дублирующей регистрации корня",
+      "Какой из шаблонов подключений более конкретен и выполняется ли для пересечения мидлвар из обеих областей"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пересекающиеся подключённые пути разрешаются по конкретности шаблона, с мидлварами области каждого подключения.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "Копирует ли app.route код обработчиков в корневое приложение?",
+    "options": [
+      "Нет, он регистрирует обработчики вложенного приложения в корневом приложении под префиксом",
+      "Да, исходный код дублируется при каждом подключении",
+      "Он сериализует обработчики в routes.json",
+      "Подключение только пересылает запросы в отдельный процесс"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.route регистрирует обработчики под префиксом, а не дублирует исходный код обработчиков.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "handlers"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "Как корневой basePath сочетается с префиксами app.route?",
+    "options": [
+      "basePath заменяет префикс подключения",
+      "Префиксы подключения игнорируют basePath",
+      "Это взаимоисключающие опции",
+      "Оба сегмента компонуются по порядку: корневой basePath, затем префикс подключения, затем пути вложенного приложения"
+    ],
+    "correctIndex": 3,
+    "explanation": "Корневой basePath и префиксы подключения компонуются по порядку перед путями вложенного приложения.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Что означает слабый ETag (W/\"...\") в отличие от строгого ETag?",
+    "options": [
+      "Представление семантически эквивалентно, но может не совпадать байт в байт — в отличие от строгого валидатора",
+      "Слабые теги кэши игнорируют",
+      "Слабые теги используются только для тел POST",
+      "Строгие теги требуют предварительного сжатия"
+    ],
+    "correctIndex": 0,
+    "explanation": "Слабые валидаторы сигнализируют о семантической эквивалентности, не требуя побайтового совпадения представлений.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "Почему сжатому варианту ответа нужен заголовок Vary: Accept-Encoding?",
+    "options": [
+      "Vary нужен только для cookies",
+      "Общие кэши должны ключировать сохранённые ответы по кодировке, принятой клиентом",
+      "Сжатие отменяет потребность в Vary",
+      "Vary определяет значение ETag"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vary: Accept-Encoding говорит общим кэшам ключировать варианты по принятой кодировке.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "Какие ответы плохо подходят для мидлвара compress()?",
+    "options": [
+      "Сжимать можно только ответы JSON",
+      "Сжатие одинаково хорошо применяется к любому статусу",
+      "Уже сжатые тела, а также крошечные или бинарные данные, где затраты CPU и выигрыш в размере — плохой обмен",
+      "Текстовые ответы никогда не стоит сжимать"
+    ],
+    "correctIndex": 2,
+    "explanation": "Сжатие уже сжатых или крошечных и бинарных тел тратит CPU при малом или отрицательном выигрыше.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Какое хранилище встроенный мидлвар кэша использует в рантаймах в стиле Workers?",
+    "options": [
+      "JavaScript Map уровня модуля, общий для всех запросов",
+      "Redis автоматически",
+      "Хранилище cookies клиента",
+      "Cache API рантайма (хранилище caches) с ключом по запросу, а не глобальную по процессу карту"
+    ],
+    "correctIndex": 3,
+    "explanation": "Встроенный мидлвар кэша использует Cache API рантайма с ключом по запросу.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "Что директивы Cache-Control у кэшированного GET сообщают нижестоящим кэшам и браузерам?",
+    "options": [
+      "Как долго они могут хранить и повторно использовать ответ (например, max-age), прежде чем выполнить ревалидацию",
+      "Они истекают JWT в ответе",
+      "Они задают уровень сжатия",
+      "Они влияют только на ответы с ошибками"
+    ],
+    "correctIndex": 0,
+    "explanation": "max-age в Cache-Control указывает браузерам и общим кэшам, как долго ответ можно повторно использовать.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "Чем ETag отличается от max-age в Cache-Control при ревалидации?",
+    "options": [
+      "max-age автоматически отправляет If-None-Match",
+      "ETag позволяет клиенту недорого выполнить ревалидацию через If-None-Match, а max-age разрешает повторное использование без обращения к серверу",
+      "ETag навсегда заменяют потребность обращаться к исходному серверу",
+      "Это один и тот же заголовок"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ревалидация по ETag (If-None-Match) экономит трафик, а max-age позволяет не обращаться к исходному серверу.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "Почему персональные аутентифицированные GET не стоит класть в огульно общий кэш?",
+    "options": [
+      "Аутентифицированные ответы клиентам никогда не кэшируются",
+      "Мидлвар кэша Hono всегда варьирует по пользователю",
+      "Общий кэш мог бы отдать авторизованный ответ одного пользователя другому пользователю",
+      "ETag шифруют персональные тела"
+    ],
+    "correctIndex": 2,
+    "explanation": "Общий кэш персональных ответов рискует отдать данные одного пользователя другому.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "authentication"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Для чего нужна опция cacheControl у мидлвара кэша?",
+    "options": [
+      "Чтобы выбрать алгоритм сжатия",
+      "Чтобы задать хеш-функцию ETag",
+      "Чтобы включить учётные данные CORS",
+      "Чтобы управлять значением заголовка Cache-Control, записываемым на кэшируемые ответы, например его max-age"
+    ],
+    "correctIndex": 3,
+    "explanation": "cacheControl задаёт заголовок Cache-Control, записываемый на кэшируемые ответы.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "Как compress() решает, кодировать ли ответ?",
+    "options": [
+      "Согласуется с заголовком Accept-Encoding запроса и кодирует только тогда, когда клиент принимает доступную кодировку",
+      "Всегда gzip-ит каждое тело ответа",
+      "Кодировка выбирается по шаблону маршрута",
+      "Клиенты не могут отказаться от сжатия"
+    ],
+    "correctIndex": 0,
+    "explanation": "compress() кодирует ответ только тогда, когда Accept-Encoding клиента принимает доступную кодировку.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "Что предписывает кэшам Cache-Control: no-store?",
+    "options": [
+      "Хранить, но всегда выполнять ревалидацию",
+      "Сжимать тело перед хранением",
+      "Отклонять запросы с этим заголовком",
+      "Вообще не хранить ответ — в отличие от max-age=0 или ETag, которые по-прежнему допускают правила хранения"
+    ],
+    "correctIndex": 3,
+    "explanation": "no-store полностью запрещает хранить ответ, в отличие от директив на основе ревалидации.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Что делает raw() из hono/html внутри шаблона html или дочерних элементов JSX?",
+    "options": [
+      "Вставляет доверенную разметку без экранирования — для фрагментов, которые автор намеренно хочет как HTML",
+      "Экранирует разметку строже",
+      "Загружает URL и встраивает его содержимое",
+      "Автоматически очищает недоверенный ввод"
+    ],
+    "correctIndex": 0,
+    "explanation": "raw() помечает доверенную разметку для вставки без экранирования, обходя обычное экранирование дочерних элементов.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "Как обычно выбирается JSX-рантайм Hono в проекте TypeScript?",
+    "options": [
+      "Импортом React в каждый компонент",
+      "Настройкой jsxImportSource на 'hono/jsx' (при настройке рантайма react-jsx), чтобы JSX компилировался в функцию jsx из Hono",
+      "Добавлением записи JSX в routes.json",
+      "JSX всегда нужен плагин Vite для React"
+    ],
+    "correctIndex": 1,
+    "explanation": "Настройка jsxImportSource на hono/jsx заставляет TypeScript компилировать JSX в функцию jsx из Hono.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "typescript"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "Что означает прописная буква в идентификаторе JSX в отличие от строчного тега?",
+    "options": [
+      "Теги с прописной буквы нужно переименовать в строчные",
+      "Компоненты вызывают строчные идентификаторы",
+      "Имя с прописной буквы — функция или переменная компонента, а имя со строчной — встроенный элемент HTML",
+      "Регистр букв в JSX у Hono значения не имеет"
+    ],
+    "correctIndex": 2,
+    "explanation": "Имена JSX с прописной буквы — это компоненты; имена со строчной — встроенные элементы HTML.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "Как Hono JSX выводит числовые дочерние элементы на сервере?",
+    "options": [
+      "Числа становятся комментариями",
+      "Числа выбрасывают ошибку без обёртки",
+      "Дочерними элементами могут быть только строки",
+      "Они преобразуются в строки в выводе наряду с прочими текстовыми дочерними элементами"
+    ],
+    "correctIndex": 3,
+    "explanation": "Числовые дочерние элементы преобразуются в строки в выводимом результате.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Что происходит со строковыми дочерними элементами вида '<b>x</b>' при обычном выводе JSX?",
+    "options": [
+      "Они экранируются как текст, поэтому разметка показывается буквально, а не разбирается как элементы",
+      "Они всегда вставляются как сырой HTML",
+      "Они молча вырезаются",
+      "Они становятся атрибутами"
+    ],
+    "correctIndex": 0,
+    "explanation": "Строковые дочерние элементы экранируются как текст, поэтому встроенная разметка отображается буквально.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Как props.children попадает в компонент макета в Hono JSX?",
+    "options": [
+      "Через глобальный реестр по имени компонента",
+      "Как свойство children со вложенными JSX или содержимым, переданным между его тегами",
+      "Только через c.get('children')",
+      "Дочерние элементы выводятся до существования props"
+    ],
+    "correctIndex": 1,
+    "explanation": "Вложенный JSX приходит в компонент макета как его свойство children.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "context"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "Что, помимо элемента JSX, принимает c.html()?",
+    "options": [
+      "Только элементы JSX, никогда строки",
+      "Объект Response для распаковки",
+      "Значение HtmlEscaped или строку от помощников hono/html, которое он отправляет с типом содержимого HTML",
+      "Путь к файлу шаблона"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.html отправляет строки и значения HtmlEscaped с типом содержимого HTML.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "Как ведут себя булевы атрибуты вида disabled во встроенных элементах Hono JSX?",
+    "options": [
+      "Булевы атрибуты всегда выводятся как disabled=\"true\"",
+      "Булевы значения отбрасываются из встроенных элементов",
+      "Булевы значения принимает только class",
+      "Истинное булево значение выводит атрибут присутствующим, а ложное его опускает — по семантике булевых атрибутов HTML"
+    ],
+    "correctIndex": 3,
+    "explanation": "Истинные булевы значения выводят булев атрибут присутствующим; ложные значения его опускают.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Как выводятся дочерние элементы-массивы в Hono JSX?",
+    "options": [
+      "Каждый элемент массива выводится по порядку — так списки через map производят повторяющиеся элементы",
+      "Массивы выбрасывают ошибку без ключей",
+      "Выводится только первый элемент",
+      "Массивы становятся текстом, соединённым запятыми"
+    ],
+    "correctIndex": 0,
+    "explanation": "Дочерние элементы-массивы выводят каждый элемент по порядку — так получаются списки через map.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "Какой аргумент получает функция компонента Hono JSX?",
+    "options": [
+      "Context первым аргументом всегда",
+      "Никаких аргументов; props — глобальные",
+      "Response для изменения",
+      "Объект props с его атрибутами и дочерними элементами"
+    ],
+    "correctIndex": 3,
+    "explanation": "Функция компонента получает объект props с атрибутами и дочерними элементами.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "context"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "Кто предоставляет проверки (assertions) в тесте на основе app.request?",
+    "options": [
+      "Тестовый фреймворк (например, expect из Vitest или Jest), проверяющий статус, заголовки и тело возвращённого Response",
+      "Проверки Hono, встроенные в app.request",
+      "Маршрутизатор через помощники expect()",
+      "testClient проверяет автоматически"
+    ],
+    "correctIndex": 0,
+    "explanation": "Проверки даёт тестовый фреймворк (expect), применённый к возвращённому Response.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Что даёт передача поддельного объекта привязок третьим аргументом app.request?",
+    "options": [
+      "Задаёт заголовки запроса",
+      "Обработчики читают его через c.env, поэтому тесты могут подменять привязки KV и секретов без настоящей инфраструктуры",
+      "Он становится телом запроса",
+      "Он регистрирует дополнительные маршруты"
+    ],
+    "correctIndex": 1,
+    "explanation": "Третий аргумент app.request становится c.env и подменяет привязки для обработчиков.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Зачем создавать свежее приложение (или свежее состояние) на каждый тестовый файл или тест, где состояние изменяемо?",
+    "options": [
+      "Приложения Hono нельзя переиспользовать между запросами",
+      "app.request изменяет таблицы маршрутов",
+      "Общее состояние модуля может протекать между тестами и приводить к отказам, зависящим от порядка",
+      "Свежие приложения нужны только в продакшене"
+    ],
+    "correctIndex": 2,
+    "explanation": "Свежее приложение или состояние на каждый тест не даёт изменяемому состоянию модуля протекать между тестами.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "Как тесту подменить привязку KV для обработчика, вызывающего c.env.KV.get(key)?",
+    "options": [
+      "Замокать шаблон маршрутизатора",
+      "Задать заголовок Cookie с именем KV",
+      "testClient создаёт KV автоматически",
+      "Передать поддельный объект окружения, у которого KV.get возвращает заготовленное значение, третьим аргументом app.request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Метод KV.get поддельного объекта окружения поставляет заготовленные значения обработчикам под тестом.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Как тест проверяет cookie, установленный обработчиком через app.request?",
+    "options": [
+      "Читает заголовок ответа Set-Cookie у возвращённого Response",
+      "Вызывает getCookie на тестовом Context",
+      "Cookies проверяются через настоящее хранилище браузера",
+      "app.request автоматически сохраняет cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Тесты проверяют cookies, читая заголовок Set-Cookie у возвращённого Response.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "cookies"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "Чем testClient(app) отличается от вручную написанных вызовов app.request для типизированных маршрутов?",
+    "options": [
+      "Стартует настоящий HTTP-сервер на порту",
+      "Предоставляет типизированные клиентские методы, выведенные из типа приложения, собранного цепочкой",
+      "В тестах пропускает валидаторы",
+      "Работает только для маршрутов GET"
+    ],
+    "correctIndex": 1,
+    "explanation": "testClient повторно использует типизированные вызовы в стиле RPC к приложению без сетевого сервера.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "Почему в тестах потоковых обработчиков на app.request стоит избегать долгих задержек на настоящих таймерах?",
+    "options": [
+      "Потоковые обработчики не могут работать под app.request",
+      "Hono ставит таймеры в тестах на паузу",
+      "Производители, управляемые задержками, делают тесты медленными и нестабильными; короткие детерминированные записи или контроль поддельных таймеров сохраняют надёжность",
+      "Длительность задержки меняет тело ответа"
+    ],
+    "correctIndex": 2,
+    "explanation": "Задержки на настоящих таймерах замедляют потоковые тесты и делают их нестабильными по сравнению с детерминированными короткими записями.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "streaming"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Почему тестам на app.request не нужен свободный TCP-порт?",
+    "options": [
+      "В тестах порты выделяются только выше 10000",
+      "app.request сам привязывает эфемерный порт",
+      "Ни в одном тесте сетевой стек не участвует",
+      "app.request вызывает fetch-обработчик внутри процесса с построенным Request, поэтому слушатель не создаётся"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.request строит Request внутри процесса из пути, init и окружения, затем вызывает fetch-обработчик.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "Как тест может передать пользовательские заголовки через app.request?",
+    "options": [
+      "Через заголовки аргумента init — как в обычном fetch RequestInit",
+      "Через третий аргумент окружения",
+      "Установив их на экземпляре приложения",
+      "Заголовки поддерживает только testClient"
+    ],
+    "correctIndex": 0,
+    "explanation": "Пользовательские заголовки идут в заголовках init у app.request — точно так же, как в fetch RequestInit.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Что во время выполнения даёт вызов testClient к удалённому маршруту?",
+    "options": [
+      "Отказ только на этапе компиляции без ответа во время выполнения",
+      "Выброшенный TypeError от прокси",
+      "Автоматический повтор на другом маршруте",
+      "Response со статусом 404 от приложения, поскольку testClient во время выполнения по-прежнему идёт через fetch-обработчик"
+    ],
+    "correctIndex": 3,
+    "explanation": "testClient по-прежнему выполняется через fetch-обработчик, поэтому отсутствующие маршруты возвращают Response со статусом 404.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "Почему в onError стоит сначала записать ошибку в журнал, а уже потом оформлять ответ с ошибкой?",
+    "options": [
+      "Сначала журнал сохраняет диагностику, даже если сам код оформления выбросит ошибку",
+      "Журналы записываются только после успешного ответа",
+      "onError не может писать в журнал",
+      "Оформление перезаписывает исходный объект ошибки"
+    ],
+    "correctIndex": 0,
+    "explanation": "Сначала журнал гарантирует, что исходная ошибка записана, даже если оформление ответа завершится ошибкой.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "testing"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Как мидлвар может превратить HTTPException из нижестоящего кода в другой статус?",
+    "options": [
+      "Вернуть c.status() до next()",
+      "Обернуть await next() в try/catch, изучить HTTPException и вернуть новый ответ с замещающим статусом",
+      "HTTPException в мидлваре поймать нельзя",
+      "Менять статусы может только onError"
+    ],
+    "correctIndex": 1,
+    "explanation": "Мидлвар может перехватить HTTPException из нижестоящего кода вокруг next() и подставить свой ответ.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "Какое тело видит клиент у выброшенного HTTPException по умолчанию?",
+    "options": [
+      "Всегда JSON-обёртку {error}",
+      "Исходный стек вызовов",
+      "Его сообщение (или стандартный текст статуса) как тело ответа со статусом исключения",
+      "Пустое тело, если не задан res"
+    ],
+    "correctIndex": 2,
+    "explanation": "Тело выброшенного HTTPException по умолчанию использует его сообщение при его статусе.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Проходит ли выброшенный внутри совпавшего обработчика HTTPException(404) через notFound?",
+    "options": [
+      "Да, notFound оформляет все ответы 404",
+      "Оба выполняются, и побеждает notFound",
+      "Он полностью обходит обработку ошибок",
+      "Нет, выброшенные ошибки идут в onError (или в обработку по умолчанию); notFound — только для несовпавших маршрутов"
+    ],
+    "correctIndex": 3,
+    "explanation": "Выброшенные 404 идут через onError или обработку по умолчанию; notFound предназначен только для несовпавших маршрутов.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "Что полезного стоит прежде всего учесть в пользовательском onError?",
+    "options": [
+      "Если err — это HTTPException, вернуть его getResponse(), чтобы задуманные статусы и тела не превращались в обычные 500",
+      "Оформлять каждую ошибку как 500 с err.message",
+      "Снова выбрасывать HTTPException маршрутизатору",
+      "Записать в журнал и вернуть c.text('ok')"
+    ],
+    "correctIndex": 0,
+    "explanation": "Особый случай для HTTPException сохраняет задуманные статусы и тела вместо сплющивания в 500.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Когда выбрасывать HTTPException предпочтительнее, чем напрямую возвращать ответ с ошибкой?",
+    "options": [
+      "Всегда — обработчикам никогда нельзя возвращать ответы с ошибками",
+      "Когда ошибка должна пройти через централизованное оформление и журналирование в onError, а не через особые тела в каждом обработчике",
+      "Только для ошибок 500",
+      "HTTPException обязателен для ответов 404"
+    ],
+    "correctIndex": 1,
+    "explanation": "Выброс позволяет одному onError единообразно оформлять и записывать в журнал все такие ошибки.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Как включить в ответ с ошибкой текущий идентификатор запроса?",
+    "options": [
+      "Выбросить идентификатор только как сообщение ошибки",
+      "Для идентификаторов запросов нужны cookies",
+      "Заранее сохранить идентификатор в контексте, а затем прочитать его в onError в ответ с ошибкой",
+      "onError не может обращаться к переменным контекста"
+    ],
+    "correctIndex": 2,
+    "explanation": "Идентификатор запроса, сохранённый в контексте, позволяет onError привязать ответы с ошибками к журналам запросов.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "Что будет, если пользовательский обработчик onError сам выбросит ошибку?",
+    "options": [
+      "Исходная ошибка всегда будет выброшена снова",
+      "Клиент получит пустой 200",
+      "Процесс завершится аварийно",
+      "Hono вместо распространения неудачи оформителя вернётся к ответу по умолчанию со статусом 500"
+    ],
+    "correctIndex": 3,
+    "explanation": "Если onError сам выбросит ошибку, Hono вернётся к ответу по умолчанию со статусом 500.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "testing"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "Что пользовательский обработчик notFound должен сделать со статусом?",
+    "options": [
+      "Явно задать 404 (например, c.json({...}, 404)), поскольку помощники контекста по умолчанию дают 200",
+      "Hono насильно задаёт ответам notFound статус 404",
+      "Любой помощник статуса по умолчанию даёт там 404",
+      "notFound не может менять статус"
+    ],
+    "correctIndex": 0,
+    "explanation": "Помощники контекста по умолчанию дают 200, поэтому пользовательский notFound должен явно задать 404.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "В чём практическая разница между возвратом c.json({...}, 404) и выбросом HTTPException(404) в обработчике?",
+    "options": [
+      "В любой конфигурации приложения они тождественны",
+      "Выброс полностью обходит onError",
+      "Возврат ответа всё равно запускает onError",
+      "Возврат отвечает напрямую из этого обработчика, а выброс направляет ошибку через централизованное оформление и журналирование в onError"
+    ],
+    "correctIndex": 3,
+    "explanation": "Прямые возвраты локальны, а выброшенные HTTPException централизуют оформление и журналирование в onError.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "practical",
+    "question": "```\napp.get('/blog/:slug{[a-z-]+}', (c) => c.text(c.req.param('slug')))\n```\nЗапрос GET /blog/hello-world вернёт какое тело?",
+    "options": [
+      "hello",
+      "hello-world",
+      "404, поскольку дефисы в параметрах не допускаются",
+      "{\"slug\":\"hello-world\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Строчные буквы и дефисы удовлетворяют [a-z-]+, поэтому параметр slug захватывает hello-world.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "practical",
+    "question": "```\napp.get('/n/:id{[0-9]+}', (c) => c.json({ id: c.req.param('id') }))\n```\nЗапрос GET /n/0042 вернёт какой JSON?",
+    "options": [
+      "{\"id\":42}",
+      "{\"id\":\"42\"}",
+      "{\"id\":\"0042\"} (ведущие нули сохранены как строка)",
+      "404, ведущие нули отклоняет регулярное выражение"
+    ],
+    "correctIndex": 2,
+    "explanation": "Параметры с регулярным выражением захватывают совпавший сегмент как строку, сохраняя ведущие нули.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "practical",
+    "question": "```\napp.get('/posts/:id?', (c) => c.text(String(c.req.param('id'))))\n```\nЗапрос GET /posts/9 вернёт какое тело?",
+    "options": [
+      "undefined",
+      "404",
+      "posts/9 newline",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Здесь необязательный параметр :id? присутствует и захватывает 9 как строку.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "practical",
+    "question": "```\napp.get('/files/*', (c) => c.text(c.req.param('*')))\n```\nЗапрос GET /files/a/b/c.txt вернёт какое тело?",
+    "options": [
+      "a/b/c.txt",
+      "Только c.txt",
+      "files/a/b/c.txt",
+      "\"a/b/c.txt\" с кавычками"
+    ],
+    "correctIndex": 0,
+    "explanation": "Завершающий подстановочный символ захватывает весь оставшийся суффикс, включая слэши.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "practical",
+    "question": "```\napp.get('/users/:id', byId)\napp.get('/users/new', fresh)\n```\nЗапрос GET /users/new обслуживает какой обработчик?",
+    "options": [
+      "byId, поскольку он зарегистрирован первым",
+      "fresh, литеральный сегмент конкретнее",
+      "byId, поскольку параметры побеждают литералы",
+      "Ни один; маршрутизатор конфликтует"
+    ],
+    "correctIndex": 1,
+    "explanation": "Литеральный сегмент побеждает сегмент-параметр независимо от порядка регистрации.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "practical",
+    "question": "```\nconst app = new Hono().basePath('/api')\napp.get('/items', (c) => c.text('listed'))\n```\nЗапрос GET /api/items вернёт какое тело?",
+    "options": [
+      "404, items находится в корне",
+      "items",
+      "listed",
+      "listed только под /api/items/"
+    ],
+    "correctIndex": 2,
+    "explanation": "basePath ставится перед каждым маршрутом, поэтому зарегистрированный путь — /api/items.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "practical",
+    "question": "```\napp.get('/files/:name', (c) => c.text(c.req.param('name')))\n```\nЗапрос GET /files/a%2Fb вернёт какое тело?",
+    "options": [
+      "a%2Fb дословно",
+      "a, а затем второй сегмент b",
+      "404, закодированные слэши никогда не совпадают",
+      "a/b"
+    ],
+    "correctIndex": 3,
+    "explanation": "%2F остаётся внутри одного сегмента при сопоставлении и декодируется в / в параметре.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "practical",
+    "question": "```\napp.get('/n/:id{[0-9]+}', (c) => c.text('ok'))\n```\nЗапрос GET /n/12a вернёт какой статус?",
+    "options": [
+      "404, регулярное выражение должно совпасть с целым сегментом",
+      "200 с id '12a'",
+      "200 с id '12', суффикс игнорируется",
+      "400 от маршрутизатора"
+    ],
+    "correctIndex": 0,
+    "explanation": "Регулярное выражение должно совпасть с целым сегментом, поэтому 12a не проходит и ни один маршрут не совпадает.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "practical",
+    "question": "```\napp.get('/posts/:id?', (c) => c.json({ id: c.req.param('id') }))\n```\nЗапрос GET /posts вернёт какое тело JSON?",
+    "options": [
+      "{\"id\":null}",
+      "{} (свойство undefined отбрасывается при сериализации JSON)",
+      "{\"id\":\"undefined\"}",
+      "{\"id\":\"\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Без сегмента id необязательный параметр равен undefined, который JSON опускает.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "practical",
+    "question": "```\nconst app = new Hono({ router: new SmartRouter({ routers: [new RegExpRouter(), new TrieRouter()] }) })\napp.get('/only-regex/:id{[0-9]+}', (c) => c.text(c.req.param('id')))\n```\nЗапрос GET /only-regex/77 на SmartRouter вернёт какое тело?",
+    "options": [
+      "404, SmartRouter не умеет параметры с регулярными выражениями",
+      "only-regex",
+      "77",
+      "Ошибку при старте"
+    ],
+    "correctIndex": 2,
+    "explanation": "SmartRouter обслуживает параметры с регулярными выражениями, поддерживаемые его бэкендом RegExpRouter.",
+    "docUrl": "https://hono.dev/docs/concepts/routers",
+    "topics": [
+      "routing",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.body('created', 201, { 'X-Made': 'yes' }))\n```\nЗапрос GET / вернёт какой статус и заголовок?",
+    "options": [
+      "200 с X-Made: yes",
+      "201 с X-Made: yes",
+      "201 без пользовательского заголовка",
+      "200, а тело 'created' — как заголовок"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.body(body, status, headers) строит ответ ровно с этими значениями.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "practical",
+    "question": "```\napp.get('/old', (c) => c.redirect('/new', 301))\n```\nЗапрос GET /old вернёт какой статус и Location?",
+    "options": [
+      "302 с Location: /new",
+      "200 с телом /new",
+      "301 с Location: /new",
+      "301 без заголовка Location"
+    ],
+    "correctIndex": 2,
+    "explanation": "c.redirect(url, 301) даёт постоянное перенаправление на заданный Location.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.header('X-Tag', 'one'); c.header('X-Tag', 'two', { append: true }); await next() })\napp.get('/', (c) => c.text('ok'))\n```\nЗаголовок X-Tag в ответе будет содержать что?",
+    "options": [
+      "Только two, первый был заменён",
+      "Только one, append игнорируется",
+      "Ошибку, дублирующиеся заголовки выбрасывают",
+      "one, two (оба добавленных значения)"
+    ],
+    "correctIndex": 3,
+    "explanation": "append:true добавляет второе значение заголовка вместо замены первого.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { c.status(202); return c.body('accepted') })\n```\nЗапрос GET / вернёт какой статус и тело?",
+    "options": [
+      "202 с телом accepted",
+      "200 с телом accepted",
+      "202 с пустым телом",
+      "204 с телом accepted"
+    ],
+    "correctIndex": 0,
+    "explanation": "c.status() заранее задаёт статус, используемый следующим вызовом c.body().",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "handlers"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.json({ v: c.get('missing') }))\n```\nЗапрос GET / вернёт какое тело JSON?",
+    "options": [
+      "{\"v\":undefined}",
+      "{} (значения undefined опускаются)",
+      "{\"v\":null}",
+      "{\"v\":\"missing\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Сериализация JSON опускает свойства, чьё значение равно undefined.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.json(null))\n```\nЗапрос GET / вернёт какое тело и тип содержимого?",
+    "options": [
+      "Пустое тело",
+      "400, null не является допустимыми данными JSON",
+      "Тело JSON null с типом содержимого application/json",
+      "text/plain и null"
+    ],
+    "correctIndex": 2,
+    "explanation": "null — допустимые данные JSON и сериализуется в тело null.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.header('X-Request-Id', 'r-1'); await next() })\napp.get('/', (c) => c.json({ ok: true }, 201))\n```\nОтвет на GET / будет включать какие заголовки?",
+    "options": [
+      "Только Content-Type, заранее заданные заголовки отбрасываются",
+      "Только X-Request-Id, c.json заменяет все заголовки",
+      "Статус 200, заранее заданные заголовки его сбрасывают",
+      "X-Request-Id: r-1 и тип содержимого JSON со статусом 201"
+    ],
+    "correctIndex": 3,
+    "explanation": "Заранее заданные заголовки сливаются с ответами обработчика наряду с собственными типом содержимого и статусом c.json.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text('hi', 200, { 'X-A': '1' }))\n```\nЗапрос GET / вернёт какой заголовок помимо тела hi?",
+    "options": [
+      "X-A: 1",
+      "Никакого пользовательского заголовка; text() игнорирует третий аргумент",
+      "Content-Type: application/json",
+      "Location: hi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Третий аргумент c.text — объект заголовков, сливаемый с ответом.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { await next(); c.res = c.text('wrapped', 201) })\napp.get('/', (c) => c.text('inner'))\n```\nЗапрос GET / в итоге вернёт какое тело и статус?",
+    "options": [
+      "inner со статусом 201",
+      "wrapped со статусом 201",
+      "Соединённое wrappedinner",
+      "inner со статусом 200, переназначение игнорируется"
+    ],
+    "correctIndex": 1,
+    "explanation": "Переназначение c.res после next() полностью заменяет нижестоящий ответ.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.newResponse(null, 204))\n```\nЗапрос GET / вернёт какой статус и тело?",
+    "options": [
+      "200 с телом null",
+      "204 с телом 'null'",
+      "204 с пустым телом",
+      "500, для newResponse нужно тело"
+    ],
+    "correctIndex": 2,
+    "explanation": "newResponse(null, 204) даёт пустой ответ 204.",
+    "docUrl": "https://hono.dev/docs/api/context",
+    "topics": [
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "practical",
+    "question": "```\napp.use('/api/*', counter)\napp.get('/api/x', h)\napp.get('/apix', h)\n```\nУвеличит ли счётчик запрос GET /apix?",
+    "options": [
+      "Да, любой путь, начинающийся с символов /api, совпадает",
+      "Нет, /api/* ограничен путями под /api/, а не /apix",
+      "Да, подстановочное сопоставление основано на подстроках",
+      "Увеличит его только POST /apix"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ограниченный мидлвар /api/* работает только под /api/, а не для пути /apix.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "practical",
+    "question": "```\nconst limit = bodyLimit({ maxSize: 1024 })\napp.post('/up', limit, (c) => c.text('stored'))\n```\nЧто получит POST с телом ровно в 1024 байта?",
+    "options": [
+      "413, предел исключителен",
+      "401 от bodyLimit",
+      "Обработчик запустится и вернёт stored",
+      "Тело будет урезано по размеру"
+    ],
+    "correctIndex": 2,
+    "explanation": "Тело ровно в maxSize укладывается в предел, поэтому обработчик запускается.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { await next(); c.res.headers.append('X-Order', c.res.status === 404 ? 'missing' : 'found') })\napp.get('/here', (c) => c.text('ok'))\n```\nЗапрос GET /here получит X-Order с каким значением?",
+    "options": [
+      "missing",
+      "Без заголовка X-Order",
+      "404",
+      "found"
+    ],
+    "correctIndex": 3,
+    "explanation": "Код после next() видит нижестоящий статус 200 и помечает его как found.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "practical",
+    "question": "```\napp.use(a, b)\n// a appends 'a' to X-Chain after next(); b appends 'b' after next()\napp.get('/', h)\n```\nКаков итоговый порядок добавления в X-Chain при GET /?",
+    "options": [
+      "Сначала b, затем a на пути наружу (внутренний код после next() выполняется первым)",
+      "На пути наружу сначала a, затем b",
+      "Только в порядке регистрации: a, затем b",
+      "Добавляется только b"
+    ],
+    "correctIndex": 0,
+    "explanation": "На пути наружу внутренний код мидлваров после next() выполняется раньше внешнего.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { try { await next() } catch { return c.json({ error: 'upstream broke' }, 502) } })\napp.get('/', () => { throw new Error('db') })\n```\nЗапрос GET / вернёт какой ответ?",
+    "options": [
+      "500 от onError по умолчанию",
+      "502 с телом JSON upstream broke",
+      "200 с пустым телом",
+      "Объект Error, сериализованный в JSON"
+    ],
+    "correctIndex": 1,
+    "explanation": "Перехват выброса из нижестоящего кода позволяет мидлвару ответить своим ответом 502.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "practical",
+    "question": "```\napp.use((c, next) => next())\napp.get('/', (c) => c.text('plain'))\n```\nЗапрос GET / вернёт какое тело?",
+    "options": [
+      "500, мидлвар должен быть async",
+      "401, next() без await блокирует",
+      "plain (синхронный проходной мидлвар допустим)",
+      "Пустое тело"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обычный синхронный мидлвар, вызывающий next(), допустим и пропускает запрос дальше.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "handlers"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "practical",
+    "question": "```\nconst tag = createMiddleware<{ Variables: { role: string } }>(async (c, next) => { c.set('role', 'editor'); await next() })\napp.use(tag)\napp.get('/', (c) => c.text(c.var.role))\n```\nЗапрос GET / вернёт какое тело (и откуда взялась типизация)?",
+    "options": [
+      "undefined, фабрики не типизируют Variables",
+      "500 на этапе компиляции",
+      "role как значение заголовка",
+      "editor, типизированный через дженерик Variables у createMiddleware"
+    ],
+    "correctIndex": 3,
+    "explanation": "Дженерик Variables у createMiddleware типизирует c.set и c.var между мидлваром и обработчиком.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { const res = await next(); return c.text('replaced', 200) })\napp.get('/', (c) => c.text('original'))\n```\nКакое тело получит клиент GET /?",
+    "options": [
+      "replaced",
+      "original",
+      "replacedoriginal",
+      "Пустое тело, возвращённые ответы игнорируются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Response, возвращённый после next(), заменяет тело нижестоящего ответа.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "practical",
+    "question": "```\napp.use('/admin/*', guard)\napp.get('/admin/panel', (c) => c.text('panel'))\napp.get('/admin', (c) => c.text('admin home'))\n```\nЕсли guard считает запросы, запустит ли его GET /admin (без завершающего сегмента)?",
+    "options": [
+      "Да, /admin/* также совпадает с голым /admin",
+      "Нет, '/admin/*' ограничивает мидлвар путями под /admin/, а не самим /admin",
+      "Только если guard сам вызовет next()",
+      "Область мидлвара не влияет на голые пути"
+    ],
+    "correctIndex": 1,
+    "explanation": "/admin/* требует слэш и дальнейший путь, поэтому голый /admin вне области.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.header('X-Outer', 'set'); await next() })\napp.use(async (c, next) => c.text('halt', 403))\napp.get('/', (c) => c.text('never'))\n```\nЗапрос GET / вернёт какой статус и тело, а также X-Outer?",
+    "options": [
+      "200 never",
+      "403 halt без X-Outer",
+      "403 halt, с X-Outer: set, заранее заданным до next()",
+      "500, внутренний мидлвар должен вызвать next()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Заголовки, заданные до next(), сохраняются при ответе с коротким замыканием внутреннего мидлвара.",
+    "docUrl": "https://hono.dev/docs/concepts/middleware",
+    "topics": [
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "practical",
+    "question": "```\napp.options('/res', (c) => c.text('options-ok'))\n```\nЗапрос OPTIONS /res вернёт какое тело?",
+    "options": [
+      "404, маршруты OPTIONS зарегистрировать нельзя",
+      "options-ok",
+      "pong от обработчика по умолчанию",
+      "405 без тела"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.options регистрирует обработчик специально для запросов OPTIONS.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "practical",
+    "question": "```\napp.get('/multi', first, second)\n// first: c.set('who', 'first'); await next()\n// second: return c.text(c.get('who'))\n```\nЗапрос GET /multi вернёт какое тело?",
+    "options": [
+      "second",
+      "firstsecond",
+      "first",
+      "500, обработчики нельзя связывать цепочкой"
+    ],
+    "correctIndex": 2,
+    "explanation": "Связанные в цепочку обработчики маршрута выполняются по порядку, обмениваясь переменными контекста через next().",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "practical",
+    "question": "```\napp.all('/ping2', (c) => c.text(c.req.method))\n```\nЗапрос DELETE /ping2 вернёт какое тело?",
+    "options": [
+      "ping2",
+      "404",
+      "Ошибку «метод не разрешён»",
+      "DELETE"
+    ],
+    "correctIndex": 3,
+    "explanation": "app.all совпадает с любым методом, поэтому DELETE доходит до обработчика и возвращает DELETE.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "practical",
+    "question": "```\napp.on('PURGE', '/cache', (c) => c.text('purged'))\n```\nЧто вернёт запрос PURGE /cache?",
+    "options": [
+      "purged",
+      "404, пользовательские методы не могут совпадать",
+      "purged только для GET",
+      "405, метод не разрешён"
+    ],
+    "correctIndex": 0,
+    "explanation": "app.on принимает пользовательские строки методов, такие как PURGE.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "practical",
+    "question": "```\napp.post('/make', (c) => new Response('made', { status: 202, headers: { 'X-M': '1' } }))\n```\nЗапрос POST /make вернёт какой статус и заголовок?",
+    "options": [
+      "200 без пользовательского заголовка",
+      "202 с X-M: 1",
+      "202 без X-M, поскольку обычные Response отбрасывают заголовки",
+      "500, обработчики должны возвращать помощники c.*"
+    ],
+    "correctIndex": 1,
+    "explanation": "Обработчик может вернуть напрямую созданный Response с выбранными статусом и заголовками.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "practical",
+    "question": "```\nconst inner = (c) => c.json({ via: 'inner' }, 201)\napp.get('/outer', (c) => inner(c))\n```\nЗапрос GET /outer вернёт какое тело и статус?",
+    "options": [
+      "200 с пустым телом",
+      "500, делегирование не разрешено",
+      "{\"via\":\"inner\"} со статусом 201",
+      "{\"via\":\"outer\"}"
+    ],
+    "correctIndex": 2,
+    "explanation": "Делегирование другой функции-обработчику возвращает Response этого обработчика как результат.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "practical",
+    "question": "```\napp.get('/calc', async (c) => { const v = await Promise.resolve(20 + 1); return c.json({ v }) })\n```\nЗапрос GET /calc вернёт какой JSON?",
+    "options": [
+      "{\"v\":20}",
+      "{\"v\":\"21\"} строкой",
+      "[object Promise]",
+      "{\"v\":21}"
+    ],
+    "correctIndex": 3,
+    "explanation": "Async-обработчик дожидается значения 21, прежде чем строить свой ответ JSON.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "context"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "practical",
+    "question": "```\napp.head('/thing', (c) => c.text('should-not-show'))\napp.get('/thing', (c) => c.text('get-body'))\n```\nКакая регистрация обрабатывает HEAD /thing?",
+    "options": [
+      "Явный обработчик HEAD (его тело вырезается по HTTP-семантике)",
+      "Обработчик GET, регистрации HEAD игнорируются",
+      "404, HEAD зарегистрировать нельзя",
+      "Оба обработчика выполняются, и тела соединяются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Явная регистрация HEAD имеет приоритет для запросов HEAD над маршрутом GET.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "practical",
+    "question": "```\napp.patch('/items/:id', (c) => c.json({ id: c.req.param('id'), patched: true }))\n```\nЗапрос PATCH /items/p9 вернёт какой JSON?",
+    "options": [
+      "{\"id\":9,\"patched\":true}",
+      "{\"id\":\"p9\",\"patched\":true}",
+      "Только {\"patched\":true}",
+      "404, для PATCH нужен app.on"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.patch регистрирует обработчик PATCH, и параметр приходит строкой p9.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "practical",
+    "question": "```\napp.put('/doc2', (c) => c.text('put-saved'))\n```\nЗапрос PUT /doc2 вернёт какое тело?",
+    "options": [
+      "404, для PUT нужен app.on",
+      "405, метод не разрешён",
+      "put-saved",
+      "put-saved только для PATCH"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.put регистрирует обработчик PUT напрямую, без потребности в app.on.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "practical",
+    "question": "```\napp.post('/join', async (c) => { const b = await c.req.parseBody({ all: true }); return c.json({ tags: b.tags }) })\n// Content-Type: application/x-www-form-urlencoded, body: tags=a&tags=b\n```\nОбработчик вернёт какой JSON?",
+    "options": [
+      "{\"tags\":\"a\"}",
+      "{\"tags\":[\"a\",\"b\"]}",
+      "{\"tags\":\"a,b\"}",
+      "{\"tags\":[\"tags=a\",\"tags=b\"]}"
+    ],
+    "correctIndex": 1,
+    "explanation": "parseBody({all:true}) собирает повторяющиеся поля в массивы под их именами.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "practical",
+    "question": "```\napp.get('/q2', (c) => c.json({ q: c.req.query('q') }))\n```\nЗапрос GET /q2 (без строки запроса) вернёт какой JSON?",
+    "options": [
+      "{\"q\":null}",
+      "{\"q\":\"\"}",
+      "{} (undefined опускается)",
+      "{\"q\":\"undefined\"}"
+    ],
+    "correctIndex": 2,
+    "explanation": "Отсутствующее значение строки запроса — это undefined, который сериализация JSON опускает.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "practical",
+    "question": "```\napp.get('/t', (c) => c.text(c.req.query('tag')))\n```\nЗапрос GET /t?tag=a&tag=b вернёт какое тело?",
+    "options": [
+      "a,b",
+      "b",
+      "Массив, напечатанный как a,b со скобками",
+      "a (query() возвращает первое значение; queries() возвращает все)"
+    ],
+    "correctIndex": 3,
+    "explanation": "query(name) возвращает первое повторяющееся значение; queries(name) возвращает все значения.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "practical",
+    "question": "```\napp.post('/rev', async (c) => { const t = await c.req.text(); return c.text([...t].reverse().join('')) })\n// body: hono\n```\nТело ответа — какое?",
+    "options": [
+      "onoh",
+      "hono",
+      "Error: body already used",
+      "{}"
+    ],
+    "correctIndex": 0,
+    "explanation": "Чтение тела как текста даёт сырую строку, которую обработчик разворачивает.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "practical",
+    "question": "```\napp.post('/arr', async (c) => { const b = await c.req.json(); return c.json({ len: b.length }) })\n// Content-Type: application/json, body: [1,2,3]\n```\nJSON ответа — какой?",
+    "options": [
+      "{\"len\":1}",
+      "{\"len\":3}",
+      "500, массивы не являются допустимыми телами JSON",
+      "Отражённый [1,2,3]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Тела JSON-массивов разбираются через c.req.json() так же, как объекты.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "practical",
+    "question": "```\napp.get('/where', (c) => c.json({ path: c.req.path, method: c.req.method }))\n```\nЗапрос GET /where?x=1 вернёт какой JSON?",
+    "options": [
+      "{\"path\":\"/where?x=1\",\"method\":\"GET\"}",
+      "{\"path\":\"where\",\"method\":\"get\"}",
+      "{\"path\":\"/where\",\"method\":\"GET\"}",
+      "{\"url\":\"/where\",\"method\":\"GET\"}"
+    ],
+    "correctIndex": 2,
+    "explanation": "path исключает строку запроса, а method — метод запроса в верхнем регистре.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "practical",
+    "question": "```\napp.get('/r/:region/c/:city', (c) => c.json(c.req.param()))\n```\nЗапрос GET /r/eu/c/oslo вернёт какой JSON?",
+    "options": [
+      "Только {\"region\":\"eu\"}",
+      "[\"eu\",\"oslo\"]",
+      "{\"0\":\"eu\",\"1\":\"oslo\"}",
+      "{\"region\":\"eu\",\"city\":\"oslo\"}"
+    ],
+    "correctIndex": 3,
+    "explanation": "param() без аргумента возвращает все захваченные параметры по именам.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "routing"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "practical",
+    "question": "```\napp.post('/clone2', async (c) => { const raw = c.req.raw.clone(); const text = await raw.text(); const parsed = await c.req.json(); return c.json({ same: text === JSON.stringify(parsed), n: parsed.n }) })\n// body: {\"n\":8} as application/json\n```\nJSON ответа — какой?",
+    "options": [
+      "{\"same\":true,\"n\":8}",
+      "{\"same\":false,\"n\":8}",
+      "Ошибка: тело уже использовано",
+      "{\"same\":true} без n"
+    ],
+    "correctIndex": 0,
+    "explanation": "Клонирование позволяет прочитать из одного тела и сырой текст, и разобранный JSON.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "context"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "practical",
+    "question": "```\napp.get('/auth-echo', (c) => c.text(c.req.header('authorization')))\n```\nЗапрос с заголовком `Authorization: Bearer tok` вернёт какое тело?",
+    "options": [
+      "undefined, имена заголовков чувствительны к регистру",
+      "Bearer tok",
+      "Authorization",
+      "Только tok, схема вырезана"
+    ],
+    "correctIndex": 1,
+    "explanation": "Поиск заголовка нечувствителен к регистру, поэтому authorization читает значение Authorization.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "authentication"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "practical",
+    "question": "```\napp.post('/form2', async (c) => { const b = await c.req.parseBody(); return c.json({ name: b.name }) })\n// multipart form with field name=kiwi\n```\nJSON ответа — какой?",
+    "options": [
+      "{\"name\":\"multipart/form-data\"}",
+      "500, для parseBody нужен валидатор",
+      "{\"name\":\"kiwi\"}",
+      "{\"name\":null}"
+    ],
+    "correctIndex": 2,
+    "explanation": "parseBody разбирает поля multipart в объект, доступный обработчику.",
+    "docUrl": "https://hono.dev/docs/api/request",
+    "topics": [
+      "request-and-response",
+      "validators"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "practical",
+    "question": "```\napp.post('/u', zValidator('json', z.object({ name: z.string() })), (c) => c.json(c.req.valid('json')))\n// body: {\"name\":\"ada\",\"admin\":true}\n```\nОбработчик вернёт какой JSON?",
+    "options": [
+      "{\"name\":\"ada\",\"admin\":true}",
+      "{\"name\":\"ada\"} (неизвестные ключи вырезаются)",
+      "400, неизвестные ключи отклоняются",
+      "{\"admin\":true}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zod по умолчанию вырезает неизвестные ключи, поэтому до valid('json') доходят только поля схемы.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "practical",
+    "question": "```\napp.get('/s', zValidator('query', z.object({ q: z.string().trim().toLowerCase() })), (c) => c.json(c.req.valid('query')))\n```\nЗапрос GET /s?q=%20Hi%20 вернёт какой JSON?",
+    "options": [
+      "{\"q\":\" Hi \"}",
+      "{\"q\":\"Hi\"}",
+      "{\"q\":\"hi\"}",
+      "400, trim — синтаксис запроса, а не обрезка"
+    ],
+    "correctIndex": 2,
+    "explanation": "trim().toLowerCase() преобразуют строку запроса во время проверки и дают hi.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "practical",
+    "question": "```\nconst hook = (result, c) => !result.success ? c.json({ errors: result.error.issues.map(i => i.path.join('.')) }, 422) : undefined\napp.post('/pw', zValidator('json', z.object({ a: z.string(), b: z.string() }).refine(v => v.a === v.b), hook), (c) => c.text('ok'))\n// body: {\"a\":\"x\",\"b\":\"y\"}\n```\nЗапрос POST /pw вернёт какой статус и тело?",
+    "options": [
+      "400 с телом Zod по умолчанию",
+      "200 ok, refine выполняется только в обработчиках",
+      "500 от хука",
+      "422 с массивом errors, называющим неудавшееся поле"
+    ],
+    "correctIndex": 3,
+    "explanation": "Хук refine отображает межполевую неудачу на пользовательский ответ 422 с errors.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "practical",
+    "question": "```\napp.get('/hdr', validator('header', (v, c) => v['x-token'] ? v : c.json({ error: 'no token' }, 401)), (c) => c.text('in'))\n```\nЗапрос GET /hdr с заголовком `X-Token: abc` вернёт что?",
+    "options": [
+      "in (ключи заголовков читаются без учёта регистра)",
+      "401 no token",
+      "400 missing id",
+      "500, X-Token не является допустимым ключом заголовка"
+    ],
+    "correctIndex": 0,
+    "explanation": "Цели заголовков читаются без учёта регистра, поэтому X-Token удовлетворяет полю схемы x-token.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "practical",
+    "question": "```\napp.post('/opt', zValidator('json', z.object({ nick: z.string().optional() })), (c) => c.json(c.req.valid('json')))\n// body: {}\n```\nОбработчик вернёт какой JSON?",
+    "options": [
+      "{\"nick\":null}",
+      "{}",
+      "400, nick обязателен",
+      "{\"nick\":\"undefined\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Необязательное поле может отсутствовать; разобранный объект его просто опускает.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "practical",
+    "question": "```\napp.get('/col', zValidator('cookie', z.object({ theme: z.enum(['light','dark']).catch('light') })), (c) => c.text(c.req.valid('cookie').theme))\n```\nЗапрос с Cookie: theme=neon вернёт какое тело?",
+    "options": [
+      "neon",
+      "400 с ошибкой проверки",
+      "light (запасное значение catch заменяет недопустимое значение перечисления)",
+      "dark"
+    ],
+    "correctIndex": 2,
+    "explanation": "catch() заменяет недопустимое значение cookie-перечисления запасным light.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "cookies"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "practical",
+    "question": "```\napp.get('/item/:id', zValidator('param', z.object({ id: z.string().uuid() })), (c) => c.text(c.req.valid('param').id))\n```\nЗапрос GET /item/not-a-uuid вернёт какой статус?",
+    "options": [
+      "200 с not-a-uuid",
+      "404 от маршрутизатора",
+      "500",
+      "400 (неудача валидатора по умолчанию)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Схема параметра uuid отклоняет not-a-uuid с обычной неудачей 400.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "routing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "practical",
+    "question": "```\napp.post('/up2', zValidator('form', z.object({ title: z.string(), file: z.instanceof(File) })), (c) => c.text(c.req.valid('form').title))\n// multipart with title=t and a file part\n```\nОбработчик вернёт какое тело?",
+    "options": [
+      "t",
+      "multipart",
+      "400, валидаторы форм не принимают файлы",
+      "Объект File, преобразованный в строку"
+    ],
+    "correctIndex": 0,
+    "explanation": "Схема формы проверяет части title и File, а затем valid('form') открывает title.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "practical",
+    "question": "```\napp.get('/tags', zValidator('query', z.object({ tag: z.array(z.string()) })), (c) => c.json(c.req.valid('query')))\n```\nЗапрос GET /tags?tag=a&tag=b вернёт какой JSON?",
+    "options": [
+      "{\"tag\":\"a\"}",
+      "{\"tag\":[\"a\",\"b\"]}",
+      "400, повторяющиеся ключи недопустимы",
+      "{\"tag\":\"a,b\"}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Повторяющиеся ключи строки запроса проверяются по схеме массива как [a, b].",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "practical",
+    "question": "```\napp.post('/num', zValidator('json', z.object({ code: z.string().transform(s => s.length) })), (c) => c.json(c.req.valid('json')))\n// body: {\"code\":\"abcd\"}\n```\nОбработчик вернёт какой JSON?",
+    "options": [
+      "{\"code\":\"abcd\"}",
+      "{\"code\":\"4\"}",
+      "{\"code\":4}",
+      "400, преобразования в схемах не разрешены"
+    ],
+    "correctIndex": 2,
+    "explanation": "transform() преобразует строку в выход схемы, поэтому code приходит как длина 4.",
+    "docUrl": "https://hono.dev/docs/guides/validation",
+    "topics": [
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://api.test')\nawait client.items[':id'].$patch({ param: { id: '8' }, json: { name: 'new' } })\n```\nКакой запрос будет отправлен?",
+    "options": [
+      "POST /items/8 со строкой запроса name=new",
+      "PATCH /items/8 с телом JSON {name:'new'}",
+      "PATCH /items с id в теле",
+      "GET /items/8"
+    ],
+    "correctIndex": 1,
+    "explanation": "$patch отправляет PATCH с подстановкой параметра пути и телом json на /items/8.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "handlers"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "practical",
+    "question": "```\nconst url = client.search.$url({ query: { q: 'a b', page: 2 } })\n```\nЧто такое url и был ли выполнен fetch?",
+    "options": [
+      "Загруженный Response для /search",
+      "Только базовый URL, строку запроса $url() игнорирует",
+      "URL для /search с q и page в строке запроса, и fetch не выполнялся",
+      "Путь без кодирования строки запроса"
+    ],
+    "correctIndex": 2,
+    "explanation": "$url только строит URL (с кодированием строки запроса) и не выполняет fetch.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing",
+      "testing"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "practical",
+    "question": "```\nconst fetch = async () => { throw new TypeError('down') }\nconst client = hc<AppType>('http://h', { fetch })\nawait client.ping.$get()\n```\nЧто сделает дожидающийся вызов?",
+    "options": [
+      "Разрешится в Response со статусом 503",
+      "Разрешится в {ok:false}",
+      "Повторит запрос глобальным fetch",
+      "Отклонится с TypeError: down"
+    ],
+    "correctIndex": 3,
+    "explanation": "Пользовательский fetch, выбрасывающий ошибку, заставляет нижестоящий запрос отклониться и роняет промис hc.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://h/api')\nawait client.$get()\n```\nДля корневого маршрута сервера GET / какой URL будет запрошен?",
+    "options": [
+      "http://h/api/ (сам базовый URL, корень подключённого клиента)",
+      "http://h/api/$get",
+      "http://h/ без пути",
+      "Выбросит ошибку: корневым маршрутам нужен сегмент"
+    ],
+    "correctIndex": 0,
+    "explanation": "Корневые маршруты вызывают как client.$get() на базовом URL клиента.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "practical",
+    "question": "```\nconst res = await client.audit[':id'].events.$get({ param: { id: '42' } })\n```\nКакой URL будет запрошен?",
+    "options": [
+      "/audit/events/42",
+      "/audit/42/events на базовом URL клиента",
+      "/42/audit/events",
+      "Буквальный /audit/:id/events"
+    ],
+    "correctIndex": 1,
+    "explanation": "Вложенные свойства клиента повторяют сегменты пути: /audit/42/events.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "routing"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "practical",
+    "question": "```\nawait client.list.$get({ query: { tag: ['a', 'b'] } })\n```\nКакой будет отправленная строка запроса?",
+    "options": [
+      "?tag=a,b",
+      "?tag=%5B%22a%22%2C%22b%22%5D",
+      "?tag=a&tag=b",
+      "?tag=a&tag=b&tag="
+    ],
+    "correctIndex": 2,
+    "explanation": "Массивные значения строки запроса сериализуются повторяющимися ключами ?tag=a&tag=b.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "practical",
+    "question": "```\nconst res = await client.me.$get()\n// server responds 401 { error: 'expired' }\nif (!res.ok) { const e = await res.json(); return e.error }\n```\nКакое значение вернёт ветка?",
+    "options": [
+      "me",
+      "401",
+      "Ничего: hc выбрасывает ошибку при не-2xx",
+      "expired"
+    ],
+    "correctIndex": 3,
+    "explanation": "Входные данные param, query и json объединяются в одном аргументе вызова hc.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "authentication"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://h', { headers: { 'X-App': 'billing' } })\nawait client.invoices.$get()\n```\nЗапрос уйдёт на /invoices с каким заголовком?",
+    "options": [
+      "X-App: billing",
+      "Authorization: billing",
+      "X-App: invoices",
+      "Без заголовков, опции hc существуют только для типов"
+    ],
+    "correctIndex": 0,
+    "explanation": "Заголовки при создании клиента отправляются с каждым запросом этого клиента.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "practical",
+    "question": "```\nexport const route = new Hono().post('/profile', zValidator('json', schema), h).get('/profile', h2)\nexport type Route = typeof route\nconst res = await hc<Route>('http://h').profile.$post({ json: { name: 'x' } })\n```\nЧто такое res?",
+    "options": [
+      "Объект, возвращённый обработчиком напрямую",
+      "Стандартный Response на POST, где res.ok отражает его статус",
+      "Строковый URL",
+      "undefined, пока сервер не типизирует res.json()"
+    ],
+    "correctIndex": 1,
+    "explanation": "hc возвращает стандартный Response, чьи ok и статус отражают результат POST.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "handlers"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "practical",
+    "question": "```\nconst client = hc<AppType>('http://h', { fetch: async (input, init) => app.request(input, init) })\nconst res = await client.ping.$get()\n```\nКуда попадёт запрос ping?",
+    "options": [
+      "В настоящее TCP-соединение с h",
+      "Нигде: пользовательский fetch отключает маршрутизацию",
+      "В обработку fetch внутрипроцессного приложения, без настоящей сети",
+      "В 404 от глобального fetch"
+    ],
+    "correctIndex": 2,
+    "explanation": "Пользовательский fetch, делегирующий в app.request, удерживает вызовы внутри процесса без сети.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "rpc-client",
+      "testing",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "practical",
+    "question": "```\nconst app = new Hono<{ Variables: { userId: string } }>()\napp.get('/', (c) => c.text(c.var.userName))\n```\nЧто произойдёт при проверке типов этого файла?",
+    "options": [
+      "Он скомпилируется и во время выполнения вернёт 'undefined'",
+      "Ошибка компиляции: userName не является объявленной переменной Variables",
+      "Variables разрешает доступ к любому свойству",
+      "c.var переходит к типизации c.get('userName')"
+    ],
+    "correctIndex": 1,
+    "explanation": "Обращение к необъявленному свойству Variables — ошибка компиляции в типизированных обработчиках.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "practical",
+    "question": "```\nconst app = new Hono<{ Bindings: { KV?: KVNamespace } }>()\napp.get('/', async (c) => { const v = await c.env.KV?.get('k'); return c.text(v ?? 'none') })\n```\nЗапрос GET / без переданной привязки KV вернёт какое тело?",
+    "options": [
+      "k",
+      "500, к необязательным привязкам обращаться нельзя",
+      "none",
+      "undefined как текст тела"
+    ],
+    "correctIndex": 2,
+    "explanation": "Необязательные Bindings требуют сужения; при отсутствии KV запасное значение ?? даёт none.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "practical",
+    "question": "```\nimport type { Context } from 'hono'\ntype E = { Variables: { traceId: string } }\nconst handler = (c: Context<E>) => c.text(c.var.traceId)\napp.get('/t', handler)\n```\nЧто даёт аннотация Context<E>?",
+    "options": [
+      "Экземпляр Context во время выполнения",
+      "Регистрацию маршрута",
+      "Автоматический порядок мидлваров",
+      "Типизированный c.var.traceId для обработчика, определённого вне экземпляра приложения"
+    ],
+    "correctIndex": 3,
+    "explanation": "Context<E> аннотирует отдельные обработчики, чтобы c.var типизировался из E.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "context",
+      "handlers"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "practical",
+    "question": "```\napp.get('/list', zValidator('query', z.object({ page: z.coerce.number() })), (c) => c.json({ page: c.req.valid('query').page, type: typeof c.req.valid('query').page }))\n```\nЗапрос GET /list?page=3 вернёт какой JSON?",
+    "options": [
+      "{\"page\":3,\"type\":\"number\"}",
+      "{\"page\":\"3\",\"type\":\"string\"}",
+      "{\"page\":3,\"type\":\"string\"}",
+      "400, числам строки запроса нужен ручной разбор"
+    ],
+    "correctIndex": 0,
+    "explanation": "z.coerce.number() делает valid('query').page числом и во время выполнения, и в типах.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "validators"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "practical",
+    "question": "```\napp.get('/shops/:shopId', (c) => c.text(c.req.param('shopName')))\n```\nЧто произойдёт на этапе проверки типов?",
+    "options": [
+      "Скомпилируется; неизвестные параметры возвращают undefined типа string",
+      "Ошибка компиляции: shopName не является параметром этого шаблона маршрута",
+      "Во время выполнения вернёт значение shopId",
+      "Во время выполнения 500 вместо ошибки типов"
+    ],
+    "correctIndex": 1,
+    "explanation": "Имена параметров выводятся из литерала шаблона маршрута, поэтому shopName даёт ошибку.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "routing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "practical",
+    "question": "```\nconst mw = createMiddleware<{ Variables: { n: number } }>(async (c, next) => { c.set('n', 41); await next() })\napp.use(mw)\napp.get('/', (c) => c.json({ n: c.var.n + 1 }))\n```\nЗапрос GET / вернёт какой JSON (и почему это проходит проверку типов)?",
+    "options": [
+      "{\"n\":42}, но только с приведением к any",
+      "Ошибка компиляции на c.var.n",
+      "{\"n\":42}, поскольку дженерик Variables у фабрики типизирует и set, и доступ через var",
+      "{\"n\":NaN}, n нетипизирован"
+    ],
+    "correctIndex": 2,
+    "explanation": "createMiddleware<E> типизирует c.set в мидлваре и c.var в нижестоящих обработчиках.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "practical",
+    "question": "```\nconst app = new Hono<{ Bindings: { SECRET: string } }>()\napp.get('/', (c) => c.text(String(c.env.SECRET.length)))\nconst res = await app.request('/', {}, { SECRET: 'abcd' })\n```\nТело ответа — какое?",
+    "options": [
+      "abcd",
+      "undefined",
+      "Ошибка компиляции: app.request не может передать Bindings",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "Третий аргумент app.request поставляет Bindings — здесь SECRET длиной 4.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "practical",
+    "question": "```\nconst route = new Hono().get('/healthz', (c) => c.json({ ok: true }, 200))\nexport type Route = typeof route\nconst call = hc<Route>('http://h').healthz.$get()\n```\nВызов $get типизируется по чему?",
+    "options": [
+      "GET /healthz, возвращающий выход 200 {ok:true} в клиентском типе",
+      "Любой маршрут любого приложения",
+      "Только маршруты, добавленные после экспорта",
+      "Тип 404: healthz не собран цепочкой вызовов"
+    ],
+    "correctIndex": 0,
+    "explanation": "typeof собранного цепочкой route типизирует вызовы hc, включая выход GET /healthz со статусом 200.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "practical",
+    "question": "```\nconst { createHandlers } = createFactory<{ Variables: { user: string } }>()\nconst handlers = createHandlers((c) => c.text(c.var.user))\napp.get('/who', ...handlers)\n```\nКак типизируется c.var.user у обработчика?",
+    "options": [
+      "Как any",
+      "Как string — из дженерика Env у фабрики",
+      "Как обязательная ошибка компиляции",
+      "Только во время выполнения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Обработчики от createFactory<E> получают Context, типизированные из E, включая Variables.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "practical",
+    "question": "```\napp.post('/x', zValidator('json', z.object({ n: z.number() })), (c) => c.json({ n: c.req.valid('json').n }))\n```\nКак обнаруживается вызов клиента hc с { json: { n: 's' } }?",
+    "options": [
+      "Только на сервере во время выполнения как 400",
+      "Никак, hc отправляет любой JSON",
+      "На этапе компиляции у клиента, поскольку AppType несёт проверенный тип JSON-входа",
+      "Маршрутизатор отклоняет тело"
+    ],
+    "correctIndex": 2,
+    "explanation": "AppType переносит проверенный тип JSON-входа в аргументы вызовов hc.",
+    "docUrl": "https://hono.dev/docs/guides/rpc",
+    "topics": [
+      "typescript",
+      "rpc-client",
+      "validators"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "practical",
+    "question": "```\napp.use('/vault/*', basicAuth({ verify: (u, p) => u === 'root' && p === 'p:a:ss' }))\napp.get('/vault/item', (c) => c.text('opened'))\n```\nЗапрос GET /vault/item с Basic base64('root:p:a:ss') вернёт что?",
+    "options": [
+      "401, пароли не могут содержать двоеточий",
+      "opened (пароль сохраняет свои двоеточия; разбиение идёт по первому двоеточию)",
+      "401, имя пользователя было бы root:p",
+      "400, битые учётные данные"
+    ],
+    "correctIndex": 1,
+    "explanation": "Basic разбивает по первому двоеточию, оставляя p:a:ss целиком как пароль.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: async (t) => { await sleep(1); return t === 'tok-1' } }))\napp.get('/', (c) => c.text('secret'))\n```\nЗапрос GET / с Authorization: Bearer tok-1 вернёт что?",
+    "options": [
+      "401, verifyToken должен быть синхронным",
+      "500, промисы не принимаются",
+      "secret (результаты async verifyToken дожидаются)",
+      "secret только после второго запроса"
+    ],
+    "correctIndex": 2,
+    "explanation": "verifyToken может быть async; bearerAuth дожидается его булева результата.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "practical",
+    "question": "```\napp.use('/admin/*', bearerAuth({ verifyToken: (t) => t === 'adm' }))\napp.get('/admin/home', (c) => c.text('admin'))\napp.get('/home', (c) => c.text('public'))\n```\nЗапрос GET /home без заголовка Authorization вернёт что?",
+    "options": [
+      "401, bearerAuth глобален после регистрации",
+      "403 forbidden",
+      "public только с токеном",
+      "public (мидлвар аутентификации ограничен областью /admin/*)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ограниченный bearerAuth охраняет только /admin/*, оставляя /home публичным.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: (t) => t === 'good' }))\napp.get('/', (c) => c.text('secret'))\n```\nЗапрос GET / без заголовка Authorization вернёт какой статус и какой challenge?",
+    "options": [
+      "401 с challenge WWW-Authenticate: Bearer",
+      "403 без заголовка challenge",
+      "200 secret",
+      "302 на /login"
+    ],
+    "correctIndex": 0,
+    "explanation": "Отсутствие Authorization приводит к неудаче bearerAuth со статусом 401 и Bearer challenge.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "practical",
+    "question": "```\napp.use(basicAuth({ verify: (u, p) => u === 'ada' && p === 'pw' }))\napp.get('/', (c) => c.text('in'))\n```\nЗапрос GET / с заголовком Authorization: Basic !!!not-base64!!! вернёт что?",
+    "options": [
+      "in, неразбираемые учётные данные игнорируются",
+      "401 (битые учётные данные Basic не проходят проверку)",
+      "500 от декодирования base64",
+      "400 от маршрутизатора"
+    ],
+    "correctIndex": 1,
+    "explanation": "Неразбираемые учётные данные Basic не могут пройти проверку, поэтому запрос отклоняется со статусом 401.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: (t) => t === 'u1' }))\napp.use('/edit/*', (c, next) => c.get('userRole') === 'editor' ? next() : c.text('forbidden', 403))\n```\nВ этом наброске мидлвар роли читает userRole, которую никто не задал. Запрос с действительным токеном на /edit/x получит от проверки роли что?",
+    "options": [
+      "200, bearerAuth автоматически задаёт userRole",
+      "401, проверка токена не прошла",
+      "403 forbidden, поскольку userRole никогда не заполнялась и не равна 'editor'",
+      "500, c.get выбрасывает ошибку для незаданных ключей"
+    ],
+    "correctIndex": 2,
+    "explanation": "Незаданная переменная роли читается как undefined, что приводит к неудаче проверки editor со статусом 403.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "practical",
+    "question": "```\napp.use('/me', bearerAuth({ verifyToken: (t) => t.startsWith('live_') }))\napp.get('/me', (c) => c.text('me'))\n```\nЗапрос GET /me?token=live_abc (токен только в строке запроса) вернёт что?",
+    "options": [
+      "200 me, принимается любое расположение токена",
+      "200 me, токены из строки запроса предпочтительны",
+      "400, плохой параметр token",
+      "401, bearerAuth по умолчанию читает заголовок Authorization, а не строку запроса"
+    ],
+    "correctIndex": 3,
+    "explanation": "bearerAuth по умолчанию читает Authorization, поэтому токен только из строки запроса игнорируется (401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "practical",
+    "question": "```\napp.use(bearerAuth({ verifyToken: async (t) => t === 'fresh' }))\napp.get('/', (c) => c.text('ok'))\n```\nЗапрос GET / с Authorization: Bearer stale вернёт что?",
+    "options": [
+      "401, и обработчик не запускается",
+      "200 ok с флагом ошибки",
+      "403 от bearerAuth",
+      "500, ошибки async verify не обрабатываются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ложный результат async verifyToken отклоняет запрос со статусом 401.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "practical",
+    "question": "```\napp.use('/staff/*', basicAuth({ verify: async (u, p) => u === 'sam' && p === 'pw1' }))\napp.get('/staff/desk', (c) => c.text('desk'))\n```\nЗапрос GET /staff/desk с Basic sam:pw1 вернёт что?",
+    "options": [
+      "401, проверка пароля должна быть синхронной",
+      "desk (async verify у basicAuth дожидаются)",
+      "desk только при повторе",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Async-колбэки verify у basicAuth дожидаются перед вынесением решения.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "jwt"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "practical",
+    "question": "```\nconst requireEditor = async (c, next) => { if (c.get('role') !== 'editor') return c.text('no', 403); await next() }\napp.use(setRoleFromToken) // sets role='editor' for token 'tok-e'\napp.use('/docs/*', requireEditor)\napp.get('/docs/a', (c) => c.text('doc'))\n```\nЗапрос GET /docs/a с токеном tok-e вернёт что?",
+    "options": [
+      "403 no, проверки роли идут раньше аутентификации",
+      "401 invalid token",
+      "doc (роль заполнил более ранний мидлвар, затем проверка проходит)",
+      "500, c.get('role') нетипизирован во время выполнения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Более ранний мидлвар заполнил role='editor', поэтому последующая проверка роли проходит.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+    "topics": [
+      "authentication",
+      "middleware",
+      "context"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 's1', alg: 'HS256' }))\napp.get('/', (c) => c.text(c.get('jwtPayload').sub))\n// token sub='user-9', exp in the future, signed HS256 with s1\n```\nЗапрос GET / с этим токеном вернёт какое тело?",
+    "options": [
+      "401, sub не является стандартным утверждением",
+      "user-9",
+      "{\"sub\":\"user-9\"}",
+      "true"
+    ],
+    "correctIndex": 1,
+    "explanation": "Правильно подписанный неистёкший токен проходит и открывает sub из jwtPayload.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 's1', alg: 'HS256' }))\napp.get('/', (c) => c.text('ok'))\n```\nЗапрос GET / с Authorization: Bearer abc.def (только два сегмента) вернёт что?",
+    "options": [
+      "200 ok, сегменты считаются нестрого",
+      "500 от декодера",
+      "401, битые JWT не проходят проверку",
+      "400 от маршрутизатора"
+    ],
+    "correctIndex": 2,
+    "explanation": "У токенов должно быть три сегмента; входы из двух сегментов не проходят проверку (401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "practical",
+    "question": "```\n// header {\"alg\":\"none\"}, payload {\"sub\":\"root\"}, empty signature segment\napp.use(jwt({ secret: 's1', alg: 'HS256' }))\n```\nЧто получит запрос с этим токеном?",
+    "options": [
+      "200 с sub root",
+      "403 forbidden",
+      "Действителен, если полезная нагрузка разбирается",
+      "401, неподписанные токены alg=none никогда не удовлетворяют проверке HS256"
+    ],
+    "correctIndex": 3,
+    "explanation": "Токены alg=none не могут удовлетворить проверку HS256 с серверным секретом.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "practical",
+    "question": "```\nconst token = await sign({ sub: '7', roles: ['a', 'b'] }, 'k', 'HS384')\napp.use(jwt({ secret: 'k', alg: 'HS384' }))\napp.get('/', (c) => c.json({ roles: c.get('jwtPayload').roles }))\n```\nЗапрос GET / с этим токеном вернёт какой JSON?",
+    "options": [
+      "{\"roles\":[\"a\",\"b\"]}",
+      "{\"roles\":\"a,b\"}",
+      "401, для HS384 нужен ключ RS256",
+      "{\"roles\":\"ab\"}"
+    ],
+    "correctIndex": 0,
+    "explanation": "Подпись и проверка HS384 успешны при совпадающих секрете и alg, с сохранением массивных утверждений.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'k', cookie: 'session_token' }))\napp.get('/', (c) => c.text(c.get('jwtPayload').sub))\n```\nЗапрос с Cookie: session_token=<действительный токен HS256, sub=42> вернёт что?",
+    "options": [
+      "401, токенам из cookie тоже нужен bearerAuth",
+      "42",
+      "{\"sub\":42}",
+      "session_token"
+    ],
+    "correctIndex": 1,
+    "explanation": "Опция cookie читает токен из этого cookie и открывает sub=42.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "practical",
+    "question": "```\nimport { decode } from 'hono/jwt'\nconst payload = decode(validToken)\n```\nЧто здесь гарантировал decode?",
+    "options": [
+      "Подпись токена действительна",
+      "Токен не истёк",
+      "Только то, что токен разбирается на утверждения заголовка и полезной нагрузки; подпись и срок действия не проверялись",
+      "Секрет совпадает с серверным"
+    ],
+    "correctIndex": 2,
+    "explanation": "decode() разбирает утверждения без проверки ни подписи, ни срока действия.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'real-secret', alg: 'HS256' }))\napp.get('/p', (c) => c.text('p'))\n```\nЧто получит токен, подписанный HS256 секретом 'wrong-secret'?",
+    "options": [
+      "200 p, любой корректно сформированный токен проходит",
+      "403 forbidden",
+      "p с предупреждающим заголовком",
+      "401"
+    ],
+    "correctIndex": 3,
+    "explanation": "Токен, подписанный чужим секретом, не проходит проверку подписи (401).",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'k', alg: 'HS256' }))\n// token: sub=5, nbf five minutes in the future, correctly signed\n```\nЧто получит запрос с этим токеном?",
+    "options": [
+      "401, токен ещё недействителен (nbf не проходит проверку)",
+      "200 с sub 5",
+      "403 forbidden",
+      "Действителен автоматически после первого повтора"
+    ],
+    "correctIndex": 0,
+    "explanation": "Будущий nbf означает, что токен ещё недействителен, поэтому проверка завершается неудачей.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "practical",
+    "question": "```\napp.use(jwt({ secret: 'k', alg: 'HS256' }))\napp.get('/', (c) => c.text('ok'))\n```\nЧто получит запрос с правильно подписанным токеном вообще без утверждения sub?",
+    "options": [
+      "401, sub обязателен",
+      "200 ok, проверка смотрит подпись и срок действия, а не обязательные пользовательские утверждения",
+      "500, обращение обработчика к полезной нагрузке выбрасывает ошибку",
+      "400 missing sub"
+    ],
+    "correctIndex": 1,
+    "explanation": "Проверка смотрит подпись и срок действия, а не наличие какого-либо конкретного утверждения.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "practical",
+    "question": "```\nconst t = await sign({ sub: 'u2', exp: Math.floor(Date.now()/1000) + 3600 }, 'server-key', 'HS256')\napp.use(jwt({ secret: 'server-key', alg: 'HS256' }))\napp.get('/', (c) => c.text(c.get('jwtPayload').sub))\n```\nЗапрос GET / с Bearer t вернёт какое тело?",
+    "options": [
+      "401, exp должен быть объектом Date",
+      "{\"sub\":\"u2\"}",
+      "u2",
+      "Сам t"
+    ],
+    "correctIndex": 2,
+    "explanation": "Подписанный токен с будущим exp проходит проверку и открывает sub u2.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/jwt",
+    "topics": [
+      "jwt",
+      "authentication"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: (o) => o?.endsWith('.example.com') ? o : undefined }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nМежсайтовый GET с https://shop.example.com получит Access-Control-Allow-Origin каким?",
+    "options": [
+      "undefined, функции источников никогда не отражают",
+      "https://shop.example.com (отражён колбэком origin)",
+      "*",
+      "Голый домен https://example.com"
+    ],
+    "correctIndex": 1,
+    "explanation": "Колбэк origin, возвращающий источник запроса, отражает его в Allow-Origin.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: '*', credentials: false }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nМежсайтовый GET с любого источника получит Access-Control-Allow-Origin каким?",
+    "options": [
+      "Точный Origin запроса, отражённый",
+      "Без заголовка allow-origin",
+      "*",
+      "401"
+    ],
+    "correctIndex": 2,
+    "explanation": "Конфигурация с подстановочным источником (учётные данные выключены) отвечает Access-Control-Allow-Origin: *.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "practical",
+    "question": "```\napp.use(cors({ maxAge: 600 }))\n```\nУспешный предварительный ответ будет включать Access-Control-Max-Age каким?",
+    "options": [
+      "60",
+      "0, maxAge — только опция TS",
+      "86400 после преобразования",
+      "600"
+    ],
+    "correctIndex": 3,
+    "explanation": "Опция maxAge отправляется дословно как Access-Control-Max-Age на предварительном запросе.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: 'https://app.example', credentials: true }))\napp.get('/me', (c) => c.json({ name: 'ada' }))\n```\nМежсайтовый GET с учётными данными с https://app.example получит какие два заголовка?",
+    "options": [
+      "Allow-Origin: https://app.example и Allow-Credentials: true",
+      "Allow-Origin: * и Allow-Credentials: true",
+      "Allow-Origin: https://app.example и без заголовка учётных данных",
+      "Только Vary"
+    ],
+    "correctIndex": 0,
+    "explanation": "credentials:true добавляет Allow-Credentials: true наряду с конкретным разрешённым источником.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "practical",
+    "question": "```\napp.use(cors({ allowMethods: ['GET', 'PUT'] }))\n```\nПредварительный запрос на PUT с разрешённого источника получит Access-Control-Allow-Methods, содержащий что?",
+    "options": [
+      "Только GET, для предварительного запроса PUT нужен маршрут app.put",
+      "PUT",
+      "DELETE",
+      "Пустое значение allow-methods"
+    ],
+    "correctIndex": 1,
+    "explanation": "allowMethods перечисляет разрешённые методы, поэтому предварительный запрос PUT будет отвечен с разрешением PUT.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "handlers"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "practical",
+    "question": "```\napp.use(cors({ exposeHeaders: ['X-Page-Count'] }))\napp.get('/list', (c) => { c.header('X-Page-Count', '3'); return c.json([]) })\n```\nКакой заголовок может прочитать межсайтовый скрипт в браузере?",
+    "options": [
+      "Только Content-Type",
+      "Пользовательские заголовки не читаются никогда",
+      "X-Page-Count",
+      "X-Page-Count только без учётных данных"
+    ],
+    "correctIndex": 2,
+    "explanation": "exposeHeaders делает X-Page-Count читаемым для межсайтового браузерного скрипта.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: ['https://one.example', 'https://two.example'] }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nПростой межсайтовый GET с https://one.example получит Allow-Origin каким?",
+    "options": [
+      "https://two.example",
+      "*",
+      "Соединённые https://one.example, https://two.example",
+      "https://one.example"
+    ],
+    "correctIndex": 3,
+    "explanation": "Перечисленные источники отражаются по отдельности, когда Origin запроса совпадает с одним из них.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "practical",
+    "question": "```\napp.use(cors())\napp.get('/d', (c) => c.json({ ok: true }))\n```\nЧто получит серверный curl-запрос (без заголовка Origin) на /d?",
+    "options": [
+      "Ответ обработчика; CORS не блокирует клиенты вне браузера",
+      "401 от мидлвара cors",
+      "403, запрещённый источник",
+      "Перенаправление на предварительный запрос"
+    ],
+    "correctIndex": 0,
+    "explanation": "Заголовки CORS не блокируют клиенты вне браузера; curl игнорирует политику.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "authentication"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "practical",
+    "question": "```\napp.use(cors({ origin: 'https://good.example' }))\napp.get('/d', (c) => c.json({ ok: true }))\n```\nПолучит ли предварительный запрос с https://evil.example Allow-Origin, совпадающий с evil.example?",
+    "options": [
+      "Да, cors отражает любой источник предварительного запроса",
+      "Нет; ответ не разрешает этот источник, поэтому браузер блокирует последующий запрос",
+      "Да, но только для GET",
+      "Предварительный запрос всегда успешен"
+    ],
+    "correctIndex": 1,
+    "explanation": "Запрещённый источник предварительного запроса не получает совпадающий Allow-Origin, поэтому браузеры его блокируют.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "practical",
+    "question": "```\napp.use(secureHeaders())\napp.get('/', (c) => c.text('ok'))\n```\nОтвет на GET / будет включать какой защитный набор заголовков?",
+    "options": [
+      "Только разрешающие заголовки CORS",
+      "Заголовок сессии Set-Cookie",
+      "Заголовки вроде X-Content-Type-Options: nosniff (и связанные значения по умолчанию)",
+      "Никаких лишних заголовков, secureHeaders задаёт cookies"
+    ],
+    "correctIndex": 2,
+    "explanation": "secureHeaders добавляет защитные значения по умолчанию, такие как X-Content-Type-Options: nosniff.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/cors",
+    "topics": [
+      "cors",
+      "middleware"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.json(getCookies(c)))\n```\nЗапрос с Cookie: a=1; b=2 вернёт какой JSON?",
+    "options": [
+      "Только {\"a\":\"1\"}",
+      "{\"a\":\"1\",\"b\":\"2\"}",
+      "Строку a=1; b=2",
+      "500, для getCookies нужен валидатор"
+    ],
+    "correctIndex": 1,
+    "explanation": "getCookies(c) возвращает каждый разобранный cookie объектом «имя — значение».",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'a', '1', { path: '/' }); setCookie(c, 'b', '2', { path: '/' }); return c.text('set') })\n```\nСколько заголовков Set-Cookie несёт ответ?",
+    "options": [
+      "Один слитый заголовок Set-Cookie",
+      "Только второй cookie",
+      "Два — по одному на каждый вызов setCookie",
+      "Ноль, text() отбрасывает cookies"
+    ],
+    "correctIndex": 2,
+    "explanation": "Каждый вызов setCookie добавляет свой заголовок Set-Cookie к ответу.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'tok', 'v9', { secure: true, httpOnly: true, path: '/' }); return c.text('ok') })\n```\nHTTPS-ответ этого обработчика будет включать Set-Cookie с какими атрибутами?",
+    "options": [
+      "tok=v9 с насильно заданным SameSite=Strict",
+      "Сессионный cookie без атрибутов",
+      "tok=v9, зашифрованный секретом приложения",
+      "tok=v9 с атрибутами Secure и HttpOnly"
+    ],
+    "correctIndex": 3,
+    "explanation": "Опции secure и httpOnly отправляются как атрибуты Secure и HttpOnly в Set-Cookie.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'ext', '1', { sameSite: 'None', secure: true }); return c.text('ok') })\n```\nЗаголовок Set-Cookie будет включать какую пару?",
+    "options": [
+      "SameSite=None вместе с Secure",
+      "SameSite=None в одиночку отправляется без изменений",
+      "SameSite=Lax заменяется автоматически",
+      "HttpOnly, навязанный SameSite=None"
+    ],
+    "correctIndex": 0,
+    "explanation": "SameSite=None отправляется вместе с Secure, как браузеры требуют для None.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "authentication"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "practical",
+    "question": "```\n// cookie set with { path: '/admin' }\n// browser then requests GET /public/data\n```\nОтправит ли браузер этот cookie на /public/data?",
+    "options": [
+      "Да, Path влияет только на установку, а не на отправку",
+      "Нет, он ограничен путями под /admin",
+      "Только на POST",
+      "Только если разрешит SameSite"
+    ],
+    "correctIndex": 1,
+    "explanation": "Браузеры отправляют cookie только на пути под его атрибутом Path.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "routing"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "practical",
+    "question": "```\napp.get('/out', (c) => { deleteCookie(c, 'sid', { path: '/app' }); return c.text('bye') })\n// the sid cookie was originally set with path: '/app'\n```\nЧто сделает Set-Cookie для sid в ответе?",
+    "options": [
+      "Установит sid в 'bye'",
+      "Удалит каждый cookie в браузере",
+      "Истечёт sid на пути /app, совпадая с исходной областью",
+      "Истечёт sid на пути /, принятом по умолчанию"
+    ],
+    "correctIndex": 2,
+    "explanation": "deleteCookie с исходным путём истекает этот cookie в той же области.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => { setCookie(c, 'flash', 'hi', { maxAge: 0 }); return c.text('ok') })\n```\nКаков срок жизни отправленного cookie?",
+    "options": [
+      "Один день по умолчанию",
+      "Длительность сессии вопреки maxAge",
+      "Браузер полностью отклоняет",
+      "Сразу истёкший (Max-Age=0)"
+    ],
+    "correctIndex": 3,
+    "explanation": "maxAge:0 отправляет cookie, сразу же истекающий.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text(getCookie(c, 'data') ?? 'none'))\n```\nЗапрос с Cookie: data=abc== вернёт какое тело?",
+    "options": [
+      "abc== (значения могут содержать дополнение =)",
+      "abc",
+      "none, значения с '=' усекаются",
+      "abc%3D%3D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Значения cookies могут содержать символы '=' (например, дополнение base64), и getCookie их сохраняет.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text(getCookie(c, 'session') ?? 'anon'))\n```\nЗапрос с Cookie: theme=dark; session=s-77; cart=2 вернёт что?",
+    "options": [
+      "theme=dark",
+      "s-77",
+      "anon",
+      "cart"
+    ],
+    "correctIndex": 1,
+    "explanation": "getCookie выбирает именованный cookie среди нескольких, отправленных клиентом.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "practical",
+    "question": "```\napp.get('/', (c) => c.text(getCookie(c, 'theme') ?? 'light'))\n```\nЗапрос с Cookie: theme=dark вернёт какое тело?",
+    "options": [
+      "light",
+      "none",
+      "dark",
+      "theme=dark"
+    ],
+    "correctIndex": 2,
+    "explanation": "getCookie возвращает значение cookie theme — dark, когда оно присутствует.",
+    "docUrl": "https://hono.dev/docs/helpers/cookie",
+    "topics": [
+      "cookies",
+      "context"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "practical",
+    "question": "```\napp.get('/t', (c) => streamText(c, async (s) => { await s.write('one-'); await s.write('two') }))\n```\nЗапрос GET /t прочитает какое тело?",
+    "options": [
+      "Только one-, побеждает первая запись",
+      "one-two",
+      "\"one-two\" в кавычках",
+      "500: для streamText нужен SSE"
+    ],
+    "correctIndex": 1,
+    "explanation": "streamText записывает строковые части последовательно в одно текстовое тело.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "practical",
+    "question": "```\napp.get('/sse', (c) => streamSSE(c, async (s) => { await s.writeSSE({ id: '7', event: 'tick', data: 'boom' }) }))\n```\nКлиент получит событие, чьи строки включают что?",
+    "options": [
+      "Только data: boom без id и event",
+      "Объект JSON {id:7,...}",
+      "Поля id: 7, event: tick и data: boom",
+      "Стиль строки запроса id=7&event=tick"
+    ],
+    "correctIndex": 2,
+    "explanation": "writeSSE отправляет строки id, event и data в проводном формате SSE.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "practical",
+    "question": "```\napp.get('/lines', (c) => stream(c, async (s) => { await s.writeln('a'); await s.writeln('b') }))\n```\nТело GET /lines — какое?",
+    "options": [
+      "ab без переводов строки",
+      "a,b, соединённые запятой",
+      "400, у stream нет метода writeln",
+      "a\\nb\\n (каждый writeln добавляет перевод строки)"
+    ],
+    "correctIndex": 3,
+    "explanation": "writeln добавляет перевод строки после каждой записанной части.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "practical",
+    "question": "```\nlet cleaned = false\napp.get('/sse2', (c) => streamSSE(c, async (s) => { s.onAbort(() => { cleaned = true }); await sleep(10000) }))\n```\nКлиент отключается посреди потока. Что происходит с cleaned?",
+    "options": [
+      "Становится true через onAbort, чтобы обработчик мог остановить работу",
+      "Остаётся false до завершения процесса",
+      "Обработчик выбрасывает ошибку в onError",
+      "cleaned отправляется клиенту"
+    ],
+    "correctIndex": 0,
+    "explanation": "onAbort срабатывает при отключении клиента и сигнализирует обработчику выполнить уборку.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "practical",
+    "question": "```\napp.get('/multi', (c) => streamSSE(c, async (s) => { await s.writeSSE({ data: 'line1\\nline2' }) }))\n```\nКак данные отправляются по проводу?",
+    "options": [
+      "Одна строка data: с буквальной последовательностью перевода строки",
+      "Две строки data: — по одной на каждую строку полезной нагрузки",
+      "Строка JSON с экранированным \\\\n",
+      "Ошибка: многострочные данные недопустимы в SSE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Многострочные данные SSE отправляются по одной строке data: на каждую строку полезной нагрузки.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "practical",
+    "question": "```\nconst up = await fetch('https://files.example/report')\nreturn c.newResponse(up.body, { status: 201 })\n```\nНижестоящий клиент получит какой статус и тело?",
+    "options": [
+      "Статус верхнего уровня копируется автоматически",
+      "201 с пустым телом",
+      "Статус 201 с телом верхнего уровня, проходящим потоком",
+      "Тело верхнего уровня, буферизованное как JSON"
+    ],
+    "correctIndex": 2,
+    "explanation": "newResponse(up.body, {status}) пропускает тело потоком под выбранным статусом.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "practical",
+    "question": "```\napp.get('/up', async (c) => { const up = await fetch('https://x.example/big'); return new Response(up.body) })\n```\nКакие метаданные верхнего уровня клиент НЕ получит автоматически?",
+    "options": [
+      "Content-Type верхнего уровня всегда",
+      "Статус верхнего уровня всегда",
+      "При проксировании не теряется никогда ничего",
+      "Статус и заголовки верхнего уровня, если обработчик их не скопирует"
+    ],
+    "correctIndex": 3,
+    "explanation": "Проксирование одного только тела fetch не копирует статус и заголовки верхнего уровня клиенту.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "practical",
+    "question": "```\napp.get('/seq', (c) => stream(c, async (s) => { for (const part of ['a', 'b', 'c']) await s.write(part) }))\n```\nВ каком порядке прочитается тело у клиента?",
+    "options": [
+      "abc",
+      "cba",
+      "Только a, дожидающиеся записи перезаписывают",
+      "Перемежающаяся ошибка"
+    ],
+    "correctIndex": 0,
+    "explanation": "Дожидающиеся записи сохраняют порядок частей a, b, c в потоковом теле.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "practical",
+    "question": "```\n// SSE producer replays events with ids 1..5; reconnect sends Last-Event-ID: 3\n```\nСервер, уважающий Last-Event-ID, должен продолжить отправкой каких событий?",
+    "options": [
+      "Всегда все события 1..5 заново",
+      "События после id 3 (id 4 и 5), избегая уже виденных дубликатов",
+      "Только id 3 заново",
+      "Ничего, пока не произойдёт новое событие"
+    ],
+    "correctIndex": 1,
+    "explanation": "Last-Event-ID продолжает поток после последнего виденного идентификатора, отправляя только более новые события.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "practical",
+    "question": "```\nconst sub = subscribe(topic)\napp.get('/feed', (c) => streamSSE(c, async (s) => { s.onAbort(() => sub.unsubscribe()); for await (const m of sub) await s.writeSSE({ data: m }) }))\n```\nЧто здесь делает onAbort при отключении клиента?",
+    "options": [
+      "Отправляет прощальное событие SSE",
+      "Перезапускает поток",
+      "Отписывает подписку на тему, чтобы источник цикла производителя был освобождён",
+      "Удаляет тему для всех клиентов"
+    ],
+    "correctIndex": 2,
+    "explanation": "onAbort отписывает источник производителя при уходе клиента.",
+    "docUrl": "https://hono.dev/docs/helpers/streaming",
+    "topics": [
+      "streaming",
+      "adapters-and-runtimes"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "practical",
+    "question": "```\nimport { serve } from '@hono/node-server'\nserve({ fetch: app.fetch, port: Number(process.env.PORT) })\n// PORT=4567 in the environment\n```\nСервер Node будет слушать на каком порту?",
+    "options": [
+      "3000 всегда",
+      "4567",
+      "80, нужны права root",
+      "Случайный эфемерный порт"
+    ],
+    "correctIndex": 1,
+    "explanation": "Здесь process.env.PORT равен 4567, и serve() слушает на заданном порту.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "practical",
+    "question": "```\nexport default { fetch: app.fetch }\n```\nВ Cloudflare Workers кто вызывает fetch на входящих запросах?",
+    "options": [
+      "app.listen внутри модуля",
+      "Маршрутизатор опрашивает сокет",
+      "Рантайм Workers вызывает экспортированный fetch-обработчик на каждый запрос",
+      "HTTP-сервер Node, созданный Hono"
+    ],
+    "correctIndex": 2,
+    "explanation": "Workers вызывает экспортированный обработчик {fetch} на каждый входящий запрос.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "practical",
+    "question": "```\nDeno.serve({ hostname: '0.0.0.0', port: 9000, handler: app.fetch })\n```\nЗапрос на порт 9000 этого хоста будет доставлен чему?",
+    "options": [
+      "Слушателю запросов Node",
+      "Только цепочке мидлваров Deno",
+      "Автоматически serveStatic",
+      "app.fetch как стандартный Request, с ответом его Response"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deno.serve доставляет подходящие запросы обработчику app.fetch как стандартные Request.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "practical",
+    "question": "```\nBun.serve({ fetch: app.fetch, port: 8080 })\n```\nHTTP-запрос на порт 8080 доходит до приложения Hono, поскольку Bun вызывает что?",
+    "options": [
+      "app.fetch с входящим стандартным Request",
+      "getRequestListener(app)",
+      "Прокладку адаптера Deno",
+      "app.listen(8080)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bun.serve вызывает предоставленный fetch (app.fetch) для входящих HTTP-запросов.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "practical",
+    "question": "```\nimport { handle } from 'hono/vercel'\nexport default handle(app)\n```\nВ Vercel входящий запрос доставляется приложению через что?",
+    "options": [
+      "HTTP-сервер Node, запущенный handle()",
+      "Экспортированный по умолчанию обработчик, адаптирующий платформенный запрос к app.fetch",
+      "app.listen(3000), вызываемый адаптером",
+      "Только экспорт fetch в стиле Workers"
+    ],
+    "correctIndex": 1,
+    "explanation": "handle() из Vercel экспортирует по умолчанию обработчик, соединяющий платформенные запросы с app.fetch.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "practical",
+    "question": "```\n// Workers handler reads a secret binding\napp.get('/', (c) => c.text(c.env.API_KEY))\n```\nОткуда берётся API_KEY во время выполнения на Workers?",
+    "options": [
+      "process.env.API_KEY",
+      "Cookie, отправленный клиентом",
+      "Конфигурация привязок и секретов Worker, выведенная как c.env",
+      "routes.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "Секреты и привязки Workers выводятся обработчикам через c.env.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "practical",
+    "question": "```\nimport { serveStatic } from '@hono/node-server/serve-static'\napp.use('/static/*', serveStatic({ root: './public' }))\n```\nЗапрос GET /static/logo.png будет обслуживаться из какого файла?",
+    "options": [
+      "./static/logo.png",
+      "Встроенная дисковая таблица маршрутизатора Hono",
+      "Привязка ассетов Cloudflare",
+      "./public/logo.png через статический помощник адаптера Node"
+    ],
+    "correctIndex": 3,
+    "explanation": "Node serveStatic обслуживает ./public/logo.png под подключением /static/*.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "middleware"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "practical",
+    "question": "```\n// Lambda adapter wraps app.fetch for an API Gateway proxy event\nconst res = await handler(event, context)\n```\nЧто адаптер возвращает в API Gateway?",
+    "options": [
+      "Объект ответа, построенный из Response Hono (статус, заголовки, тело)",
+      "Ручку слушающего сервера",
+      "Сырое приложение Hono",
+      "Ответ-перенаправление всегда"
+    ],
+    "correctIndex": 0,
+    "explanation": "Адаптеры Lambda преобразуют запросы и ответы между событиями API Gateway и fetch Request/Response.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "practical",
+    "question": "```\napp.get('/hello', (c) => c.text('hi'))\nimport { serve } from '@hono/node-server'\nserve({ fetch: app.fetch, port: 3000 })\n```\nЗапрос GET http://localhost:3000/hello вернёт что?",
+    "options": [
+      "404, serve() игнорирует маршруты GET",
+      "hi",
+      "hi только через app.request",
+      "Пустой 200 от адаптера"
+    ],
+    "correctIndex": 1,
+    "explanation": "serve() из @hono/node-server открывает app.fetch по HTTP на выбранном порту.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "practical",
+    "question": "```\nconst app2 = new Hono()\napp2.get('/ping', (c) => c.text('pong'))\nexport default app2\n```\nВ Workers запрос GET /ping запускает какой код?",
+    "options": [
+      "Ничего, пока не вызовут listen()",
+      "Только мидлвары, обработчикам нужен serve()",
+      "Обработчик /ping через fetch приложения, экспортированного по умолчанию",
+      "Вызов serve в стиле Deno"
+    ],
+    "correctIndex": 2,
+    "explanation": "Приложение Workers, экспортированное по умолчанию, обслуживает свои маршруты через свой fetch-обработчик.",
+    "docUrl": "https://hono.dev/docs/getting-started/nodejs",
+    "topics": [
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "practical",
+    "question": "```\napp.use(csrf())\napp.post('/transfer', (c) => c.text('done'))\n```\nЧто получит POST /transfer с Origin https://evil.example (Host равен api.example)?",
+    "options": [
+      "200 done",
+      "403 от мидлвара CSRF",
+      "401 unauthorized",
+      "Ответ предварительного запроса CORS"
+    ],
+    "correctIndex": 1,
+    "explanation": "csrf() отклоняет межсайтовые небезопасные запросы, чей Origin не совпадает с Host (403).",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "cors"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "practical",
+    "question": "```\napp.use(prettyJSON({ space: 4 }))\napp.get('/', (c) => c.json({ a: 1 }))\n```\nТело GET / будет отформатировано с каким отступом?",
+    "options": [
+      "2 пробела всегда",
+      "Табуляции",
+      "4 пробела на уровень",
+      "Без отступа, prettyJSON только проверяет"
+    ],
+    "correctIndex": 2,
+    "explanation": "prettyJSON({space:4}) форматирует тела JSON с отступом в четыре пробела на уровень.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "handlers"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "practical",
+    "question": "```\napp.use(logger())\napp.use(cors())\napp.get('/', (c) => c.text('ok'))\n```\nОтвет на GET / включает заголовки CORS, а logger делает что?",
+    "options": [
+      "Logger заменяет заголовки CORS",
+      "CORS пропускается после logger",
+      "500 из-за порядка мидлваров",
+      "Записывает строку запроса в консоль; заголовки CORS по-прежнему применяются"
+    ],
+    "correctIndex": 3,
+    "explanation": "Logger записывает запрос, а нижестоящий cors() по-прежнему добавляет свои заголовки.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "middleware",
+      "cors"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "practical",
+    "question": "```\napp.post('/relay', async (c) => proxy('https://upstream.example/echo', { method: 'POST', body: await c.req.text() }))\n```\nЗапрос POST /relay вернёт что?",
+    "options": [
+      "Ответ верхнего уровня на это отправленное тело POST",
+      "Локальный текст 'done'",
+      "Перенаправление на URL верхнего уровня",
+      "404, прокси-помощники не могут пересылать тела"
+    ],
+    "correctIndex": 0,
+    "explanation": "proxy() пересылает метод и тело на верхний уровень и возвращает его ответ.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "practical",
+    "question": "```\napp.use(languageDetector())\napp.get('/', (c) => c.text(c.get('language') ?? 'en'))\n```\nЗапрос с Accept-Language: fr-FR получит какое тело?",
+    "options": [
+      "en всегда",
+      "fr (или fr-FR после нормализации определителем), а не en по умолчанию",
+      "Ответ 406",
+      "fr-FR,en;q=0.9 дословно как тело"
+    ],
+    "correctIndex": 1,
+    "explanation": "Определение языка читает Accept-Language и даёт для этого запроса fr.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "practical",
+    "question": "```\nconst app = new OpenAPIHono()\n// routes registered with zod-openapi schemas\napp.doc('/spec', { openapi: '3.0.0', info: { title: 'API', version: '1' } })\n```\nЗапрос GET /spec вернёт что?",
+    "options": [
+      "Файл routes.json с диска",
+      "Swagger UI без спецификации",
+      "Документ OpenAPI JSON с описанием зарегистрированных маршрутов",
+      "404, пока схемы не скомпилированы"
+    ],
+    "correctIndex": 2,
+    "explanation": "Помощники OpenAPI генерируют документ спецификации на настроенном маршруте /spec.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "validators",
+      "typescript"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "practical",
+    "question": "```\napp.use(cors())\napp.use(etag())\napp.get('/d', (c) => c.text('payload'))\n```\nОтвет на GET /d будет нести какую комбинацию?",
+    "options": [
+      "Только ETag, cors его заменяет",
+      "Ни того ни другого, оба только для разработки",
+      "Вместо этого заголовок Server-Timing",
+      "Заголовки CORS плюс заголовок ETag"
+    ],
+    "correctIndex": 3,
+    "explanation": "cors() и etag() компонуются: присутствуют и заголовки политики, и заголовки валидатора.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "cors",
+      "caching-and-compression"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "practical",
+    "question": "```\napp.post('/jobs', async (c) => { const job = await queue.publish(await c.req.json()); return c.json({ id: job.id }, 202) })\n```\nЗапрос POST /jobs с допустимым JSON вернёт что?",
+    "options": [
+      "202 с идентификатором поставленной в очередь задачи от обычного async-вызова библиотеки",
+      "500, очередям нужна поддержка в ядре Hono",
+      "200 со всем объектом очереди",
+      "Перенаправление на воркер"
+    ],
+    "correctIndex": 0,
+    "explanation": "Обработчики вызывают обычные async-функции библиотеки (queue.publish) и отвечают 202.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "handlers"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "practical",
+    "question": "```\nimport { Hono } from 'hono/tiny'\nconst app = new Hono()\napp.get('/', (c) => c.text('tiny'))\n```\nЗапрос GET / на приложении пресета tiny вернёт что?",
+    "options": [
+      "500, у tiny нет обработчиков",
+      "tiny (маршруты работают так же; пресет уменьшает объём)",
+      "Фронтенд-бандл",
+      "undefined, пока не добавлен мидлвар"
+    ],
+    "correctIndex": 1,
+    "explanation": "Пресет tiny по-прежнему обслуживает маршруты обычным образом при меньшем объёме.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "adapters-and-runtimes",
+      "middleware"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "practical",
+    "question": "```\napp.use(timing())\napp.get('/', (c) => c.text('timed'))\n```\nОтвет на GET / будет включать какой отладочный заголовок?",
+    "options": [
+      "Cookie X-Timing-Id",
+      "Тело JSON Content-Timing",
+      "Заголовок Server-Timing с записями о времени",
+      "Ничего, timing только для журнала сервера"
+    ],
+    "correctIndex": 2,
+    "explanation": "timing() добавляет заголовок Server-Timing с описанием времён запроса.",
+    "docUrl": "https://hono.dev/docs/concepts/stacks",
+    "topics": [
+      "ecosystem",
+      "testing"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "practical",
+    "question": "```\nconst leaf = new Hono().get('/leaf/node', (c) => c.text('leaf-node'))\nconst app = new Hono().route('/base', leaf)\n```\nЗапрос GET /base/leaf/node вернёт какое тело?",
+    "options": [
+      "404, вложенным подпутам нужно собственное подключение",
+      "leaf-node",
+      "Только leaf",
+      "base/leaf/node"
+    ],
+    "correctIndex": 1,
+    "explanation": "Подключение ставит корневой префикс перед полным внутренним путём вложенного приложения.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "practical",
+    "question": "```\nconst cart = new Hono().post('/add', (c) => c.text('added'))\nconst app = new Hono().route('/shop', cart)\n```\nЗапрос POST /shop/add вернёт какое тело?",
+    "options": [
+      "404, маршруты cart остаются на /add",
+      "added только для GET /shop/add",
+      "added",
+      "shop/add"
+    ],
+    "correctIndex": 2,
+    "explanation": "route('/shop', cart) обслуживает /add от cart на /shop/add.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "practical",
+    "question": "```\nconst sub = new Hono().basePath('/admin').get('/panel', (c) => c.text('panel-ok'))\nconst app = new Hono().route('/console', sub)\n```\nЗапрос GET /console/admin/panel вернёт какое тело?",
+    "options": [
+      "404, basePath нужно убрать перед подключением",
+      "panel-ok только на /panel",
+      "500, ошибка дублирующегося префикса",
+      "panel-ok"
+    ],
+    "correctIndex": 3,
+    "explanation": "Префикс подключения, basePath и путь маршрута компонуются по порядку: /console/admin/panel.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "practical",
+    "question": "```\nconst only = new Hono().get('/x', (c) => c.text('x-here'))\nconst app = new Hono().route('/only', only)\n```\nЗапрос GET /only/x вернёт какое тело?",
+    "options": [
+      "x-here",
+      "x",
+      "404, для chained route() нужно два подключения",
+      "only/x"
+    ],
+    "correctIndex": 0,
+    "explanation": "Подключённый маршрут /x вложенного приложения обслуживается под префиксом /only.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "practical",
+    "question": "```\nconst sub = new Hono()\nsub.use(async (c, next) => { c.header('X-Sub', 'yes'); await next() })\nsub.get('/a', (c) => c.text('a'))\nconst app = new Hono().route('/m', sub)\napp.get('/outside', (c) => c.text('out'))\n```\nБудет ли в GET /outside заголовок X-Sub?",
+    "options": [
+      "Да, мидлвар вложенного приложения становится глобальным",
+      "Нет, мидлвар вложенного приложения применяется только к его подключённым маршрутам",
+      "Только на ответах с ошибками",
+      "Да, если зарегистрирован до route()"
+    ],
+    "correctIndex": 1,
+    "explanation": "Мидлвар вложенного приложения ограничивается его подключёнными маршрутами, а не маршрутами, определёнными в корне.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "middleware"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { c.set('trace', 't-9'); await next() })\nconst sub = new Hono().get('/who', (c) => c.text(c.get('trace')))\napp.route('/s', sub)\n```\nЗапрос GET /s/who вернёт какое тело?",
+    "options": [
+      "undefined",
+      "404, вложенные приложения получают свежий Context без корневых переменных",
+      "t-9 (корневые переменные контекста доходят до подключённых обработчиков)",
+      "s/who"
+    ],
+    "correctIndex": 2,
+    "explanation": "Корневые и вложенные обработчики используют один Context, поэтому c.set и c.get пересекают подключение.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "context",
+      "middleware"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "practical",
+    "question": "```\nconst sub = new Hono().get('/ping', (c) => c.text('pong'))\nconst res = await sub.request('/ping')\n```\nДо любого подключения тело res — какое?",
+    "options": [
+      "404, неподключённые вложенные приложения нельзя вызвать",
+      "Response без тела",
+      "Сначала обязательно подключение",
+      "pong"
+    ],
+    "correctIndex": 3,
+    "explanation": "Вложенное приложение — самостоятельное приложение Hono и напрямую отвечает на app.request('/ping').",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "testing"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "practical",
+    "question": "```\nconst v1 = new Hono().get('/items', (c) => c.text('v1-items'))\nconst v2 = new Hono().get('/items', (c) => c.text('v2-items'))\nconst app = new Hono().route('/v1', v1).route('/v2', v2)\n```\nЗапрос GET /v2/items вернёт какое тело?",
+    "options": [
+      "v2-items",
+      "v1-items, подключения перезаписывают",
+      "404, /items уже занят",
+      "items"
+    ],
+    "correctIndex": 0,
+    "explanation": "Каждый подключённый экземпляр обслуживает свои обработчики под своим префиксом.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "practical",
+    "question": "```\nconst api = new Hono().get('/known', (c) => c.text('known'))\nconst app = new Hono().route('/api', api)\napp.notFound((c) => c.json({ error: 'gone' }, 404))\n```\nЗапрос GET /api/unknown вернёт какое тело?",
+    "options": [
+      "known",
+      "{\"error\":\"gone\"} со статусом 404",
+      "404 Not Found обычным текстом",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Несовпавшие пути вложенного приложения проваливаются в корневой обработчик notFound.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "practical",
+    "question": "```\nconst docs = new Hono().get('/', (c) => c.text('docs-home'))\nconst app = new Hono().route('/docs', docs)\n```\nЗапрос GET /docs вернёт какое тело?",
+    "options": [
+      "404, маршруту '/' во вложенном приложении нужен завершающий сегмент",
+      "docs",
+      "docs-home",
+      "Перенаправление на /docs/"
+    ],
+    "correctIndex": 2,
+    "explanation": "Маршрут '/' вложенного приложения обслуживает сам путь префикса подключения.",
+    "docUrl": "https://hono.dev/docs/guides/best-practices",
+    "topics": [
+      "sub-apps",
+      "routing"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "practical",
+    "question": "```\napp.use(etag())\napp.get('/data2', (c) => c.text('version-two'))\n```\nПовторный GET с текущим ETag в If-None-Match вернёт что?",
+    "options": [
+      "200 с version-two всегда",
+      "304 с пустым телом",
+      "200 с пустым телом",
+      "206 partial content"
+    ],
+    "correctIndex": 1,
+    "explanation": "Совпадающий If-None-Match даёт ответ 304 без тела от etag().",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "practical",
+    "question": "```\nlet n = 0\napp.use(etag())\napp.get('/count', (c) => c.text('v' + (++n)))\n```\nВторой GET с ETag первого ответа в If-None-Match вернёт что?",
+    "options": [
+      "304, etag кэширует только по URL",
+      "200 с кэшированным телом v1",
+      "200 с телом v2 и новым ETag",
+      "v2 со старым ETag"
+    ],
+    "correctIndex": 2,
+    "explanation": "Изменившееся тело даёт новый ETag, поэтому условный запрос получает 200 v2.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "practical",
+    "question": "```\napp.use(compress())\napp.get('/txt', (c) => c.text('compressible text body'))\n```\nЗапрос GET с Accept-Encoding: gzip получит какой Content-Encoding?",
+    "options": [
+      "identity всегда",
+      "br насильно",
+      "Без Content-Encoding, compress бездействует",
+      "gzip (тело сжимается по проводу)"
+    ],
+    "correctIndex": 3,
+    "explanation": "compress() согласует gzip из Accept-Encoding и задаёт Content-Encoding: gzip.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "practical",
+    "question": "```\nlet hits = 0\napp.use('/feed2/*', cache({ cacheControl: 'max-age=30' }))\napp.get('/feed2/news', (c) => { hits++; return c.text('news-' + hits) })\napp.get('/other', (c) => c.text('other'))\n```\nДва одинаковых GET на /other запустят его обработчик сколько раз?",
+    "options": [
+      "Два раза (область кэша покрывает только /feed2/*)",
+      "Один раз, cache() применяется везде",
+      "Ноль после первого",
+      "Чередующиеся обращения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Кэш ограничен областью /feed2/*, поэтому обработчики /other работают на каждый запрос.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "middleware",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "practical",
+    "question": "```\nlet hits = 0\napp.use(cache({ cacheControl: 'max-age=0' }))\napp.get('/live', (c) => { hits++; return c.text('hit-' + hits) })\n```\nДва немедленных одинаковых GET вернут тела hit-1, а затем что?",
+    "options": [
+      "hit-1 снова из кэша",
+      "hit-2 (max-age=0 не хранит ничего повторно используемого)",
+      "live дважды",
+      "304 Not Modified"
+    ],
+    "correctIndex": 1,
+    "explanation": "max-age=0 не разрешает повторное использование, поэтому обработчик сразу запускается снова.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "practical",
+    "question": "```\napp.use(etag({ weak: true }))\napp.get('/w', (c) => c.text('weak-body'))\n```\nЗначение заголовка ETag начнётся с чего?",
+    "options": [
+      "\"strong-",
+      "Wbody-",
+      "W/\" (префикс слабого валидатора)",
+      "Без ETag, опция weak отключает etag"
+    ],
+    "correctIndex": 2,
+    "explanation": "etag({weak:true}) ставит перед значениями валидатора префикс W/.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "practical",
+    "question": "```\napp.use(cache({ cacheControl: 'public, max-age=60' }))\napp.get('/pub', (c) => c.text('public-data'))\n```\nЗаголовок Cache-Control кэшированного ответа — какой?",
+    "options": [
+      "private, насильно заданный no-store",
+      "Только max-age=60 после преобразования",
+      "Без Cache-Control на кэшируемых ответах",
+      "public, max-age=60"
+    ],
+    "correctIndex": 3,
+    "explanation": "Опция cacheControl записывается как заголовок Cache-Control ответа.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "practical",
+    "question": "```\napp.use(compress())\napp.get('/big', (c) => c.text('x'.repeat(5000)))\n```\nЗапрос GET с Accept-Encoding: identity вернёт какую кодировку?",
+    "options": [
+      "identity (несжатое тело)",
+      "gzip насильно",
+      "br",
+      "406 Not Acceptable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Без принятия gzip или br compress() оставляет тело с кодировкой identity.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "practical",
+    "question": "```\napp.use(etag())\napp.use(compress())\napp.get('/both', (c) => c.text('repeatable'))\n```\nПовторный GET с совпадающим If-None-Match вернёт какой статус?",
+    "options": [
+      "200 с полным сжатым телом",
+      "304",
+      "500 из-за конфликта мидлваров",
+      "206"
+    ],
+    "correctIndex": 1,
+    "explanation": "Когда работают оба мидлвара, совпадающий условный запрос по-прежнему даёт короткое замыкание на 304.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "middleware"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "practical",
+    "question": "```\napp.get('/priv', (c) => { c.header('Cache-Control', 'no-store'); return c.text('secret') })\n```\nЧто no-store в этом ответе предписывает делать кэшам?",
+    "options": [
+      "Хранить 60 секунд",
+      "В следующий раз выполнить ревалидацию по ETag",
+      "Вообще не хранить",
+      "Сжать перед хранением"
+    ],
+    "correctIndex": 2,
+    "explanation": "no-store предписывает кэшам вообще не хранить ответ.",
+    "docUrl": "https://hono.dev/docs/middleware/builtin/etag",
+    "topics": [
+      "caching-and-compression",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "practical",
+    "question": "```\nimport { raw } from 'hono/html'\nconst page = c.html(<div>{raw('<b>bold</b>')}</div>)\n```\nВыведенный результат содержит что?",
+    "options": [
+      "<div>&lt;b&gt;bold&lt;/b&gt;</div>",
+      "<div><b>bold</b></div> (сырая разметка не экранируется)",
+      "<div>bold</div> с вырезанными тегами",
+      "Ошибка: raw() только для клиента"
+    ],
+    "correctIndex": 1,
+    "explanation": "raw() вставляет доверенную разметку без её экранирования.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "practical",
+    "question": "```\nconst Item = ({ label }) => <li>{label}</li>\nconst out = c.html(<ul><Item label=\"Pen\" /></ul>)\n```\nВывод содержит какую разметку?",
+    "options": [
+      "<ul><Item label=\"Pen\"></Item></ul>",
+      "<ul>Pen</ul> без li",
+      "<ul><li>Pen</li></ul>",
+      "Ошибка: компонентам нужен синтаксис класса"
+    ],
+    "correctIndex": 2,
+    "explanation": "Компонент с прописной буквы выводит возвращаемый <li> со свойством label.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<button disabled={true}>Save</button>)\n```\nВыведенная разметка кнопки включает что?",
+    "options": [
+      "disabled=\"false\"",
+      "disabled={true} буквально",
+      "Без кнопки, булевы значения выбрасывают ошибку",
+      "Атрибут disabled присутствует"
+    ],
+    "correctIndex": 3,
+    "explanation": "disabled={true} выводит булев атрибут присутствующим.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<button disabled={false}>Save</button>)\n```\nВыведенная разметка кнопки включает что?",
+    "options": [
+      "Без атрибута disabled",
+      "disabled присутствует",
+      "disabled=\"false\"",
+      "Ошибку"
+    ],
+    "correctIndex": 0,
+    "explanation": "disabled={false} полностью опускает булев атрибут.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<p>{42}</p>)\n```\nТело вывода — какое?",
+    "options": [
+      "<p></p>, числа отбрасываются",
+      "<p>42</p>",
+      "<p>{42}</p> буквально",
+      "500, дочерние элементы должны быть строками"
+    ],
+    "correctIndex": 1,
+    "explanation": "Числовые дочерние элементы преобразуются в строки в разметочном выводе.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "practical",
+    "question": "```\nconst Row = ({ children }) => <tr><td>{children}</td></tr>\nconst out = c.html(<table>{[<Row>a</Row>, <Row>b</Row>]}</table>)\n```\nВывод содержит какие ячейки?",
+    "options": [
+      "a,b одним текстовым узлом",
+      "Только первую строку, массивы берут элемент 0",
+      "<td>a</td> и <td>b</td> внутри строк таблицы",
+      "Ошибка: массивам нужен map()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Дочерние элементы-массивы выводят каждый элемент по порядку внутри таблицы.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<a title={quote}>x</a>)\n// quote = 'say \"hi\"'\n```\nКак выдаётся атрибут title?",
+    "options": [
+      "Дословно, ломая атрибут",
+      "Полностью отбрасывается",
+      "Всегда percent-encoded как %22",
+      "Экранируется так, чтобы встроенные двойные кавычки не могли вырваться из атрибута"
+    ],
+    "correctIndex": 3,
+    "explanation": "Значения атрибутов экранируются, чтобы встроенные кавычки не могли вырваться наружу.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "practical",
+    "question": "```\nconst Badge = (props) => <span {...props}>hi</span>\nconst out = c.html(<Badge id=\"b1\" />)\n```\nКакой атрибут несёт span?",
+    "options": [
+      "id=\"b1\" из развёрнутых props",
+      "Без атрибутов, spread на компонентах игнорируется",
+      "children=\"b1\"",
+      "class=\"b1\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Разворот props на встроенный элемент копирует их как атрибуты.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "practical",
+    "question": "```\nconst out = c.html(<><p>one</p><p>two</p></>)\n```\nВывод — какой?",
+    "options": [
+      "<><p>one</p><p>two</p></>",
+      "<p>one</p><p>two</p> без элемента-обёртки",
+      "<div><p>one</p><p>two</p></div>",
+      "Только текст one,two"
+    ],
+    "correctIndex": 1,
+    "explanation": "Фрагмент выводит свои дочерние элементы без элемента-обёртки.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "practical",
+    "question": "```\nimport { html } from 'hono/html'\nconst out = c.html(html`<p>${'<script>x</script>'}</p>`)\n```\nАбзац в выводе содержит что?",
+    "options": [
+      "<script>x</script> как настоящий элемент",
+      "Пустой абзац, скрипты вырезаются",
+      "Экранированный текст &lt;script&gt;x&lt;/script&gt;",
+      "Только x"
+    ],
+    "correctIndex": 2,
+    "explanation": "html`` экранирует интерполированные значения, нейтрализуя разметку скрипта как текст.",
+    "docUrl": "https://hono.dev/docs/guides/jsx",
+    "topics": [
+      "jsx-and-html",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "practical",
+    "question": "```\napp.get('/hdr2', (c) => c.text(c.req.header('x-mode') ?? 'unset'))\nconst req = new Request('http://test/hdr2', { headers: { 'x-mode': 'ci' } })\nconst res = await app.request(req)\n```\nЗначение await res.text() — какое?",
+    "options": [
+      "unset",
+      "ci",
+      "http://test/hdr2",
+      "500, объектам Request нужна строка URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "app.request принимает объект Request, чьи заголовки доходят до обработчика.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "practical",
+    "question": "```\napp.get('/kv', async (c) => c.text(await c.env.KV.get('color') ?? 'none'))\nconst fakeKV = { get: async () => 'blue' }\nconst res = await app.request('/kv', {}, { KV: fakeKV })\n```\nТело ответа — какое?",
+    "options": [
+      "none, аргументы окружения не могут нести объекты",
+      "500, KV должно быть настоящим пространством",
+      "blue",
+      "color"
+    ],
+    "correctIndex": 2,
+    "explanation": "Третий аргумент поставляет c.env; поддельный KV.get возвращает blue.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "adapters-and-runtimes",
+      "context"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "practical",
+    "question": "```\napp.post('/f', zValidator('form', z.object({ a: z.string() })), (c) => c.text(c.req.valid('form').a))\nconst body = new URLSearchParams({ a: 'from-params' })\nconst res = await app.request('/f', { method: 'POST', body })\n```\nТело ответа — какое?",
+    "options": [
+      "400, URLSearchParams не может быть телом",
+      "{}",
+      "Сырая строка запроса",
+      "from-params"
+    ],
+    "correctIndex": 3,
+    "explanation": "Тела URLSearchParams отправляются как данные формы, которые разбирают валидаторы форм.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "validators"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "practical",
+    "question": "```\nconst route = new Hono().get('/things', (c) => c.json({ q: c.req.query('q') }))\nconst client = testClient(route)\nconst res = await client.things.$get({ query: { q: 'zzz' } })\n```\nОбработчик видит q каким?",
+    "options": [
+      "zzz",
+      "undefined, testClient отбрасывает аргументы строки запроса",
+      "\"[object Object]\"",
+      "Настоящий HTTP-запрос через порт"
+    ],
+    "correctIndex": 0,
+    "explanation": "testClient отображает типизированный аргумент query у $get на строку запроса.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "rpc-client"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "practical",
+    "question": "```\napp.post('/make2', (c) => c.json({ id: 5 }, 201))\nconst res = await app.request('/make2', { method: 'POST' })\nres.status === 201 && (await res.json()).id === 5\n```\nВыражение-проверка вычислится во что?",
+    "options": [
+      "false, статус 200 по умолчанию для c.json с 201",
+      "true",
+      "Выбросит ошибку: статус нельзя прочитать",
+      "false, для json() тесту нужен Content-Type"
+    ],
+    "correctIndex": 1,
+    "explanation": "c.json(data, 201) задаёт статус 201, а тело разбирается в id 5.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "handlers"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "practical",
+    "question": "```\napp.post('/needs-json', zValidator('json', z.object({ n: z.number() })), (c) => c.text('ok'))\nconst res = await app.request('/needs-json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{bad json' })\n```\nЗначение res.status — какое?",
+    "options": [
+      "200 ok",
+      "500 unhandled",
+      "400 (неудача валидатора на битом JSON)",
+      "201"
+    ],
+    "correctIndex": 2,
+    "explanation": "Битый JSON приводит к неудаче json-валидатора с его обычным ответом 400.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "validators",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "practical",
+    "question": "```\nconst ctrl = new AbortController()\nconst res = await app.request('/fast', { signal: ctrl.signal })\nconst body = await res.text()\n```\nПри непрорванном сигнале тело быстрого обработчика — какое?",
+    "options": [
+      "Пустое: любой сигнал отменяет запрос",
+      "AbortError, выброшенный синхронно",
+      "404",
+      "Обычное тело обработчика (сигнал важен, только если прерван)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Непрорванный сигнал не влияет на обработчик, завершающийся обычным образом.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "streaming"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "practical",
+    "question": "```\napp.get('/me2', (c) => c.json({ name: 'kim', age: 30 }))\nconst res = await app.request('/me2')\nconst data = await res.json()\nconst ok = data.name === 'kim' && data.age === 30\n```\nЗначение ok — какое?",
+    "options": [
+      "true",
+      "false: age приходит строкой",
+      "Выбросит ошибку: json() уже потреблён",
+      "undefined: app.request возвращает без тела"
+    ],
+    "correctIndex": 0,
+    "explanation": "Одно чтение res.json() даёт разобранный объект для проверок.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "practical",
+    "question": "```\napp.get('/env2', (c) => c.text(c.env.MODE))\nconst res = await app.request('/env2', {}, { MODE: 'staging' })\n```\nТело ответа — какое?",
+    "options": [
+      "test",
+      "staging",
+      "undefined",
+      "{}"
+    ],
+    "correctIndex": 1,
+    "explanation": "Третий аргумент app.request становится c.env.MODE для обработчика.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "context"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "practical",
+    "question": "```\napp.get('/streamed', (c) => streamText(c, async (s) => { await s.write('chunk') }))\nconst res = await app.request('/streamed')\nconst body = await res.text()\n```\nЗначение body — какое?",
+    "options": [
+      "Пустое: потокам нужен настоящий сервер",
+      "Объект ReadableStream",
+      "chunk (app.request собирает потоковое тело)",
+      "500 от streamText в тестах"
+    ],
+    "correctIndex": 2,
+    "explanation": "app.request собирает потоковые тела, поэтому res.text() возвращает текст части.",
+    "docUrl": "https://hono.dev/docs/guides/testing",
+    "topics": [
+      "testing",
+      "streaming"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => err instanceof HTTPException ? err.getResponse() : c.text('boom', 500))\napp.get('/', () => { throw new HTTPException(401, { message: 'login first' }) })\n```\nЗапрос GET / вернёт какой статус и тело?",
+    "options": [
+      "500 boom",
+      "401 с телом login first",
+      "401 с пустым телом",
+      "200 с login first"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTTPException.getResponse() сохраняет статус 401 и сообщение в onError.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "practical",
+    "question": "```\napp.notFound((c) => c.html('<h1>Missing page</h1>', 404))\n```\nЗапрос GET /nope вернёт какой Content-Type и статус?",
+    "options": [
+      "application/json со статусом 404",
+      "text/plain 404",
+      "text/html со статусом 404",
+      "text/html со статусом 200"
+    ],
+    "correctIndex": 2,
+    "explanation": "notFound может возвращать HTML; здесь — явно со статусом 404.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "jsx-and-html",
+      "context"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "practical",
+    "question": "```\napp.get('/conflict', () => { throw new HTTPException(409, { message: 'already exists' }) })\n```\nБез пользовательского onError запрос GET /conflict вернёт что?",
+    "options": [
+      "500 Internal Server Error",
+      "409 с пустым телом",
+      "404 not found",
+      "409 с телом already exists"
+    ],
+    "correctIndex": 3,
+    "explanation": "Обработка по умолчанию превращает HTTPException(409) в 409 с телом из его сообщения.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => c.json({ error: 'hidden detail' }, 500))\napp.get('/', () => { throw new Error('db password leaked') })\n```\nЧто тело клиента содержит о выброшенном сообщении?",
+    "options": [
+      "Ничего из него: клиент видит только hidden detail",
+      "db password leaked в поле error",
+      "Стек вызовов",
+      "error: db password leaked"
+    ],
+    "correctIndex": 0,
+    "explanation": "Пользовательский onError решает, каким будет тело клиента; здесь выброшенная деталь скрыта.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "request-and-response"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "practical",
+    "question": "```\napp.use(async (c, next) => { throw new Error('middleware down') })\napp.onError((err, c) => c.text('caught: ' + err.message, 503))\napp.get('/', (c) => c.text('never'))\n```\nЗапрос GET / вернёт что?",
+    "options": [
+      "never",
+      "503 с телом caught: middleware down",
+      "500 с текстом по умолчанию",
+      "404"
+    ],
+    "correctIndex": 1,
+    "explanation": "Выбросы мидлваров направляются в onError так же, как выбросы обработчиков.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "middleware"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "practical",
+    "question": "```\napp.get('/only-get2', (c) => c.text('got'))\n```\nЗапрос PUT /only-get2 (нет маршрута PUT и нет notFound) вернёт какой статус?",
+    "options": [
+      "405 Method Not Allowed",
+      "501",
+      "404",
+      "200 got"
+    ],
+    "correctIndex": 2,
+    "explanation": "Без совпадающего маршрута по методу запрос остаётся несовпавшим и получает 404.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => err instanceof HTTPException ? err.getResponse() : c.text('generic', 500))\napp.get('/a', () => { throw new HTTPException(418, { message: 'teapot' }) })\napp.get('/b', () => { throw new Error('x') })\n```\nЗапросы GET /a и GET /b вернут соответственно что?",
+    "options": [
+      "500 generic для обоих",
+      "418 для обоих",
+      "teapot как тело 200 для /a",
+      "418 teapot, затем 500 generic"
+    ],
+    "correctIndex": 3,
+    "explanation": "HTTPException показывают свой статус и сообщение, а обычные ошибки становятся 500.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "handlers"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "practical",
+    "question": "```\napp.get('/custom', (c) => { throw new HTTPException(400, { res: c.json({ field: 'email' }, 400) }) })\n```\nЗапрос GET /custom (обработка по умолчанию) вернёт какое тело?",
+    "options": [
+      "{\"field\":\"email\"} со статусом 400",
+      "400 с пустым телом",
+      "{\"field\":\"email\"} только через onError",
+      "500"
+    ],
+    "correctIndex": 0,
+    "explanation": "Опция res у HTTPException поставляет точное пользовательское тело Response.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "context"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "practical",
+    "question": "```\napp.onError((err, c) => { console.error(err); return c.json({ error: 'oops' }, 500) })\napp.get('/', () => { throw new Error('secret cause') })\n```\nТело JSON клиента — какое?",
+    "options": [
+      "{\"error\":\"secret cause\"}",
+      "{\"error\":\"oops\"} (причина только записывается в журнал)",
+      "{\"error\":\"oops\",\"cause\":\"secret cause\"}",
+      "Пустое тело 500"
+    ],
+    "correctIndex": 1,
+    "explanation": "onError оформляет ответ клиенту, записывая настоящую ошибку в серверный журнал.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "testing"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "practical",
+    "question": "```\napp.get('/gone', () => { throw new HTTPException(404, { message: 'user missing' }) })\napp.notFound((c) => c.text('custom missing', 404))\n```\nЗапрос GET /gone вернёт какое тело?",
+    "options": [
+      "custom missing",
+      "Стандартное 404 Not Found",
+      "user missing (выброшенные ошибки идут через onError или по умолчанию, а не через notFound)",
+      "500"
+    ],
+    "correctIndex": 2,
+    "explanation": "Выброшенный HTTPException обходит notFound, который обрабатывает только несовпавшие маршруты.",
+    "docUrl": "https://hono.dev/docs/api/hono",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
   }
 ];
 
